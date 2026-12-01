@@ -22,6 +22,7 @@ import { AppDevelopmentPage } from './AppDevelopmentPage';
 import { CreativeDesigningPage } from './CreativeDesigningPage';
 import { PerformanceMarketingPage } from './PerformanceMarketingPage';
 import { AffiliateMarketingPage } from './AffiliateMarketingPage';
+import { OfflineMarketingPage } from './OfflineMarketingPage';
 import type { ServicesView } from './services-photo/ServicesViewToggle';
 import type { PlatformsView } from './PlatformsViewToggle';
 
@@ -52,6 +53,8 @@ export function ServiceLandingPage({
       ? <PerformanceMarketingPage content={content} initialPlatformsView={initialPlatformsView} onSelectIndustry={(name) => openLeadModal(`Growth for ${name}`, `service-page-industry-${name}`)} />
     : content.slug === 'affiliate-marketing'
       ? <AffiliateMarketingPage content={content} initialServicesView={initialCreativeServicesView} onSelectIndustry={(name) => openLeadModal(`Growth for ${name}`, `service-page-industry-${name}`)} />
+    : content.slug === 'offline-marketing'
+      ? <OfflineMarketingPage content={content} onSelectIndustry={(name) => openLeadModal(`Growth for ${name}`, `service-page-industry-${name}`)} />
     : content.slug === 'digital-marketing'
       ? (['hero', 'what', 'services', 'why', 'process', 'industries', 'cta'] as const).map((section) => {
       switch (section) {

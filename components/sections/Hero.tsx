@@ -189,6 +189,10 @@ export function Hero({
               window.location.assign('/services/affiliate-marketing');
               return;
             }
+            if (serviceTitle === 'Offline Marketing') {
+              window.location.assign('/services/offline-marketing');
+              return;
+            }
             onSelectService?.(serviceTitle);
           }}
           theme={theme}

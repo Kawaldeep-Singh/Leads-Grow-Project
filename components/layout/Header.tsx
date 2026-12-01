@@ -40,6 +40,7 @@ const servicePagePaths: Record<string, string> = {
   'creative-designing': '/services/creative-designing',
   'performance-marketing': '/services/performance-marketing',
   'affiliate-marketing': '/services/affiliate-marketing',
+  'offline-marketing': '/services/offline-marketing',
 };
 
 const getServiceHref = (slug: string) => servicePagePaths[slug] ?? '/#services';

@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import {
   FileText, Heart, Infinity as InfinityIcon, Mail, Megaphone, MessageCircle,
   MessagesSquare, Network, Search, Share2, Target, ArrowUpRight,
-  Compass, TrendingUp, TrendingDown, Users, Building2,
+  Compass, TrendingUp, TrendingDown, Users, Building2, MapPin,
 } from 'lucide-react';
 import { useGSAP } from '@gsap/react';
 import { industriesData } from '@/data/industries';
@@ -425,7 +425,7 @@ export function ServiceIndustries({ content, onSelectIndustry }: { content: Digi
   );
 }
 
-export function ServiceCTA({ content }: { content: DigitalMarketingContent }) {
+export function ServiceCTA({ content, locationMotif = false }: { content: { cta: { eyebrow?: string; title: string; text?: string; button: string } }; locationMotif?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<SVGCircleElement>(null);
@@ -450,17 +450,24 @@ export function ServiceCTA({ content }: { content: DigitalMarketingContent }) {
   }, { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true });
 
   return (
-    <section ref={sectionRef} aria-labelledby="service-cta-title" className="relative isolate overflow-hidden bg-[#16A34A] py-20 text-white sm:py-28">
+      <section ref={sectionRef} aria-labelledby="service-cta-title" className="relative isolate overflow-hidden bg-[#16A34A] py-20 text-white sm:py-28">
+      {locationMotif && <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(255,255,255,.13),transparent_45%),radial-gradient(ellipse_at_50%_100%,rgba(11,15,13,.18),transparent_62%)]"/>}
       <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" fill="none">
         <circle ref={ringRef} cx="1200" cy="420" r="180" stroke="white" strokeOpacity=".15" strokeWidth="1.5" />
         <circle cx="1200" cy="420" r="260" stroke="white" strokeOpacity=".08" strokeWidth="1.5" />
+          {locationMotif && <><circle cx="1190" cy="355" r="118" stroke="white" strokeOpacity=".08" strokeWidth="1.5"/><path d="M1190 80c-112 0-203 91-203 203 0 142 203 310 203 310s203-168 203-310c0-112-91-203-203-203Z" stroke="white" strokeOpacity=".1" strokeWidth="2"/><path d="m1053 408 115-124v78l171-177-79 193-55-30-96 110v-76z" fill="white" fillOpacity=".05" stroke="white" strokeOpacity=".11" strokeWidth="2" strokeLinejoin="round"/></>}
         <path d="M1100 660 1400 210M1230 660 1440 330" stroke="white" strokeOpacity=".1" strokeWidth="5" />
       </svg>
-      <div ref={contentRef} className="relative z-10 mx-auto w-[85%] max-w-7xl">
-        <Eyebrow tone="ink">{content.cta.eyebrow}</Eyebrow>
-        <h2 id="service-cta-title" className="mt-5 max-w-[16em] font-display text-[clamp(1.65rem,4vw,3.4rem)] font-extrabold leading-[1.06] tracking-[-0.03em]">{content.cta.title}</h2>
-        <p className="mt-5 max-w-[40em] text-base leading-[1.65] text-white/90 sm:text-[17px] lg:text-[18px]">{content.cta.text}</p>
-        <a href="/contact" className="group mt-9 inline-flex min-h-12 items-center gap-4 rounded-full bg-[#0B0F0D] px-6 py-3 font-bold text-white transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" onPointerMove={(event) => {
+      <div ref={contentRef} className={`relative z-10 mx-auto w-[85%] max-w-7xl ${locationMotif ? 'flex flex-col items-center text-center' : ''}`}>
+          {content.cta.eyebrow && <Eyebrow tone="ink">{content.cta.eyebrow}</Eyebrow>}
+        {locationMotif && <div aria-hidden="true" className="relative mb-7 grid size-[68px] place-items-center rounded-full border border-white/35 bg-white/[.11] shadow-[0_0_42px_rgba(255,255,255,.16)]">
+          <span className="absolute inset-[7px] rounded-full border border-[#B6F23D]/55"/>
+          <MapPin className="relative size-7 text-white" strokeWidth={1.7}/>
+          <span className="absolute bottom-[15px] left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-[#B6F23D]"/>
+        </div>}
+        <h2 id="service-cta-title" className={`${locationMotif ? 'mt-0 max-w-[14ch] text-[clamp(2.35rem,5.5vw,4.4rem)]' : 'mt-5 max-w-[16em] text-[clamp(1.65rem,4vw,3.4rem)]'} font-display font-extrabold leading-[1.06] tracking-[-0.03em]`}>{content.cta.title}</h2>
+          {content.cta.text && <p className="mt-5 max-w-[40em] text-base leading-[1.65] text-white/90 sm:text-[17px] lg:text-[18px]">{content.cta.text}</p>}
+        <a href="/contact" className={`group mt-9 inline-flex ${locationMotif ? 'min-h-14 px-8 shadow-[0_14px_36px_rgba(11,15,13,.22)]' : 'min-h-12 px-6'} items-center gap-4 rounded-full bg-[#0B0F0D] py-3 font-bold text-white transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white`} onPointerMove={(event) => {
           if (event.pointerType === 'touch' || !window.matchMedia('(pointer: fine)').matches) return;
           const rect = event.currentTarget.getBoundingClientRect();
           event.currentTarget.style.setProperty('--magnet-x', `${Math.max(-6, Math.min(6, (event.clientX - rect.left - rect.width / 2) * 0.08))}px`);

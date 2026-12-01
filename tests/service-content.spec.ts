@@ -7,6 +7,7 @@ import { statsData } from '../data/stats';
 import { aboutContent } from '../data/about';
 import { appDevelopment } from '../data/servicePages/app-development';
 import { performanceMarketing } from '../data/servicePages/performance-marketing';
+import { offlineMarketing } from '../data/servicePages/offline-marketing';
 
 const copyStrings = [
   digitalMarketing.hero.eyebrow,
@@ -346,5 +347,110 @@ test.describe('Performance Marketing service page', () => {
       const widths = await page.evaluate(() => ({ viewport: window.innerWidth, content: document.documentElement.scrollWidth }));
       expect(widths.content, `Horizontal overflow at ${width}px`).toBeLessThanOrEqual(widths.viewport);
     }
+  });
+});
+
+test.describe('Offline Marketing service page', () => {
+  test('renders the fixed copy, section order, SEO and accessible lists without browser issues', async ({ page }) => {
+    const browserIssues: string[] = [];
+    page.on('console', (message) => {
+      if (message.type() === 'error' || message.type() === 'warning') browserIssues.push(message.text());
+    });
+    page.on('pageerror', (error) => browserIssues.push(error.message));
+    await page.goto('/services/offline-marketing', { waitUntil: 'domcontentloaded' });
+    await expect(page).toHaveTitle('Offline Marketing | LeadsGrow');
+    await expect(page.locator('main h1')).toHaveCount(1);
+    expect(normalizeCopy(await page.locator('main h1').innerText())).toBe(normalizeCopy(offlineMarketing.hero.title));
+    await expect(page.getByRole('link', { name: 'Services', exact: true })).toHaveAttribute('aria-current', 'page');
+
+    const expected = [
+      offlineMarketing.hero.eyebrow, offlineMarketing.hero.text,
+      offlineMarketing.why.title, offlineMarketing.why.text, ...offlineMarketing.why.points,
+      offlineMarketing.approach.title, offlineMarketing.approach.text, ...offlineMarketing.approach.steps,
+      offlineMarketing.offer.title, offlineMarketing.offer.text,
+      ...offlineMarketing.offer.items.flatMap(({ title, text }) => [title, text]),
+      offlineMarketing.cta.title, offlineMarketing.cta.button,
+      'Industries We Serve', ...industriesData.map(({ name }) => name),
+      'Leads Grow was built with a simple idea: businesses need more than just marketing; they need the right strategy, creative thinking and consistent execution to grow.',
+      'We bring together different marketing capabilities, from traditional advertising to modern digital solutions, making it easier for businesses to manage their marketing needs through one growth partner.',
+      'Our focus is simple: understand every business, create the right strategy and deliver solutions that make a difference.',
+    ];
+    const visible = normalizeCopy(await page.locator('main').evaluate((main) => {
+      const copy = main.cloneNode(true) as HTMLElement;
+      copy.querySelectorAll('[aria-hidden="true"], script, style').forEach((node) => node.remove());
+      return copy.innerText;
+    }));
+    expected.forEach((copy) => expect(visible).toContain(normalizeCopy(copy)));
+    for (const hiddenLabel of [offlineMarketing.why.subLabel, offlineMarketing.approach.subLabel, offlineMarketing.offer.subLabel]) {
+      expect(visible).not.toContain(normalizeCopy(hiddenLabel));
+    }
+
+    const sections = page.locator('main > section');
+    await expect(sections).toHaveCount(7);
+    await expect(sections.nth(0)).toHaveAttribute('aria-labelledby', 'offline-hero-title');
+    await expect(sections.nth(1)).toHaveAttribute('aria-labelledby', 'offline-why-title');
+    await expect(sections.nth(2)).toHaveAttribute('aria-labelledby', 'offline-approach-title');
+    await expect(sections.nth(3)).toHaveAttribute('aria-labelledby', 'offline-offer-title');
+    await expect(sections.nth(4)).toHaveAttribute('aria-labelledby', 'about-story-title');
+    await expect(sections.nth(5)).toHaveAttribute('id', 'industries');
+    await expect(sections.nth(6)).toHaveAttribute('aria-labelledby', 'service-cta-title');
+    await expect(page.locator('section[aria-labelledby="offline-why-title"] ul > li')).toHaveCount(6);
+    const approach = page.locator('section[aria-labelledby="offline-approach-title"]');
+    await expect(approach.locator('ol')).toHaveCount(2);
+    await expect(approach.locator('ol').nth(0).locator('li')).toHaveCount(7);
+    await expect(approach.locator('ol').nth(1).locator('li')).toHaveCount(7);
+    await expect(page.locator('section[aria-labelledby="offline-offer-title"] ul > li')).toHaveCount(7);
+    await expect(page.locator('#site-footer')).toHaveCount(1);
+    expect(browserIssues).toEqual([]);
+  });
+
+  test('stays within supported widths and captures every section at desktop and phone sizes', async ({ page }) => {
+    const fs = await import('node:fs/promises');
+    const screenshotDir = 'test-results/offline-marketing';
+    await fs.mkdir(screenshotDir, { recursive: true });
+    await page.addInitScript(() => sessionStorage.setItem('lg-preloaded', 'true'));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/services/offline-marketing', { waitUntil: 'domcontentloaded' });
+    const widths = [320, 360, 390, 768, 1024, 1280, 1440, 1920, 2560];
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: width < 768 ? 844 : 900 });
+      await page.waitForTimeout(100);
+      const dimensions = await page.evaluate(() => ({ viewport: window.innerWidth, content: document.documentElement.scrollWidth }));
+      expect(dimensions.content, `Horizontal overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport);
+    }
+
+    for (const [name, width, height] of [['desktop', 1440, 900], ['mobile', 390, 844]] as const) {
+      await page.setViewportSize({ width, height });
+      const sections = page.locator('main > section, #site-footer');
+      for (let index = 0; index < await sections.count(); index += 1) {
+        const section = sections.nth(index);
+        await section.evaluate((element) => {
+          const header = document.querySelector('header');
+          const offset = header?.getBoundingClientRect().height ?? 0;
+          const top = window.scrollY + element.getBoundingClientRect().top - offset - 24;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+        });
+        await page.waitForTimeout(100);
+        await page.screenshot({ path: `${screenshotDir}/${name}-${index + 1}.png` });
+      }
+    }
+  });
+
+  test('uses final static frames for reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/services/offline-marketing', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('[data-approach-card]')).toHaveCount(14);
+    await expect(page.locator('[data-approach-card]').first()).toHaveCSS('opacity', '1');
+    await expect(page.locator('[data-approach-card]').last()).toHaveCSS('opacity', '1');
+    await expect(page.locator('[data-scene-pin]')).toHaveCount(3);
+  });
+
+  test('opens from its service card and activates Services in the navigation', async ({ page }) => {
+    await page.addInitScript(() => sessionStorage.setItem('lg-preloaded', 'true'));
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByRole('heading', { name: 'Offline Marketing', exact: true })).toBeVisible({ timeout: 30000 });
+    await page.getByRole('button', { name: 'Explore Service', exact: true }).nth(7).click({ timeout: 30000 });
+    await expect(page).toHaveURL(/\/services\/offline-marketing$/);
+    await expect(page.getByRole('link', { name: 'Services', exact: true })).toHaveAttribute('aria-current', 'page');
   });
 });
