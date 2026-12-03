@@ -12,6 +12,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { gsap, registerGsapPlugins, ScrollTrigger } from '@/lib/gsap-register';
 import { ServiceCTA } from './ServiceSections';
 import { ServiceBreadcrumb } from './ServiceBreadcrumb';
+import { AmbientZone } from './ambient/AmbientZone';
 import { Eyebrow } from './ServiceUI';
 import { AutoRickshaw, Billboard, Bus, Leaflet, LiftDoors, Person, ShopFront, SkylineLayer, StreetPin, StreetServiceIllustration } from './mockups/street/StreetKit';
 
@@ -354,7 +355,7 @@ function OfferRow({ content, index }: { content: OfflineMarketingContent; index:
   const Icon = offerIcons[index];
   const [photoFailed, setPhotoFailed] = useState(false);
   return <article data-offer-row className="group/offer grid items-center gap-6 sm:gap-8 lg:min-h-[clamp(320px,38vw,460px)] lg:grid-cols-12 lg:gap-10">
-    <div data-offer-panel className={`group relative isolate aspect-[16/10] min-w-0 overflow-hidden rounded-[26px] border border-[#0B0F0D]/10 bg-gradient-to-br from-[#12311F] via-[#14271B] to-[#0B0F0D] shadow-[0_22px_60px_rgba(11,15,13,.12)] sm:rounded-[32px] lg:col-span-7 ${index%2===1?'lg:col-start-6 lg:row-start-1':''}`}>
+    <div data-offer-panel className={`amb-shimmer group relative isolate aspect-[16/10] min-w-0 overflow-hidden rounded-[26px] border border-[#0B0F0D]/10 bg-gradient-to-br from-[#12311F] via-[#14271B] to-[#0B0F0D] shadow-[0_22px_60px_rgba(11,15,13,.12)] sm:rounded-[32px] lg:col-span-7 ${index%2===1?'lg:col-start-6 lg:row-start-1':''}`}>
       <div data-offer-visual className="absolute -inset-y-[6%] inset-x-0 transition-transform duration-700 group-hover:scale-[1.05]">
         {!media.photo || photoFailed ? <StreetServiceIllustration kind={offerKinds[index]} className="h-full w-full"/> : <Image src={media.photo} fill alt="" sizes="(min-width:1024px) 58vw, 100vw" style={{ objectFit: 'cover', objectPosition: media.focalPoint, filter: 'saturate(.92) contrast(1.04)' }} onError={() => setPhotoFailed(true)}/>}
       </div>
@@ -419,7 +420,7 @@ export function OfflineMarketingPage({ content, onSelectIndustry }: { content: O
     hero: () => <OfflineHero key="hero" content={content}/> ,
     why: () => <OfflineWhy key="why" content={content}/> ,
     approach: () => <OfflineApproach key="approach" content={content}/> ,
-    offer: () => <OfflineOffer key="offer" content={content}/> ,
+    offer: () => <AmbientZone key="offer"><OfflineOffer content={content}/></AmbientZone> ,
     whyLeadsGrow: () => <AboutStory key="whyLeadsGrow"/> ,
     industries: () => <Industries key="industries" onSelectIndustry={onSelectIndustry}/> ,
     cta: () => <ServiceCTA key="cta" content={content} locationMotif/> ,

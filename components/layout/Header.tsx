@@ -41,6 +41,7 @@ const servicePagePaths: Record<string, string> = {
   'performance-marketing': '/services/performance-marketing',
   'affiliate-marketing': '/services/affiliate-marketing',
   'offline-marketing': '/services/offline-marketing',
+  'marketing-automation': '/services/marketing-automation',
 };
 
 const getServiceHref = (slug: string) => servicePagePaths[slug] ?? '/#services';
@@ -108,10 +109,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAudit, theme }) => {
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about' },
     { label: 'Services', href: '/#services', hasMegaMenu: true },
-    // { label: 'Industries', href: '#industries' },
-    { label: 'Tech Stack', href: '/#tech-stack' },
-    { label: 'Testimonials', href: '/#testimonials' },
-    { label: 'Contact', href: '/#cta' },
+    { label: 'Contact Us', href: '#' },
+    { label: 'Careers', href: '#' },
+    // { label: 'Tech Stack', href: '/#tech-stack' },
+    // { label: 'Testimonials', href: '/#testimonials' },
+    // { label: 'Contact', href: '/#cta' },
   ];
 
   return (

@@ -40,15 +40,13 @@ export const FooterBottomBar: React.FC<FooterBottomBarProps> = ({
         >
           Privacy Policy
         </Link>
-        <span className="text-[#1A2420]" aria-hidden="true">
-          •
-        </span>
-        <Link
+        
+        {/* <Link
           href="#"
           className="inline-flex min-h-11 items-center px-1 hover:text-white transition-colors duration-200"
         >
           Terms of Service
-        </Link>
+        </Link> */}
         <span className="text-[#1A2420]" aria-hidden="true">
           •
         </span>

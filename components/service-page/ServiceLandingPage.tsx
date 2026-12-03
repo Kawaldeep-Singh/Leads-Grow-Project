@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import './ambient/ambient.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Modal } from '@/components/ui/Modal';
@@ -22,6 +23,7 @@ import { AppDevelopmentPage } from './AppDevelopmentPage';
 import { CreativeDesigningPage } from './CreativeDesigningPage';
 import { PerformanceMarketingPage } from './PerformanceMarketingPage';
 import { AffiliateMarketingPage } from './AffiliateMarketingPage';
+import { MarketingAutomationPage } from './MarketingAutomationPage';
 import { OfflineMarketingPage } from './OfflineMarketingPage';
 import type { ServicesView } from './services-photo/ServicesViewToggle';
 import type { PlatformsView } from './PlatformsViewToggle';
@@ -45,7 +47,9 @@ export function ServiceLandingPage({
     setIsModalOpen(true);
   };
 
-  const sections = content.slug === 'app-development'
+  const sections = content.slug === 'marketing-automation'
+    ? <MarketingAutomationPage content={content} onSelectIndustry={(name) => openLeadModal(`Growth for ${name}`, `service-page-industry-${name}`)} />
+    : content.slug === 'app-development'
     ? <AppDevelopmentPage content={content} onSelectIndustry={(name) => openLeadModal(`Growth for ${name}`, `service-page-industry-${name}`)} />
     : content.slug === 'creative-designing'
       ? <CreativeDesigningPage content={content} initialServicesView={initialCreativeServicesView} onSelectIndustry={(name) => openLeadModal(`Growth for ${name}`, `service-page-industry-${name}`)} />

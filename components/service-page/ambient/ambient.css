@@ -1,0 +1,75 @@
+@property --amb-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+@keyframes amb-spin    { to { --amb-angle: 360deg; } }
+@keyframes amb-float   { 0%,100% { transform: translate3d(0,0,0) rotate(var(--r,0deg)); }
+                         50%     { transform: translate3d(var(--dx,0px), var(--dy,-12px), 0) rotate(calc(var(--r,0deg) + var(--dr,3deg))); } }
+@keyframes amb-breathe { 0%,100% { transform: scale(1); opacity: var(--o1,.55); } 50% { transform: scale(1.04); opacity: var(--o2,.85); } }
+@keyframes amb-shimmer { 0% { transform: translateX(-130%); } 55%,100% { transform: translateX(130%); } }
+@keyframes amb-aurora  { 0% { transform: translate3d(-4%,-3%,0) scale(1); } 50% { transform: translate3d(4%,3%,0) scale(1.04); } 100% { transform: translate3d(-4%,-3%,0) scale(1); } }
+@keyframes amb-ring    { 0% { transform: scale(.6); opacity: .0; } 20% { opacity: var(--ro,.35); } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes amb-grad    { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+@keyframes amb-tick    { 0%,88%,100% { transform: translateY(0); } 92% { transform: translateY(-3px); } 96% { transform: translateY(0); } }
+@keyframes amb-dash    { to { stroke-dashoffset: -48; } }
+
+/* gated by the zone (paused when off-screen) */
+.amb-zone[data-ambient='off'] .amb,
+.amb-zone[data-ambient='off'] .amb-float,
+.amb-zone[data-ambient='off'] .amb-breathe,
+.amb-zone[data-ambient='off'] .amb-aurora,
+.amb-zone[data-ambient='off'] .amb-ring,
+.amb-zone[data-ambient='off'] .amb-dash,
+.amb-zone[data-ambient='off'] .amb-gradtext,
+.amb-zone[data-ambient='off'] .amb-tick,
+.amb-zone[data-ambient='off'] .amb::before,
+.amb-zone[data-ambient='off'] .amb::after,
+.amb-zone[data-ambient='off'] .amb-beam::before,
+.amb-zone[data-ambient='off'] .amb-shimmer::after { animation-play-state: paused !important; }
+
+/* 1) travelling light around a card border (add class amb-beam to a card with border-radius) */
+.amb-beam { position: relative; isolation: isolate; }
+.amb-beam::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; z-index: 1; pointer-events: none;
+  background: conic-gradient(from var(--amb-angle), transparent 0 72%, var(--amb-beam-color, #B6F23D) 88%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: amb-spin var(--amb-beam-dur, 7s) linear infinite; animation-delay: var(--amb-delay, 0s); opacity: .85;
+}
+
+/* 2) soft light sweep across a card/panel (parent needs overflow:hidden; add amb-shimmer) */
+.amb-shimmer { position: relative; overflow: hidden; }
+.amb-shimmer::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  background: linear-gradient(110deg, transparent 38%, var(--amb-shimmer-color, rgba(255,255,255,.14)) 50%, transparent 62%);
+  transform: translateX(-130%); animation: amb-shimmer var(--amb-shimmer-dur, 6s) ease-in-out infinite; animation-delay: var(--amb-delay, 0s);
+}
+
+/* 3) moving gradient on accent words/headings (add amb-gradtext to the element that already has gradient text) */
+.amb-gradtext { background-size: 220% 100%; animation: amb-grad 6s ease-in-out infinite alternate; }
+
+/* 4) idle icon nudge, staggered via --amb-delay (add amb-tick to an icon tile) */
+.amb-tick { animation: amb-tick 7s ease-in-out infinite; animation-delay: var(--amb-delay, 0s); }
+
+/* 5) generic helpers used by the backdrop/shape components */
+.amb-float   { animation: amb-float var(--dur, 9s) ease-in-out infinite; animation-delay: var(--amb-delay, 0s); will-change: transform; }
+.amb-breathe { animation: amb-breathe var(--dur, 6s) ease-in-out infinite; animation-delay: var(--amb-delay, 0s); }
+.amb-aurora  { animation: amb-aurora var(--dur, 22s) ease-in-out infinite; will-change: transform; }
+.amb-ring    { animation: amb-ring var(--dur, 6s) ease-out infinite; animation-delay: var(--amb-delay, 0s); }
+.amb-dash    { stroke-dasharray: 4 8; animation: amb-dash 3s linear infinite; }
+
+@media (max-width: 767px) {
+  .amb-aurora, .amb-gradtext, .amb-float.amb-desktop-only, .amb-ring { animation: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .amb, .amb-float, .amb-breathe, .amb-aurora, .amb-ring, .amb-dash, .amb-gradtext, .amb-tick,
+  .amb-beam::before, .amb-shimmer::after { animation: none !important; }
+  .amb-beam::before { opacity: 0; }
+  .amb-shimmer::after { display: none; }
+}
+
+/* Stagger the decorative light on the automation benefit cards. */
+.amb-beam { --amb-beam-dur: 9s; --amb-beam-color: #22C55E; }
+.amb-beam:nth-child(2) { --amb-delay: -1.1s; }
+.amb-beam:nth-child(3) { --amb-delay: -2.3s; }
+.amb-beam:nth-child(4) { --amb-delay: -3.4s; }
+.amb-beam:nth-child(5) { --amb-delay: -4.6s; }
+.amb-beam:nth-child(6) { --amb-delay: -5.7s; }

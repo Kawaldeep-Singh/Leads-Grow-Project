@@ -189,6 +189,10 @@ export function Hero({
               window.location.assign('/services/affiliate-marketing');
               return;
             }
+            if (serviceTitle === 'Marketing Automation') {
+              window.location.assign('/services/marketing-automation');
+              return;
+            }
             if (serviceTitle === 'Offline Marketing') {
               window.location.assign('/services/offline-marketing');
               return;
