@@ -109,7 +109,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAudit, theme }) => {
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about' },
     { label: 'Services', href: '/#services', hasMegaMenu: true },
-    { label: 'Contact Us', href: '#' },
+    { label: 'Contact Us', href: '/contact' },
     { label: 'Careers', href: '#' },
     // { label: 'Tech Stack', href: '/#tech-stack' },
     // { label: 'Testimonials', href: '/#testimonials' },

@@ -51,7 +51,7 @@ export const FooterBottomBar: React.FC<FooterBottomBarProps> = ({
           •
         </span>
         <Link
-          href="#"
+          href="/sitemap"
           className="inline-flex min-h-11 items-center px-1 hover:text-white transition-colors duration-200"
         >
           Sitemap

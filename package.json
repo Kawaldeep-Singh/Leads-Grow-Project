@@ -10,6 +10,7 @@
     "test:about": "playwright test tests/about-content.spec.ts",
     "test:service": "playwright test tests/service-content.spec.ts",
     "test:legal": "playwright test tests/legal-content.spec.ts",
+    "test:contact": "playwright test tests/contact.spec.ts",
     "check:responsive": "node scripts/responsive-check.js"
   },
   "dependencies": {
