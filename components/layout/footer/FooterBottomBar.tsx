@@ -35,7 +35,7 @@ export const FooterBottomBar: React.FC<FooterBottomBarProps> = ({
       {/* ── Center: Legal & Sitemap Links (Properly Centered) ── */}
       <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-center sm:gap-x-4">
         <Link
-          href="#"
+          href="/privacy-policy"
           className="inline-flex min-h-11 items-center px-1 hover:text-white transition-colors duration-200"
         >
           Privacy Policy
