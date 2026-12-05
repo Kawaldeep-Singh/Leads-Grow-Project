@@ -4,7 +4,7 @@ import { ArrowRight, Check, Upload, X } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { JobOpenings } from './JobOpenings';
-// new change
+
 import { Modal } from '@/components/ui/Modal';
 import { careersPage as c } from '@/data/careers';
 import { clean, fields, fileError, validate, type Field } from '@/lib/careers/validation';
