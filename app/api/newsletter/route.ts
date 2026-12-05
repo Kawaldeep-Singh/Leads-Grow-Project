@@ -33,7 +33,7 @@ export async function POST(req: Request) {
       );
     }
     return NextResponse.json(
-      { success: false, message: error.message || 'Internal server error' },
+      { success: false, message: 'Unable to subscribe. Please try again.' },
       { status: 500 }
     );
   }

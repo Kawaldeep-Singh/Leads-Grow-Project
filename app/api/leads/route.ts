@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { saveLead } from '@/lib/storage';
 import { sendLeadNotifications } from '@/lib/mailer';
+import { emailNotificationsEnabled } from '@/lib/admin/settings';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,19 +12,19 @@ const leadSchema = z.object({
   phone: z.string().min(7, 'Please enter a valid phone number'),
   service: z.string().min(2, 'Please select a service'),
   message: z.string().optional().default(''),
-  source: z.enum(['home-cta', 'modal', 'newsletter', 'custom']).optional().default('modal'),
+  source: z.string().trim().max(120).optional().default('modal'),
 });
 
 export async function POST(req: Request) {
   try {
     const body = await req.json();
     const validatedData = leadSchema.parse(body);
-    const savedLead = await saveLead(validatedData);
+    let sourcePage = '';
+    try { const referer = req.headers.get('referer'); if (referer) sourcePage = new URL(referer).pathname.slice(0, 500); } catch { /* Ignore malformed referrer. */ }
+    const savedLead = await saveLead({ ...validatedData, sourcePage });
 
     // Asynchronously send emails (does not block HTTP response)
-    sendLeadNotifications(savedLead).catch((err) => {
-      console.error('Background email dispatch error:', err);
-    });
+    if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS && await emailNotificationsEnabled().catch(() => false)) sendLeadNotifications(savedLead).catch(() => { console.error('Lead notification failed'); });
 
     return NextResponse.json(
       {
@@ -48,7 +49,7 @@ export async function POST(req: Request) {
       );
     }
     return NextResponse.json(
-      { success: false, message: error.message || 'Internal server error' },
+      { success: false, message: 'Unable to submit your request. Please try again.' },
       { status: 500 }
     );
   }

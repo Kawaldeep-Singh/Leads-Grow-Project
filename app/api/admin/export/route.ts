@@ -1,0 +1,4 @@
+import { NextResponse } from 'next/server';
+import { currentAdmin } from '@/lib/admin/auth';
+import { getDatabase } from '@/lib/mongodb';
+export async function GET(){try{if(!await currentAdmin())return new NextResponse('Unauthorized',{status:401});const db=await getDatabase();const rows=await db.collection('leads').find({}).sort({createdAt:-1}).limit(10000).toArray();const columns=['name','email','phone','service','message','sourcePage','source','status','followUpAt','createdAt'];const cell=(value:unknown)=>{let s=String(value??'');if(/^[\s]*[=+\-@\t\r]/.test(s))s="'"+s;return `"${s.replace(/"/g,'""')}"`};const csv=[columns.join(','),...rows.map(row=>columns.map(key=>cell(row[key])).join(','))].join('\r\n');return new NextResponse(csv,{headers:{'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="leads.csv"','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})}catch{return new NextResponse('Unavailable',{status:503})}}
