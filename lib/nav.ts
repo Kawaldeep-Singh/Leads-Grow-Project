@@ -3,6 +3,7 @@ export const NAV_ROUTE_MAP = {
   About: { path: '/about', exact: false },
   Services: { path: '/services', exact: false },
   'Contact Us': { path: '/contact', exact: true },
+  Careers: { path: '/careers', exact: false },
 } as const;
 
 export const HOME_SCROLL_NAV_MAP = [

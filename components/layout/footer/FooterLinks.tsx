@@ -40,7 +40,7 @@ export const FooterLinks: React.FC<FooterLinksProps> = ({ onAnchorClick }) => {
     { label: 'Tech Stack', href: '/#tech-stack' },
     { label: 'Case Studies / Portfolio', href: '/#testimonials' },
     { label: 'Growth Insights & Blog', href: '#' },
-    { label: 'Careers (We are hiring!)', href: '#' },
+    { label: 'Careers (We are hiring!)', href: '/careers' },
     { label: 'Get Free Consultation', href: '/#cta' },
   ];
 
