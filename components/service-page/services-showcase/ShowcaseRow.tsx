@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { Building2, Code2, FileText, Images, LayoutDashboard, LayoutGrid, RefreshCw, ShieldCheck, ShoppingCart, Store, Wrench } from 'lucide-react';
+import { Building2, Code2, FileText, Images, LayoutDashboard, LayoutGrid, RefreshCw, ShoppingCart, Store, Wrench } from 'lucide-react';
 import { useGSAP } from '@gsap/react';
 import type { WebsiteDevelopmentMedia } from '@/data/servicePages/website-development.media';
 import { gsap, registerGsapPlugins } from '@/lib/gsap-register';
@@ -70,7 +70,6 @@ export function ShowcaseRow({ index, name, active, mobile, media, onActivate, on
       </span>
       <span ref={iconRef} className="showcase-icon-tile" aria-hidden="true">
         <ServiceIcon className="showcase-icon" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" />
-        {index === 9 && <ShieldCheck className="showcase-icon-shield" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" />}
       </span>
       <span className="showcase-row-name-wrap"><span className="showcase-row-name">{name}</span></span>
       <span ref={arrowRef} className={`showcase-arrow ${active ? 'showcase-arrow-active' : ''}`} aria-hidden="true">
@@ -115,9 +114,7 @@ export function ShowcaseRow({ index, name, active, mobile, media, onActivate, on
         .showcase-row-active .showcase-row-index-line { width:28px; }
         .showcase-icon-tile { position:relative; display:grid; width:44px; height:44px; flex:none; place-items:center; overflow:hidden; border:1px solid rgba(11,15,13,.08); border-radius:14px; color:rgba(11,15,13,.55); background:#fff; transition:background-color .25s,border-color .25s,color .25s; }
         .showcase-icon { width:22px; height:22px; }
-        .showcase-icon-shield { position:absolute; right:2px; bottom:3px; width:12px; height:12px; padding:1px; border-radius:4px; color:#16A34A; background:#fff; }
         .showcase-row-active .showcase-icon-tile { border-color:#16A34A; color:#fff; background:#16A34A; }
-        .showcase-row-active .showcase-icon-shield { color:#16A34A; background:#fff; }
         .showcase-row-name-wrap { position:relative; display:block; min-width:0; flex:1; transition:transform .4s cubic-bezier(.16,1,.3,1); }
         .showcase-row-name { position:relative; display:inline-block; max-width:100%; color:#627068; font:700 clamp(1.4rem,1.1rem + 1.4vw,2.4rem)/1.15 var(--font-display); letter-spacing:-.02em; transition:color .25s; }
         .showcase-row-name::after { position:absolute; right:0; bottom:-5px; left:0; height:2px; border-radius:2px; background:#16A34A; content:''; transform:scaleX(0); transform-origin:left center; transition:transform .45s cubic-bezier(.215,.61,.355,1); }

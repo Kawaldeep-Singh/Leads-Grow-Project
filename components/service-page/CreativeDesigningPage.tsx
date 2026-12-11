@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type KeyboardEvent, type ReactNode } from 'react';
+import { useRef, useState, type PointerEvent as ReactPointerEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { Eye, ShieldCheck, UsersRound, Trophy, Check, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import { useGSAP } from '@gsap/react';
 import type { CreativeDesigningContent, CreativeDesigningSection } from '@/data/servicePages/creative-designing';
@@ -11,8 +11,6 @@ import { Industries } from '@/components/sections/Industries';
 import { ServicePageHero } from './ServicePageHero';
 import { Accent, SectionHeading } from './SectionHeading';
 import { Artboard, CursorArrow, PenHandles, Ruler, StickyNote, SwatchRow, Tape, StudioDoodle, artifactIllustrations } from './mockups/studio/StudioKit';
-import { ServicesPhotoV2 } from './services-photo/ServicesPhotoV2';
-import { ServicesViewToggle, type ServicesView } from './services-photo/ServicesViewToggle';
 
 const ink = '#0B0F0D';
 
@@ -146,7 +144,7 @@ function CreativeWhy({ content }: { content: CreativeDesigningContent }) {
   </section>;
 }
 
-function Pinboard({ content, onChangeView }: { content: CreativeDesigningContent; onChangeView: (view: ServicesView) => void }) {
+function Pinboard({ content }: { content: CreativeDesigningContent }) {
   const rootRef = useRef<HTMLElement>(null);
   const cardRefs = useRef<HTMLLIElement[]>([]);
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
@@ -158,7 +156,7 @@ function Pinboard({ content, onChangeView }: { content: CreativeDesigningContent
     gsap.fromTo(cards, { opacity: 0, y: -40, rotate: (index) => index % 2 ? 8 : -8 }, { opacity: 1, y: 0, rotate: (index) => [-2,2,-1,3,-3,1,-2,2,-1,0][index], duration: .65, stagger: .07, ease: 'expo.out', scrollTrigger: { trigger: rootRef.current, start: 'top 82%', once: true } });
   }, { scope: rootRef, dependencies: [reducedMotion], revertOnUpdate: true });
   return <section ref={rootRef} aria-labelledby="creative-services-title" className="section-y overflow-hidden bg-[#0B0F0D] text-white">
-    <div className="site-container"><div className="mb-6 flex justify-end"><ServicesViewToggle value="v1" onChange={onChangeView}/></div><SectionHeading dark id="creative-services-title" eyebrow={content.services.eyebrow} title={content.services.title} text={content.services.text} />
+    <div className="site-container"><SectionHeading dark id="creative-services-title" eyebrow={content.services.eyebrow} title={content.services.title} text={content.services.text} />
       <ul className="mt-10 grid grid-cols-2 gap-3 rounded-[26px] border border-white/[.08] bg-[#111815] p-3 sm:grid-cols-2 sm:gap-5 sm:p-6 lg:grid-cols-12 lg:gap-6 lg:p-8">
         {content.services.items.map((item,index)=>{const Artifact=artifactIllustrations[index];const wide=index===9;const spans=['lg:col-span-5','lg:col-span-3','lg:col-span-4','lg:col-span-4','lg:col-span-3','lg:col-span-5','lg:col-span-4','lg:col-span-4','lg:col-span-4','lg:col-span-12'];return <li key={item} ref={(node)=>{if(node)cardRefs.current[index]=node;}} onMouseEnter={()=>{if(matchMedia('(hover: hover) and (pointer: fine)').matches)setHoveredCard(index);}} onMouseLeave={()=>setHoveredCard(null)} style={{opacity:(hoveredCard!==null&&hoveredCard!==index)?0.72:1}} className={`group relative min-w-0 transition-opacity duration-300 ${spans[index]} ${wide?'col-span-2':''}`}>
           <div className={`relative h-full min-h-[190px] overflow-visible transition duration-300 motion-safe:group-hover:-translate-y-2 motion-safe:group-hover:rotate-0 ${wide?'min-h-[156px]':''}`}>
@@ -249,7 +247,6 @@ function CreativeProcess({ content }: { content: CreativeDesigningContent }) {
             <span aria-hidden="true" className={`absolute -left-[33px] top-8 grid size-4 place-items-center rounded-full border-2 border-[#B6F23D] bg-[#0B0F0D] ${index%2===0?'lg:left-auto lg:-right-[35px]':'lg:right-auto lg:-left-[35px]'}`}><i className="size-1.5 rounded-full bg-[#22C55E]"/></span>
             <div className="flex items-center gap-4"><div className="transition-transform duration-300 motion-safe:group-hover:scale-110 motion-safe:group-hover:-rotate-3"><StudioDoodle index={index}/></div><span aria-hidden="true" className="font-mono text-xl font-bold tracking-wider text-[#22C55E] transition-colors duration-300 group-hover:text-[#B6F23D]">{String(index+1).padStart(2,'0')}</span></div><h3 className="mt-4 font-display text-[20px] font-bold leading-tight transition-colors duration-300 group-hover:text-[#B6F23D] sm:text-[23px]">{step.title}</h3><p className="mt-2 text-[16px] leading-relaxed text-white/[.74] sm:text-[17px]">{step.text}</p>
           </li>)}
-          {!reducedMotion&&<span aria-hidden="true" className="absolute -bottom-8 right-2 hidden size-9 rounded-full bg-[#B6F23D] shadow-[0_0_25px_rgba(182,242,61,.3)] lg:block"><Sparkles className="m-2 size-5 text-[#0B0F0D]"/></span>}
         </ol>
       </div>
     </div>
@@ -257,29 +254,11 @@ function CreativeProcess({ content }: { content: CreativeDesigningContent }) {
   </section>;
 }
 
-export function CreativeDesigningPage({ content, onSelectIndustry, initialServicesView = 'v1' }: { content: CreativeDesigningContent; onSelectIndustry: (name:string)=>void; initialServicesView?: ServicesView }) {
-  const [servicesView, setServicesView] = useState<ServicesView>(initialServicesView);
-  useEffect(() => {
-    setServicesView(initialServicesView);
-  }, [initialServicesView]);
-  useEffect(() => {
-    const syncView = () => setServicesView(new URLSearchParams(window.location.search).get('services') === 'v2' ? 'v2' : 'v1');
-    window.addEventListener('popstate', syncView);
-    return () => window.removeEventListener('popstate', syncView);
-  }, []);
-  const changeServicesView = (view: ServicesView) => {
-    setServicesView(view);
-    const url = new URL(window.location.href);
-    if (view === 'v2') url.searchParams.set('services', 'v2');
-    else url.searchParams.delete('services');
-    window.history.pushState({}, '', `${url.pathname}${url.search}${url.hash}`);
-  };
+export function CreativeDesigningPage({ content, onSelectIndustry }: { content: CreativeDesigningContent; onSelectIndustry: (name:string)=>void }) {
   const registry: Record<CreativeDesigningSection, () => ReactNode> = {
     hero: () => <CreativeHero key="hero" content={content}/> ,
     why: () => <CreativeWhy key="why" content={content}/> ,
-    services: () => servicesView === 'v2'
-      ? <ServicesPhotoV2 key="services-v2" content={content} onChangeView={changeServicesView}/>
-      : <Pinboard key="services-v1" content={content} onChangeView={changeServicesView}/> ,
+    services: () => <Pinboard key="services" content={content}/> ,
     different: () => <CreativeDifference key="different" content={content}/> ,
     process: () => <CreativeProcess key="process" content={content}/> ,
     whyLeadsGrow: () => <AboutStory key="whyLeadsGrow" compact /> ,

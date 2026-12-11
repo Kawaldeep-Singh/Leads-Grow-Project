@@ -57,7 +57,7 @@ export const creativeDesigning = {
       { title: 'Deliver & Execute', text: 'We deliver ready-to-use creatives for your brand.' },
     ],
   },
-  sections: ['hero', 'why', 'services', 'different', 'process', 'whyLeadsGrow', 'industries'],
+  sections: ['hero', 'why', 'services', 'different', 'process', 'industries'],
 } as const;
 
 export type CreativeDesigningContent = typeof creativeDesigning;

@@ -36,7 +36,7 @@ export const marketingAutomation = {
   },
   showSubLabels: false,
   // mounted from existing components (no copy here): "Why Leads Grow" (Home), "Industries We Serve" (same as the Digital Marketing page), the Home "Counters"
-  sections: ['hero', 'what', 'benefits', 'offer', 'whyLeadsGrow', 'industries', 'counters'],
+  sections: ['hero', 'what', 'benefits', 'offer', 'industries', 'counters'],
 } as const;
 
 export type MarketingAutomationContent = typeof marketingAutomation;

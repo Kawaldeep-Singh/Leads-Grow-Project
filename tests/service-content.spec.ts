@@ -146,9 +146,9 @@ test.describe('Website Development service page', () => {
 
     await expect(page.locator('#tech-stack')).toHaveCount(1);
     await expect(page.locator('#stats')).toHaveCount(1);
-    await expect(page.locator('#about-story-title')).toHaveCount(1);
+    await expect(page.locator('#about-story-title')).toHaveCount(0);
     const sectionOrder = await page.locator('main > section').evaluateAll((sections) => sections.map((section) => section.id || section.getAttribute('aria-labelledby') || section.getAttribute('aria-label')));
-    expect(sectionOrder).toEqual(['website-hero-title', 'website-why-title', 'website-services-title', 'website-process-title', 'tech-stack', 'about-story-title', 'stats']);
+    expect(sectionOrder).toEqual(['website-hero-title', 'website-why-title', 'website-services-title', 'website-process-title', 'tech-stack', 'stats']);
 
     const allowed = [
       ...required,
@@ -370,9 +370,6 @@ test.describe('Offline Marketing service page', () => {
       ...offlineMarketing.offer.items.flatMap(({ title, text }) => [title, text]),
       offlineMarketing.cta.title, offlineMarketing.cta.button,
       'Industries We Serve', ...industriesData.map(({ name }) => name),
-      'Leads Grow was built with a simple idea: businesses need more than just marketing; they need the right strategy, creative thinking and consistent execution to grow.',
-      'We bring together different marketing capabilities, from traditional advertising to modern digital solutions, making it easier for businesses to manage their marketing needs through one growth partner.',
-      'Our focus is simple: understand every business, create the right strategy and deliver solutions that make a difference.',
     ];
     const visible = normalizeCopy(await page.locator('main').evaluate((main) => {
       const copy = main.cloneNode(true) as HTMLElement;
@@ -385,14 +382,13 @@ test.describe('Offline Marketing service page', () => {
     }
 
     const sections = page.locator('main > section');
-    await expect(sections).toHaveCount(7);
+    await expect(sections).toHaveCount(6);
     await expect(sections.nth(0)).toHaveAttribute('aria-labelledby', 'offline-hero-title');
     await expect(sections.nth(1)).toHaveAttribute('aria-labelledby', 'offline-why-title');
     await expect(sections.nth(2)).toHaveAttribute('aria-labelledby', 'offline-approach-title');
     await expect(sections.nth(3)).toHaveAttribute('aria-labelledby', 'offline-offer-title');
-    await expect(sections.nth(4)).toHaveAttribute('aria-labelledby', 'about-story-title');
-    await expect(sections.nth(5)).toHaveAttribute('id', 'industries');
-    await expect(sections.nth(6)).toHaveAttribute('aria-labelledby', 'service-cta-title');
+    await expect(sections.nth(4)).toHaveAttribute('id', 'industries');
+    await expect(sections.nth(5)).toHaveAttribute('aria-labelledby', 'service-cta-title');
     await expect(page.locator('section[aria-labelledby="offline-why-title"] ul > li')).toHaveCount(6);
     const approach = page.locator('section[aria-labelledby="offline-approach-title"]');
     await expect(approach.locator('ol')).toHaveCount(2);

@@ -63,7 +63,7 @@ export const performanceMarketing = {
       'Affiliate Marketing',
     ],
   },
-  sections: ['hero', 'why', 'approach', 'whatWeDo', 'platforms', 'whyLeadsGrow', 'industries'],
+  sections: ['hero', 'why', 'approach', 'whatWeDo', 'platforms', 'industries'],
 } as const;
 
 export type PerformanceMarketingContent = typeof performanceMarketing;

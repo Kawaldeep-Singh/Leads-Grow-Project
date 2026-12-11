@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import { useGSAP } from '@gsap/react';
-import { ChartNoAxesCombined, Compass, Crosshair, FileChartColumnIncreasing, PanelsTopLeft, PenLine, Settings2, WalletCards, Megaphone, ChartSpline } from 'lucide-react';
+import { ChartNoAxesCombined, Compass, Lightbulb, Crosshair, FileChartColumnIncreasing, PanelsTopLeft, PenLine, Settings2, WalletCards, Megaphone, ChartSpline } from 'lucide-react';
 import { AboutStory } from '@/components/sections/about/AboutStory';
 import { Industries } from '@/components/sections/Industries';
 import type { PerformanceMarketingContent } from '@/data/servicePages/performance-marketing';
@@ -167,46 +167,97 @@ function PerformanceWhy({ content }: { content: PerformanceMarketingContent }) {
     <div className="site-container">
       <SectionHeading id="performance-why-title" eyebrow={content.why.label} title={<>We Don’t Just Generate Leads. <Accent>We Grow Businesses.</Accent></>} text={content.why.text} />
       <div className="mt-10">
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{content.why.points.map((point, index) => <li key={point} data-n={`0${index + 1}`} ref={(node) => { if (node) cardRefs.current[index] = node; }} className="group relative min-h-[132px] overflow-hidden rounded-[22px] border border-[#0B0F0D]/[.08] bg-white p-4 pt-3 shadow-[0_12px_28px_rgba(11,15,13,.04)] transition duration-300 before:absolute before:right-4 before:top-3 before:font-mono before:text-[11px] before:tracking-[.16em] before:text-[#0B0F0D]/30 before:content-[attr(data-n)] motion-safe:hover:-translate-y-1.5 motion-safe:hover:border-[#16A34A]/40 motion-safe:hover:shadow-[0_18px_34px_rgba(11,15,13,.1)] sm:min-h-[150px] sm:p-[22px]"><MetricVisual index={index}/><span className="mt-2 block pr-5 text-[15px] font-semibold leading-snug sm:text-[17px]">{point}</span></li>)}</ul>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{content.why.points.map((point, index) => <li key={point} data-n={`0${index + 1}`} ref={(node) => { if (node) cardRefs.current[index] = node; }} className="group relative flex min-h-[132px] flex-col items-center justify-center overflow-hidden rounded-[22px] border border-[#0B0F0D]/[.08] bg-white p-4 pt-3 text-center shadow-[0_12px_28px_rgba(11,15,13,.04)] transition duration-300 before:absolute before:right-4 before:top-3 before:font-mono before:text-[11px] before:tracking-[.16em] before:text-[#0B0F0D]/30 before:content-[attr(data-n)] motion-safe:hover:-translate-y-1.5 motion-safe:hover:border-[#16A34A]/40 motion-safe:hover:shadow-[0_18px_34px_rgba(11,15,13,.1)] sm:min-h-[150px] sm:p-[22px]"><MetricVisual index={index}/><span className="mt-2 block px-5 text-[15px] font-semibold leading-snug sm:text-[17px]">{point}</span></li>)}</ul>
       </div>
     </div>
   </section>;
 }
 
-const presets = [
-  [34, 68, 46, 78, 52, 86, 61],
-  [72, 42, 84, 54, 76, 48, 92],
-  [48, 82, 58, 91, 43, 72, 56],
-  [88, 56, 74, 38, 84, 62, 78],
-];
+const approachIcons = [Lightbulb, Compass, Crosshair, WalletCards, PenLine, PanelsTopLeft, ChartSpline];
+const DIAL_RADIUS = 92;
+const DIAL_CIRCUMFERENCE = 2 * Math.PI * DIAL_RADIUS;
 
 function PerformanceApproach({ content }: { content: PerformanceMarketingContent }) {
   const sectionRef = useRef<HTMLElement>(null);
-  const trackRefs = useRef<HTMLSpanElement[]>([]);
-  const knobRefs = useRef<HTMLSpanElement[]>([]);
-  const rootPanelRef = useRef<HTMLDivElement>(null);
-  const [paused, setPaused] = useState(false);
+  const stepRefs = useRef<HTMLLIElement[]>([]);
+  const lineFillRef = useRef<HTMLSpanElement>(null);
+  const [active, setActive] = useState(0);
   const reducedMotion = useReducedMotion();
+  const steps = content.approach.points;
+  const ActiveIcon = approachIcons[active];
+
   useGSAP(() => {
     registerGsapPlugins();
-    if (reducedMotion || paused || !rootPanelRef.current) return;
-    const fills = trackRefs.current.filter(Boolean);
-    const knobs = knobRefs.current.filter(Boolean);
-    if (!fills.length || !knobs.length) return;
-    const timeline = gsap.timeline({ repeat: -1, repeatDelay: 1.1, scrollTrigger: { trigger: sectionRef.current, start: 'top 85%', end: 'bottom top', toggleActions: 'play pause resume pause' } });
-    presets.slice(1).forEach((preset) => {
-      timeline.to(fills, { width: (index) => `${preset[index]}%`, duration: .9, stagger: .06, ease: 'expo.inOut' }, '<');
-      timeline.to(knobs, { left: (index) => `${preset[index]}%`, duration: .9, stagger: .06, ease: 'expo.inOut' }, '<');
-    });
-    return () => timeline.scrollTrigger?.kill();
-  }, { scope: sectionRef, dependencies: [reducedMotion, paused], revertOnUpdate: true });
-  return <section ref={sectionRef} aria-labelledby="performance-approach-title" className="section-y relative overflow-hidden bg-[#0B0F0D] text-white">
+    const items = stepRefs.current.filter(Boolean);
+    if (!items.length) return;
+    // Each step becomes "active" while it crosses the middle of the screen.
+    const triggers = items.map((item, index) => ScrollTrigger.create({
+      trigger: item,
+      start: 'top 58%',
+      end: 'bottom 58%',
+      onToggle: (self) => { if (self.isActive) setActive(index); },
+    }));
+    const list = items[0].parentElement;
+    let fill: gsap.core.Tween | undefined;
+    if (lineFillRef.current && list && !reducedMotion) {
+      fill = gsap.fromTo(lineFillRef.current, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: list, start: 'top 58%', end: 'bottom 58%', scrub: 0.4 } });
+    }
+    if (!reducedMotion) gsap.fromTo(items, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.07, ease: 'expo.out', scrollTrigger: { trigger: list, start: 'top 85%', once: true } });
+    return () => { triggers.forEach((trigger) => trigger.kill()); fill?.scrollTrigger?.kill(); };
+  }, { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true });
+
+  return <section ref={sectionRef} aria-labelledby="performance-approach-title" className="section-y relative isolate overflow-x-clip bg-[#0B0F0D] text-white">
     <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#22C55E]/45 to-transparent"/>
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-[.5] [background-image:linear-gradient(rgba(255,255,255,.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.035)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_30%_40%,black_25%,transparent_75%)]"/>
+    <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-1/3 -z-10 size-[520px] rounded-full bg-[#16A34A]/[.14] blur-[140px]"/>
     <div className="site-container">
-      <SectionHeading dark id="performance-approach-title" eyebrow={content.approach.eyebrow} title={content.approach.title} text={content.approach.text} />
-      <div ref={rootPanelRef} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false); }} className="relative mt-9 overflow-hidden rounded-[26px] border border-white/[.08] bg-[#111815] p-5 shadow-[0_24px_80px_rgba(0,0,0,.28)] sm:p-7 lg:p-10">
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[#16A34A]/0 via-[#B6F23D] to-[#16A34A]/0"/>
-        <ul className="divide-y divide-white/[.07]">{content.approach.points.map((point, index) => <li key={point} data-n={`0${index + 1}`} tabIndex={0} onMouseEnter={(event) => { const fill = event.currentTarget.querySelector<HTMLElement>('[data-fader-fill]'); const knob = event.currentTarget.querySelector<HTMLElement>('[data-fader-knob]'); if (fill) gsap.to(fill, { width: '100%', duration: .25, ease: 'power2.out' }); if (knob) gsap.to(knob, { left: '100%', duration: .25, ease: 'power2.out' }); }} onMouseLeave={(event) => { const fill = event.currentTarget.querySelector<HTMLElement>('[data-fader-fill]'); const knob = event.currentTarget.querySelector<HTMLElement>('[data-fader-knob]'); if (fill && !reducedMotion) gsap.to(fill, { width: `${presets[0][index]}%`, duration: .35, ease: 'power2.out' }); if (knob && !reducedMotion) gsap.to(knob, { left: `${presets[0][index]}%`, duration: .35, ease: 'power2.out' }); }} onFocus={(event) => { const fill = event.currentTarget.querySelector<HTMLElement>('[data-fader-fill]'); const knob = event.currentTarget.querySelector<HTMLElement>('[data-fader-knob]'); if (fill) gsap.to(fill, { width: '100%', duration: .25, ease: 'power2.out' }); if (knob) gsap.to(knob, { left: '100%', duration: .25, ease: 'power2.out' }); }} onBlur={(event) => { if (event.currentTarget.contains(event.relatedTarget as Node | null)) return; const fill = event.currentTarget.querySelector<HTMLElement>('[data-fader-fill]'); const knob = event.currentTarget.querySelector<HTMLElement>('[data-fader-knob]'); if (fill && !reducedMotion) gsap.to(fill, { width: `${presets[0][index]}%`, duration: .35, ease: 'power2.out' }); if (knob && !reducedMotion) gsap.to(knob, { left: `${presets[0][index]}%`, duration: .35, ease: 'power2.out' }); }} className="group grid gap-3 py-4 first:pt-1 last:pb-1 outline-none focus-visible:bg-white/[.025] sm:py-5 md:grid-cols-[1fr_minmax(180px,.62fr)] md:items-center"><div className="flex items-center gap-4"><span aria-hidden="true" className="hidden font-mono text-xs tracking-[.16em] text-white/35 sm:block">{`0${index + 1}`}</span><span className="text-[clamp(1.05rem,.95rem + .6vw,1.5rem)] font-semibold leading-snug text-white transition-colors group-hover:text-[#B6F23D] group-focus-visible:text-[#B6F23D]">{point}</span></div><div aria-hidden="true" className="pl-0 sm:pl-12 md:pl-0"><div className="relative h-1 rounded-full bg-white/[.12]"><span data-fader-fill ref={(node) => { if (node) trackRefs.current[index] = node; }} className="absolute inset-y-0 left-0 w-[var(--fader-width)] rounded-full bg-gradient-to-r from-[#16A34A] to-[#B6F23D]" style={{ '--fader-width': `${presets[0][index]}%` } as CSSProperties}/><span data-fader-knob ref={(node) => { if (node) knobRefs.current[index] = node; }} className="absolute left-[var(--fader-width)] top-1/2 size-[22px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#B6F23D] bg-[#0B0F0D] shadow-[0_0_18px_rgba(34,197,94,.45)] transition-[left,box-shadow] duration-300" style={{ '--fader-width': `${presets[0][index]}%` } as CSSProperties}/></div><div className="mt-2 flex justify-between px-0.5">{Array.from({ length: 12 }, (_, tick) => <i key={tick} className="h-1 w-px bg-white/15"/>)}</div></div></li>)}</ul>
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+        {/* Left: heading + live progress dial (sticky on desktop) */}
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-[120px]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#22C55E]/30 bg-[#16A34A]/10 px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[.18em] text-[#4ADE80]"><span className="size-1.5 rounded-full bg-[#B6F23D]"/>{content.approach.eyebrow}</span>
+            <h2 id="performance-approach-title" className="mt-5 font-display text-[clamp(1.9rem,1.3rem_+_2.4vw,3.2rem)] font-extrabold leading-[1.08] tracking-[-.03em]">{content.approach.title}</h2>
+            <p className="mt-5 max-w-[34em] text-base leading-[1.75] text-white/65 sm:text-[17px]">{content.approach.text}</p>
+            <div aria-hidden="true" className="mt-10 hidden items-center gap-7 lg:flex">
+              <div className="relative grid size-[210px] shrink-0 place-items-center">
+                <svg viewBox="0 0 210 210" className="absolute inset-0 size-full -rotate-90">
+                  <circle cx="105" cy="105" r={DIAL_RADIUS} fill="none" stroke="rgba(255,255,255,.08)" strokeWidth="10"/>
+                  <circle cx="105" cy="105" r={DIAL_RADIUS} fill="none" stroke="url(#approach-dial)" strokeWidth="10" strokeLinecap="round" strokeDasharray={DIAL_CIRCUMFERENCE} strokeDashoffset={DIAL_CIRCUMFERENCE * (1 - (active + 1) / steps.length)} className="transition-[stroke-dashoffset] duration-700 ease-out"/>
+                  <defs><linearGradient id="approach-dial" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#16A34A"/><stop offset="1" stopColor="#B6F23D"/></linearGradient></defs>
+                </svg>
+                {steps.map((step, index) => { const angle = (index / steps.length) * 2 * Math.PI - Math.PI / 2; return <i key={step} className={`absolute size-2.5 rounded-full transition-colors duration-500 ${index <= active ? 'bg-[#B6F23D]' : 'bg-white/20'}`} style={{ left: `calc(50% + ${Math.cos(angle) * DIAL_RADIUS}px - 5px)`, top: `calc(50% + ${Math.sin(angle) * DIAL_RADIUS}px - 5px)` }}/>; })}
+                <div className="grid place-items-center text-center">
+                  <span key={active} className="grid size-14 place-items-center rounded-2xl bg-[#16A34A] text-[#0B0F0D] shadow-[0_0_40px_rgba(34,197,94,.45)]"><ActiveIcon className="size-7" strokeWidth={1.8}/></span>
+                  <span className="mt-3 font-display text-3xl font-extrabold leading-none">{String(active + 1).padStart(2, '0')}<span className="text-base text-white/35"> / {String(steps.length).padStart(2, '0')}</span></span>
+                </div>
+              </div>
+              <div className="min-w-0">
+                <span className="font-mono text-[11px] uppercase tracking-[.18em] text-[#4ADE80]">Now in focus</span>
+                <p className="mt-2 font-display text-xl font-bold leading-snug text-white">{steps[active]}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right: the 7 steps on a progress rail */}
+        <div className="relative lg:col-span-7">
+          <div aria-hidden="true" className="absolute bottom-8 left-[27px] top-8 w-[2px] rounded-full bg-white/[.08] sm:left-[31px]"><span ref={lineFillRef} className="block h-full w-full origin-top rounded-full bg-gradient-to-b from-[#16A34A] to-[#B6F23D]" style={reducedMotion ? undefined : { transform: 'scaleY(0)' }}/></div>
+          <ol className="relative grid gap-4">
+            {steps.map((step, index) => {
+              const Icon = approachIcons[index];
+              const isActive = index === active;
+              const done = index < active;
+              return <li key={step} ref={(node) => { if (node) stepRefs.current[index] = node; }} onMouseEnter={() => setActive(index)} className="relative flex items-center gap-4 sm:gap-6">
+                <span aria-hidden="true" className={`relative z-10 grid size-14 shrink-0 place-items-center rounded-2xl border transition-all duration-500 sm:size-16 ${isActive ? 'scale-110 border-[#B6F23D] bg-[#16A34A] text-[#0B0F0D] shadow-[0_0_36px_rgba(34,197,94,.5)]' : done ? 'border-[#16A34A]/60 bg-[#0F2A1A] text-[#4ADE80]' : 'border-white/10 bg-[#111815] text-white/40'}`}><Icon className="size-6 sm:size-7" strokeWidth={1.8}/></span>
+                <div className={`relative flex min-h-[92px] flex-1 items-center gap-4 overflow-hidden rounded-[22px] border px-5 py-4 transition-all duration-500 sm:px-7 ${isActive ? 'border-[#22C55E]/50 bg-gradient-to-r from-[#16A34A]/25 via-[#111815] to-[#111815] shadow-[0_20px_50px_rgba(0,0,0,.35)] lg:translate-x-2' : 'border-white/[.07] bg-[#111815]/70'}`}>
+                  <span aria-hidden="true" className={`font-display text-[clamp(2rem,1.5rem_+_1.6vw,3rem)] font-black leading-none tracking-[-.04em] transition-colors duration-500 ${isActive ? 'text-[#B6F23D]' : 'text-white/10'}`}>{String(index + 1).padStart(2, '0')}</span>
+                  <h3 className={`text-[clamp(1.05rem,.95rem_+_.5vw,1.4rem)] font-bold leading-snug transition-colors duration-500 ${isActive ? 'text-white' : 'text-white/60'}`}>{step}</h3>
+                  <span aria-hidden="true" className={`ml-auto hidden size-2.5 shrink-0 rounded-full transition-all duration-500 sm:block ${isActive ? 'bg-[#B6F23D] shadow-[0_0_14px_rgba(182,242,61,.9)]' : done ? 'bg-[#16A34A]' : 'bg-white/15'}`}/>
+                </div>
+              </li>;
+            })}
+          </ol>
+        </div>
       </div>
     </div>
   </section>;

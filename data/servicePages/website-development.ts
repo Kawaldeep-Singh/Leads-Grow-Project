@@ -12,7 +12,7 @@ export interface WebsiteDevelopmentContent {
 
 export const websiteDevelopment = {
   slug: 'website-development',
-  sections: ['hero', 'why', 'services', 'process', 'techStack', 'whyLeadsGrow', 'counters'],
+  sections: ['hero', 'why', 'services', 'process', 'techStack', 'counters'],
   hero: {
     eyebrow: 'Website Development',
     lines: ['We Turn Your Ideas', 'into Powerful', 'Websites.'],

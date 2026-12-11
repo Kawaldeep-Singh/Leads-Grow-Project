@@ -51,7 +51,7 @@ export const offlineMarketing = {
     button: 'Talk to Our Experts', // TODO(owner): replace with approved copy
   },
   showSubLabels: false,
-  sections: ['hero', 'why', 'approach', 'offer', 'whyLeadsGrow', 'industries', 'cta'],
+  sections: ['hero', 'why', 'approach', 'offer', 'industries', 'cta'],
 } as const;
 
 export type OfflineMarketingContent = typeof offlineMarketing;

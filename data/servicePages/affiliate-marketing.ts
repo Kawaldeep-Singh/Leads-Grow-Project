@@ -23,7 +23,7 @@ export const affiliateMarketing = {
     text: 'We work across different affiliate channels to connect your brand with potential customers. From content creators and influencers to publishers and affiliate networks, we help you build partnerships that drive awareness, traffic and sales.',
     items: ['Influencer & Creator Partnerships', 'Bloggers & Content Publishers', 'Coupon & Deal Websites', 'Social Media Affiliates', 'Cashback & Rewards Platforms'],
   },
-  sections: ['hero', 'what', 'benefits', 'services', 'channels', 'whyLeadsGrow', 'industries'],
+  sections: ['hero', 'what', 'benefits', 'services', 'channels', 'industries'],
 } as const;
 
 export type AffiliateMarketingContent = typeof affiliateMarketing;

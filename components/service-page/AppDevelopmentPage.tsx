@@ -228,17 +228,33 @@ function AppHero({ content }: { content: AppDevelopmentContent }) {
 }
 
 function AppWhy({ content }: { content: AppDevelopmentContent }) {
-  return <section aria-labelledby="app-why-title" className="section-y overflow-hidden bg-[#F6FAF7] text-[#0B0F0D]">
+  return <section aria-labelledby="app-why-title" className="section-y relative isolate overflow-hidden bg-[#F6FAF7] text-[#0B0F0D]">
+    {/* Background: dot grid fading out, soft green glows and a ghost word */}
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(rgba(22,163,74,.16)_1.2px,transparent_1.2px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_70%_50%,black_20%,transparent_70%)]" />
+    <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-10 -z-10 size-[560px] rounded-full bg-[#22C55E]/[.12] blur-[120px]" />
+    <div aria-hidden="true" className="pointer-events-none absolute -left-32 bottom-0 -z-10 size-[420px] rounded-full bg-[#B6F23D]/[.16] blur-[110px]" />
+    <span aria-hidden="true" className="pointer-events-none absolute -bottom-6 left-0 -z-10 select-none font-display text-[clamp(6rem,18vw,16rem)] font-black leading-none tracking-[-.06em] text-[#0B0F0D]/[.03]">MOBILE</span>
     <div className="site-container">
     <SectionHeading id="app-why-title" title={content.why.title} />
-    <div className="mt-8 grid items-center gap-10 lg:mt-10 lg:grid-cols-12 lg:gap-12">
+    <div className="mt-6 grid items-center gap-10 lg:mt-6 lg:grid-cols-12 lg:gap-12">
       <div className="lg:col-span-5">
-        <p className="max-w-[52ch] text-[16px] leading-[1.7] text-[#5B6B63] sm:text-[18px]">{content.why.text}</p>
+        <p className="max-w-[52ch] border-l-4 border-[#16A34A] pl-5 text-[16px] leading-[1.7] text-[#5B6B63] sm:text-[18px]">{content.why.text}</p>
+        <div aria-hidden="true" className="mt-8 flex flex-wrap items-center gap-3">
+          {[Bell, Heart, Zap, LockKeyhole, Star].map((Icon, index) => <span key={index} className={`grid size-12 place-items-center rounded-2xl border shadow-[0_10px_26px_rgba(11,15,13,.08)] ${index === 0 ? 'border-[#16A34A] bg-[#16A34A] text-white' : 'border-[#0B0F0D]/[.08] bg-white text-[#16A34A]'}`}><Icon className="size-5" /></span>)}
+          <span className="ml-1 h-px w-10 bg-[#16A34A]/40" />
+          <span className="grid size-12 place-items-center rounded-2xl bg-[#0B0F0D] text-[#B6F23D]"><Smartphone className="size-5" /></span>
+        </div>
       </div>
-      <div className="relative mx-auto flex h-[420px] w-full max-w-[420px] items-center justify-center sm:h-[440px] lg:col-span-7 lg:h-[470px]">
+      <div className="relative mx-auto flex h-[400px] w-full max-w-[420px] items-center justify-center sm:h-[410px] lg:col-span-7 lg:h-[420px]">
         {content.showSubLabels && <div className="absolute left-1 top-0 z-10 lg:left-[-4%]"><Eyebrow tone="ink">{content.why.subLabel}</Eyebrow></div>}
         <div aria-hidden="true" className="absolute inset-[10%] rounded-full bg-gradient-to-br from-[#22C55E]/20 via-[#B6F23D]/10 to-transparent blur-3xl" />
-        <PhoneFrame variant="punch" decorative={false} className="relative h-[95%] aspect-[9/16] w-auto max-w-[320px] rotate-[1.5deg] shadow-[0_30px_70px_rgba(0,0,0,.28)]">
+        <div aria-hidden="true" className="absolute left-1/2 top-1/2 size-[400px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#16A34A]/25 sm:size-[440px] lg:size-[480px]" />
+        <div aria-hidden="true" className="absolute left-1/2 top-1/2 size-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#16A34A]/15 sm:size-[360px] lg:size-[400px]" />
+        <span aria-hidden="true" className="absolute -left-2 top-[18%] z-20 grid size-12 place-items-center rounded-2xl border border-white bg-white text-[#16A34A] shadow-[0_14px_30px_rgba(11,15,13,.14)] motion-safe:animate-[bounce_3.2s_ease-in-out_infinite] sm:-left-8"><Bell className="size-5" /></span>
+        <span aria-hidden="true" className="absolute -right-2 top-[30%] z-20 grid size-12 place-items-center rounded-2xl bg-[#B6F23D] text-[#0B0F0D] shadow-[0_14px_30px_rgba(11,15,13,.14)] motion-safe:animate-[bounce_3.8s_ease-in-out_infinite] sm:-right-8"><Heart className="size-5 fill-current" /></span>
+        <span aria-hidden="true" className="absolute -left-4 bottom-[22%] z-20 flex items-center gap-1.5 rounded-full border border-[#0B0F0D]/[.06] bg-white px-3 py-2 text-[12px] font-bold text-[#0B0F0D] shadow-[0_14px_30px_rgba(11,15,13,.14)] sm:-left-12"><Star className="size-3.5 fill-[#16A34A] text-[#16A34A]" />4.9</span>
+        <span aria-hidden="true" className="absolute -right-4 bottom-[12%] z-20 grid size-11 place-items-center rounded-full bg-[#0B0F0D] text-[#22C55E] shadow-[0_14px_30px_rgba(11,15,13,.2)] sm:-right-10"><Zap className="size-5" /></span>
+        <PhoneFrame variant="punch" decorative={false} className="relative h-[97%] aspect-[10/16] w-auto max-w-[320px] rotate-[1.5deg] shadow-[0_30px_70px_rgba(0,0,0,.28)]">
           <div className="absolute inset-0 bg-gradient-to-b from-[#15803D] via-[#14532D] to-[#0F2A1A]" />
           <div className="absolute inset-x-0 -top-10 h-44 bg-[radial-gradient(circle_at_50%_0%,rgba(182,242,61,.35),transparent_70%)]" />
           <div className="absolute inset-x-0 bottom-0 h-1/2 bg-[radial-gradient(circle_at_50%_100%,rgba(34,197,94,.3),transparent_70%)]" />
@@ -267,9 +283,9 @@ function AppWhy({ content }: { content: AppDevelopmentContent }) {
                 <div className="flex items-center gap-2.5 rounded-2xl border border-white/80 bg-white/[0.95] p-2.5 sm:p-3 shadow-[0_8px_20px_rgba(0,0,0,.12)] backdrop-blur-xl transition hover:-translate-y-0.5">
                   <AppIcon className="size-8 shrink-0 rounded-xl" />
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5">
-                      <span className="size-1.5 shrink-0 rounded-full bg-[#16A34A]" />
-                      <span className="truncate text-[13px] font-bold text-[#0B0F0D] sm:text-[14px]">
+                    <div className="flex items-start gap-1.5">
+                      <span className="mt-1 size-1.5 shrink-0 rounded-full bg-[#16A34A]" />
+                      <span className="text-[12px] font-bold leading-tight text-[#0B0F0D] sm:text-[13px]">
                         {benefit}
                       </span>
                     </div>
