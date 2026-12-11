@@ -12,6 +12,7 @@ import type { DigitalMarketingContent } from '@/data/servicePages';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { gsap, registerGsapPlugins, ScrollTrigger } from '@/lib/gsap-register';
 import { Eyebrow } from './ServiceUI';
+import { Accent, SectionHeading } from './SectionHeading';
 
 const serviceIcons = [Search, Share2, Target, InfinityIcon, Network, FileText, MessageCircle, Mail, MessagesSquare];
 const hubIcons = [Search, Heart, Network, Mail, Megaphone];
@@ -105,11 +106,11 @@ function RevealWords({ text, className = '' }: { text: string; className?: strin
 export function ServiceOverview({ content }: { content: DigitalMarketingContent }) {
   const reducedMotion = useReducedMotion();
   return (
-    <section aria-labelledby="service-what-title" className="relative overflow-hidden bg-[#F6FAF7] py-20 text-[#0B0F0D] sm:py-28">
+    <section aria-labelledby="service-what-title" className="section-y relative overflow-hidden bg-[#F6FAF7] text-[#0B0F0D]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.24] [background-image:radial-gradient(rgba(22,163,74,0.2)_0.75px,transparent_0.75px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)]" />
-      <div className="mx-auto w-[90%] lg:w-[85%] max-w-7xl">
-        <h2 id="service-what-title" className="max-w-none font-display text-[clamp(1.5rem,2.3vw,2.4rem)] font-extrabold leading-[1.12] tracking-[-0.03em] lg:whitespace-nowrap">{content.what.title}</h2>
-        <div className="mt-7 grid grid-cols-1 gap-8 lg:mt-9 lg:grid-cols-12 lg:gap-x-12">
+      <div className="site-container">
+        <SectionHeading id="service-what-title" title={content.what.title} />
+        <div className="mt-10 grid grid-cols-1 gap-8 lg:mt-12 lg:grid-cols-12 lg:gap-x-12">
           <div className="lg:col-span-5">
             <HubScene reducedMotion={reducedMotion} />
           </div>
@@ -150,7 +151,7 @@ export function ServiceCatalog({ content }: { content: DigitalMarketingContent }
       <div className="pointer-events-none absolute left-1/2 -top-24 -translate-x-1/2 h-64 w-[600px] rounded-full bg-[#22C55E]/[0.05] blur-[120px]" />
       <div className="pointer-events-none absolute right-0 bottom-0 h-64 w-80 rounded-full bg-[#16A34A]/[0.04] blur-[100px]" />
 
-      <div className="relative z-10 mx-auto w-[85%] max-w-7xl">
+      <div className="site-container relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
           <div>
             <Eyebrow>{content.services.eyebrow}</Eyebrow>
@@ -266,7 +267,7 @@ export function ServiceProof({ content }: { content: DigitalMarketingContent }) 
     <section
       ref={sectionRef}
       aria-labelledby="service-proof-title"
-      className="relative isolate overflow-hidden bg-[#F6FAF7] py-20 text-[#0B0F0D] sm:py-28 border-y border-[#E2EBE5]"
+      className="section-y relative isolate overflow-hidden bg-[#F6FAF7] text-[#0B0F0D] border-y border-[#E2EBE5]"
     >
       {/* Ambient background glow & subtle dot pattern */}
       <div
@@ -282,32 +283,13 @@ export function ServiceProof({ content }: { content: DigitalMarketingContent }) 
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(#16A34A_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.12] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_60%,transparent_100%)]"
       />
 
-      <div className="relative z-10 mx-auto w-[85%] max-w-7xl">
-        <div className="max-w-3xl max-[639px]:mx-auto max-[639px]:text-center">
-          {/* Eyebrow Pill */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#16A34A]/10 border border-[#16A34A]/25 text-xs font-mono uppercase tracking-wider mb-4 font-semibold shadow-xs max-[639px]:mx-auto">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#16A34A] opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#16A34A]" />
-            </span>
-            <span>{content.why.eyebrow}</span>
-          </div>
-
-          {/* Title with Gradient Text */}
-          <h2
-            id="service-proof-title"
-            className="font-display text-[clamp(2rem,4vw,3.5rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0B0F0D] max-[639px]:text-center"
-          >
-            More Than Marketing.{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#16A34A] to-[#22C55E]">
-              A Partner in Your Growth.
-            </span>
-          </h2>
-
-          <p className="mt-3.5 text-xs sm:text-sm md:text-base text-[#475569] max-w-2xl leading-relaxed">
-            Data-backed digital marketing designed to dominate search engines, capture high-intent buyers, and scale predictable revenue.
-          </p>
-        </div>
+      <div className="site-container relative z-10">
+        <SectionHeading
+          id="service-proof-title"
+          eyebrow={content.why.eyebrow}
+          title={<>More Than Marketing. <Accent>A Partner in Your Growth.</Accent></>}
+          text="Data-backed digital marketing designed to dominate search engines, capture high-intent buyers, and scale predictable revenue."
+        />
 
         {/* 5 Distinct Boxes Responsive Grid */}
         <ul className="mt-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-5">
@@ -412,10 +394,10 @@ export function ServiceProof({ content }: { content: DigitalMarketingContent }) 
 
 export function ServiceIndustries({ content, onSelectIndustry }: { content: DigitalMarketingContent; onSelectIndustry: (name: string) => void }) {
   return (
-    <section aria-labelledby="service-industries-title" className="overflow-hidden bg-[#F6FAF7] py-20 text-[#0B0F0D] sm:py-24">
-      <div className="mx-auto w-[85%] max-w-7xl">
-        <h2 id="service-industries-title" className="font-display text-[clamp(1.65rem,3.5vw,3rem)] font-extrabold leading-[1.08] tracking-[-0.03em]">{content.industries.title}</h2>
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+    <section aria-labelledby="service-industries-title" className="section-y overflow-hidden bg-[#F6FAF7] text-[#0B0F0D]">
+      <div className="site-container">
+        <SectionHeading id="service-industries-title" title={content.industries.title} />
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
           {industriesData.map((industry) => <button key={industry.id} type="button" onClick={() => onSelectIndustry(industry.name)} className="group flex min-h-14 items-center justify-between gap-2 rounded-full border border-[#0B0F0D]/10 bg-white px-4 py-3 text-left text-sm font-semibold transition-colors hover:border-[#16A34A]/45 hover:bg-[#0B0F0D] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16A34A] sm:px-5 sm:text-base">
             <span>{industry.name}</span><ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-[#16A34A] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </button>)}
@@ -425,7 +407,7 @@ export function ServiceIndustries({ content, onSelectIndustry }: { content: Digi
   );
 }
 
-export function ServiceCTA({ content, locationMotif = false }: { content: { cta: { eyebrow?: string; title: string; text?: string; button: string } }; locationMotif?: boolean }) {
+export function ServiceCTA({ content, locationMotif = false, centered = false }: { content: { cta: { eyebrow?: string; title: string; text?: string; button: string } }; locationMotif?: boolean; centered?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<SVGCircleElement>(null);
@@ -450,7 +432,7 @@ export function ServiceCTA({ content, locationMotif = false }: { content: { cta:
   }, { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true });
 
   return (
-      <section ref={sectionRef} aria-labelledby="service-cta-title" className="relative isolate overflow-hidden bg-[#16A34A] py-20 text-white sm:py-28">
+      <section ref={sectionRef} aria-labelledby="service-cta-title" className="section-y relative isolate overflow-hidden bg-[#16A34A] text-white">
       {locationMotif && <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(255,255,255,.13),transparent_45%),radial-gradient(ellipse_at_50%_100%,rgba(11,15,13,.18),transparent_62%)]"/>}
       <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" fill="none">
         <circle ref={ringRef} cx="1200" cy="420" r="180" stroke="white" strokeOpacity=".15" strokeWidth="1.5" />
@@ -458,7 +440,7 @@ export function ServiceCTA({ content, locationMotif = false }: { content: { cta:
           {locationMotif && <><circle cx="1190" cy="355" r="118" stroke="white" strokeOpacity=".08" strokeWidth="1.5"/><path d="M1190 80c-112 0-203 91-203 203 0 142 203 310 203 310s203-168 203-310c0-112-91-203-203-203Z" stroke="white" strokeOpacity=".1" strokeWidth="2"/><path d="m1053 408 115-124v78l171-177-79 193-55-30-96 110v-76z" fill="white" fillOpacity=".05" stroke="white" strokeOpacity=".11" strokeWidth="2" strokeLinejoin="round"/></>}
         <path d="M1100 660 1400 210M1230 660 1440 330" stroke="white" strokeOpacity=".1" strokeWidth="5" />
       </svg>
-      <div ref={contentRef} className={`relative z-10 mx-auto w-[85%] max-w-7xl ${locationMotif ? 'flex flex-col items-center text-center' : ''}`}>
+      <div ref={contentRef} className={`site-container relative z-10 ${locationMotif || centered ? 'flex flex-col items-center text-center' : ''}`}>
           {content.cta.eyebrow && <Eyebrow tone="ink">{content.cta.eyebrow}</Eyebrow>}
         {locationMotif && <div aria-hidden="true" className="relative mb-7 grid size-[68px] place-items-center rounded-full border border-white/35 bg-white/[.11] shadow-[0_0_42px_rgba(255,255,255,.16)]">
           <span className="absolute inset-[7px] rounded-full border border-[#B6F23D]/55"/>

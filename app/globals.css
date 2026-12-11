@@ -34,6 +34,43 @@
   --text-dark: #0B0F0D;
   --text-muted: #5B6B63;
   --text-on-dark-muted: #9FB0A7;
+
+  /* Site-wide content width: every section from nav to footer lines up on this. */
+  --site-width: 85%;
+  --site-max: 80rem;
+  /* Gap between a full-bleed element's edge and the site-container edge.
+     Use inside an element with `@container` (cqw = 1% of that element). Keep 85 in sync with --site-width. */
+  --site-gutter: calc((100cqw - min(85cqw, var(--site-max))) / 2);
+
+  /* Top/bottom space of a content section (service pages). Change it here only. */
+  --section-y: 56px;
+}
+
+@media (min-width: 640px) {
+  :root { --section-y: 64px; }
+}
+@media (min-width: 1024px) {
+  :root { --section-y: 80px; }
+}
+
+/* Standard vertical padding for a section. */
+@utility section-y {
+  padding-block: var(--section-y);
+}
+
+/* Shared section container. Use this instead of per-section w-[..] max-w-.. mx-auto. */
+@utility site-container {
+  width: var(--site-width);
+  max-width: var(--site-max);
+  margin-inline: auto;
+}
+
+/* Pin an absolutely positioned element to the site-container's left/right edge. */
+@utility site-inset-l {
+  left: calc((100% - min(var(--site-width), var(--site-max))) / 2);
+}
+@utility site-inset-r {
+  right: calc((100% - min(var(--site-width), var(--site-max))) / 2);
 }
 
 html {

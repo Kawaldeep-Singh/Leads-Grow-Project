@@ -8,7 +8,7 @@
   background: var(--sitemap-ink);
 }
 
-.sitemap-container { width: 85%; max-width: 80rem; margin-inline: auto; }
+.sitemap-container { width: var(--site-width); max-width: var(--site-max); margin-inline: auto; }
 .sitemap-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--sitemap-ink); color: #fff; }
 .sitemap-hero::before { position: absolute; z-index: -1; top: -14rem; left: 8%; width: min(70vw, 900px); aspect-ratio: 1.7; border-radius: 50%; background: radial-gradient(ellipse, rgba(34,197,94,.17), transparent 68%); filter: blur(36px); content: ''; }
 .sitemap-hero-inner { min-height: 410px; display: flex; align-items: center; justify-content: space-between; gap: 48px; padding-top: 128px; padding-bottom: 56px; }

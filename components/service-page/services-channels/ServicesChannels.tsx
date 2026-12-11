@@ -8,11 +8,12 @@ import { ChannelDial } from './ChannelDial';
 import { ChannelRow } from './ChannelRow';
 import { useActiveChannel } from './useActiveChannel';
 import './services-channels.css';
+import { SectionHeading } from '../SectionHeading';
 
-function renderHeadingWords(value: string, startIndex = 0) {
+function renderHeadingWords(value: string, startIndex = 0, className?: string) {
   return value.split(/(\s+)/).map((word, index) => /\s+/.test(word)
     ? word
-    : <span data-channel-heading-word key={`${startIndex + index}-${word}`}>{word}</span>);
+    : <span data-channel-heading-word className={className} key={`${startIndex + index}-${word}`}>{word}</span>);
 }
 
 function ChannelCount({ count, reducedMotion }: { count: string; reducedMotion: boolean }) {
@@ -23,8 +24,9 @@ function ChannelCount({ count, reducedMotion }: { count: string; reducedMotion: 
           const start = -90 + index * 40 + 3;
           const end = start + 33;
           const point = (angle: number) => ({
-            x: 12 + 9 * Math.cos(angle * Math.PI / 180),
-            y: 12 + 9 * Math.sin(angle * Math.PI / 180),
+            // Rounded so the server and the browser print the same path (avoids a hydration mismatch).
+            x: +(12 + 9 * Math.cos(angle * Math.PI / 180)).toFixed(3),
+            y: +(12 + 9 * Math.sin(angle * Math.PI / 180)).toFixed(3),
           });
           const a = point(start);
           const b = point(end);
@@ -52,7 +54,7 @@ export function ServicesChannels({ content }: { content: DigitalMarketingContent
     registerGsapPlugins();
     const section = sectionRef.current;
     if (!section || reducedMotion) return;
-    const eyebrow = section.querySelector<HTMLElement>('.channel-header__eyebrow');
+    const eyebrow = section.querySelector<HTMLElement>('.svc-eyebrow');
     const words = section.querySelectorAll<HTMLElement>('[data-channel-heading-word]');
     const segments = section.querySelectorAll<SVGPathElement>('[data-count-segment]');
     const ring = section.querySelector<SVGCircleElement>('.channel-dial__ring circle');
@@ -88,13 +90,15 @@ export function ServicesChannels({ content }: { content: DigitalMarketingContent
       <div className="services-channels__glow" aria-hidden="true" />
       <div className="services-channels__container">
         <header className="channel-header">
-          <div className="channel-header__copy">
-            <p className="channel-header__eyebrow"><span>{content.services.eyebrow}</span></p>
-            <h2 id="digital-marketing-services-title" className="channel-header__title">
+          <SectionHeading
+            dark
+            id="digital-marketing-services-title"
+            eyebrow={content.services.eyebrow}
+            title={<>
               {renderHeadingWords('Everything Your Brand Needs to ', 0)}
-              <span className="channel-header__highlight">{renderHeadingWords('Grow Online.', 40)}</span>
-            </h2>
-          </div>
+              {renderHeadingWords('Grow Online.', 40, 'svc-accent')}
+            </>}
+          />
           <ChannelCount count={content.services.count} reducedMotion={reducedMotion} />
         </header>
 

@@ -10,59 +10,15 @@ import {
   Handshake,
   HeartHandshake,
   IndianRupee,
-  LayoutGrid,
   Link2,
   Megaphone,
   Network,
-  Sparkles,
   UsersRound,
 } from 'lucide-react';
 import type { AffiliateMarketingContent } from '@/data/servicePages/affiliate-marketing';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { gsap, registerGsapPlugins } from '@/lib/gsap-register';
-
-export type AffiliateServicesView = 'v1' | 'v2';
-
-export function AffiliateServicesToggle({
-  value,
-  onChange,
-}: {
-  value: AffiliateServicesView;
-  onChange: (value: AffiliateServicesView) => void;
-}) {
-  return (
-    <div
-      aria-label="Affiliate services display style"
-      role="group"
-      className="inline-flex items-center gap-1 rounded-full border border-[#0B0F0D]/12 bg-white p-1 shadow-[0_8px_24px_rgba(11,15,13,.08)]"
-    >
-      <button
-        type="button"
-        aria-label="Show list view (Variant 1)"
-        aria-pressed={value === 'v1'}
-        onClick={() => onChange('v1')}
-        className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-bold tracking-wide transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16A34A] ${
-          value === 'v1' ? 'bg-[#0B0F0D] text-[#B6F23D]' : 'text-[#526058] hover:text-[#0B0F0D]'
-        }`}
-      >
-        <LayoutGrid aria-hidden="true" className="size-3.5" />
-        <span aria-hidden="true">V1</span>
-      </button>
-      <button
-        type="button"
-        aria-label="Show interactive animated view (Variant 2)"
-        aria-pressed={value === 'v2'}
-        onClick={() => onChange('v2')}
-        className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-bold tracking-wide transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16A34A] ${
-          value === 'v2' ? 'bg-[#16A34A] text-white' : 'text-[#526058] hover:text-[#0B0F0D]'
-        }`}
-      >
-        <Sparkles aria-hidden="true" className="size-3.5" />
-        <span aria-hidden="true">V2</span>
-      </button>
-    </div>
-  );
-}
+import { SectionHeading } from './SectionHeading';
 
 const serviceIcons = [
   Network,
@@ -355,13 +311,7 @@ function ServiceStageVisual({ index, reducedMotion }: { index: number; reducedMo
   );
 }
 
-export function AffiliateServicesV2({
-  content,
-  onChangeView,
-}: {
-  content: AffiliateMarketingContent;
-  onChangeView: (view: AffiliateServicesView) => void;
-}) {
+export function AffiliateServicesV2({ content }: { content: AffiliateMarketingContent }) {
   const sectionRef = useRef<HTMLElement>(null);
   const cardRefs = useRef<HTMLLIElement[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -439,25 +389,10 @@ export function AffiliateServicesV2({
     <section
       ref={sectionRef}
       aria-labelledby="affiliate-services-title"
-      className="relative overflow-hidden bg-[#F6FAF7] py-20 text-[#0B0F0D] sm:py-24 lg:py-28"
+      className="section-y relative overflow-hidden bg-[#F6FAF7] text-[#0B0F0D]"
     >
-      <div className="mx-auto w-[90%] max-w-[1280px]">
-        <div className="grid gap-7 lg:grid-cols-12 lg:items-end lg:gap-12">
-          <div className="lg:col-span-5">
-            <h2
-              id="affiliate-services-title"
-              className="max-w-[16ch] font-display text-[clamp(2rem,4.1vw,3.5rem)] font-extrabold leading-[1.06] tracking-[-.045em]"
-            >
-              {content.services.title}
-            </h2>
-          </div>
-          <div className="flex flex-col items-start gap-5 lg:col-span-7 lg:items-end">
-            <AffiliateServicesToggle value="v2" onChange={onChangeView} />
-            <p className="max-w-[48em] text-base leading-[1.8] text-[#526058] sm:text-lg lg:text-right">
-              {content.services.text}
-            </p>
-          </div>
-        </div>
+      <div className="site-container">
+        <SectionHeading id="affiliate-services-title" title={content.services.title} text={content.services.text} />
 
         <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {content.services.items.map((item, index) => {

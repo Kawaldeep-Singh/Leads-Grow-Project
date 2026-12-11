@@ -24,9 +24,6 @@ export const FloatingWidgets: React.FC<FloatingWidgetsProps> = ({ onOpenConsulta
     <AnimatePresence>
       {visible && (
         <div className="fixed z-40 pointer-events-none inset-x-0 bottom-0 flex items-end justify-end px-[calc(1rem_+_env(safe-area-inset-right))] pt-4 pb-[calc(1rem_+_env(safe-area-inset-bottom))] sm:px-[calc(1.5rem_+_env(safe-area-inset-right))] sm:pt-6 sm:pb-[calc(1.5rem_+_env(safe-area-inset-bottom))]">
-          {/* Floating variant switcher temporarily disabled. */}
-          {/* <VariantToggle mode="floating" /> */}
-
           {/* Consultation Button (Bottom-Right) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.5, x: 30 }}

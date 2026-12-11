@@ -37,7 +37,7 @@ export const CTA: React.FC<CTAProps> = ({ onOpenModal }) => {
       <motion.div
         animate={{ y: [-15, 15, -15], rotate: [0, 10, 0] }}
         transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-16 left-12 hidden lg:flex items-center gap-2 p-3 rounded-2xl bg-[#111815]/70 border border-[#1A2420] text-[#22C55E] backdrop-blur-md"
+        className="absolute top-16 site-inset-l hidden lg:flex items-center gap-2 p-3 rounded-2xl bg-[#111815]/70 border border-[#1A2420] text-[#22C55E] backdrop-blur-md"
       >
         <HiArrowTrendingUp className="h-6 w-6 text-[#22C55E]" />
         <span className="text-xs font-bold font-mono text-white">Conversion +140%</span>
@@ -46,13 +46,13 @@ export const CTA: React.FC<CTAProps> = ({ onOpenModal }) => {
       <motion.div
         animate={{ y: [15, -15, 15], rotate: [0, -8, 0] }}
         transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute bottom-16 right-16 hidden lg:flex items-center gap-2 p-3 rounded-2xl bg-[#111815]/70 border border-[#1A2420] text-[#16A34A] backdrop-blur-md"
+        className="absolute bottom-16 site-inset-r hidden lg:flex items-center gap-2 p-3 rounded-2xl bg-[#111815]/70 border border-[#1A2420] text-[#16A34A] backdrop-blur-md"
       >
         <HiSparkles className="h-6 w-6 text-[#16A34A]" />
         <span className="text-xs font-bold font-mono text-white">Full-Funnel Automation</span>
       </motion.div>
 
-      <div className="w-[85%] max-w-7xl mx-auto relative z-10 text-center">
+      <div className="site-container relative z-10 text-center">
         {/* Pill Badge */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}

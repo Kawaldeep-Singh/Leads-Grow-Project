@@ -1,10 +1,12 @@
+export type HeroLines = readonly [string, string, string];
+
 export interface ServicePageContent {
   slug: string;
   hero: {
     eyebrow: string;
-    title: string;
+    /** Exactly three headline lines: plain, outline, green. */
+    lines: HeroLines;
     text: string;
-    flow: readonly string[];
   };
   what: {
     title: string;

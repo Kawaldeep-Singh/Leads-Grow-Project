@@ -7,7 +7,7 @@ import type { WebsiteDevelopmentContent } from '@/data/servicePages';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { gsap, registerGsapPlugins } from '@/lib/gsap-register';
 import { BrowserFrame, CodePanel, UiSkeleton } from './mockups';
-import { Eyebrow } from './ServiceUI';
+import { SectionHeading } from './SectionHeading';
 
 function StorefrontScene({ reducedMotion }: { reducedMotion: boolean }) {
   const sceneRef = useRef<HTMLDivElement>(null);
@@ -104,12 +104,12 @@ export function WebsiteWhySection({ content }: { content: WebsiteDevelopmentCont
   }, { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true });
 
   return (
-    <section ref={sectionRef} aria-labelledby="website-why-title" className="relative overflow-hidden bg-[#F6FAF7] py-12 text-[#0B0F0D] sm:py-16 lg:py-20">
-      <div className="mx-auto grid w-[85%] max-w-[1280px] grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+    <section ref={sectionRef} aria-labelledby="website-why-title" className="section-y relative overflow-hidden bg-[#F6FAF7] text-[#0B0F0D]">
+      <div className="site-container">
+      <SectionHeading id="website-why-title" eyebrow={content.why.eyebrow} title={content.why.title} />
+      <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:mt-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6">
-          <Eyebrow tone="ink">{content.why.eyebrow}</Eyebrow>
-          <h2 id="website-why-title" className="mt-3.5 max-w-[22em] font-display text-[clamp(1.5rem,2.2vw,2.15rem)] font-extrabold leading-[1.14] tracking-[-0.025em]">{content.why.title}</h2>
-          <div className="mt-4 lg:hidden"><StorefrontScene reducedMotion={reducedMotion} /></div>
+          <div className="lg:hidden"><StorefrontScene reducedMotion={reducedMotion} /></div>
           <div className="mt-3.5"><ScrollText text={content.why.text} /></div>
           <ul className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
             {content.why.benefits.map((benefit, index) => {
@@ -125,6 +125,7 @@ export function WebsiteWhySection({ content }: { content: WebsiteDevelopmentCont
           </ul>
         </div>
         <div className="hidden lg:col-span-6 lg:block"><StorefrontScene reducedMotion={reducedMotion} /></div>
+      </div>
       </div>
     </section>
   );
@@ -181,13 +182,11 @@ export function WebsiteServices({ content }: { content: WebsiteDevelopmentConten
   }, { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true });
 
   return (
-    <section ref={sectionRef} aria-labelledby="website-services-title" className="relative overflow-hidden bg-[#0B0F0D] py-16 text-white sm:py-24">
+    <section ref={sectionRef} aria-labelledby="website-services-title" className="section-y relative overflow-hidden bg-[#0B0F0D] text-white">
       <div className="pointer-events-none absolute -right-28 top-1/4 size-[440px] rounded-full bg-[#16A34A]/[0.08] blur-[110px]" />
-      <div className="relative z-10 mx-auto w-[85%] max-w-[1280px]">
-        <Eyebrow>{content.services.eyebrow}</Eyebrow>
-        <h2 id="website-services-title" className="mt-5 max-w-[18em] font-display text-[clamp(1.9rem,4vw,3.4rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">{content.services.title}</h2>
-        <p className="mt-4 max-w-[44em] text-base leading-[1.65] text-white/[0.76] sm:text-[18px]">{content.services.text}</p>
-        <ul className="mt-9 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+      <div className="site-container relative z-10">
+        <SectionHeading dark id="website-services-title" eyebrow={content.services.eyebrow} title={content.services.title} text={content.services.text} />
+        <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-5">
           {content.services.items.map((service, index) => <li key={service} ref={(node) => { if (node) cardRefs.current[index] = node; }} onPointerMove={(event) => {
             if (event.pointerType === 'touch' || reducedMotion) return;
             const rect = event.currentTarget.getBoundingClientRect();

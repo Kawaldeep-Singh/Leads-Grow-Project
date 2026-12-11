@@ -52,7 +52,7 @@ export const AboutMissionVision: React.FC = () => {
 
   return (
     <section ref={sectionRef} className="overflow-x-clip bg-[#0B0F0D]">
-      <div className="flex flex-col lg:flex-row min-h-0 lg:min-h-[34rem]">
+      <div className="@container flex flex-col lg:flex-row min-h-0 lg:min-h-[34rem]">
         <article
           ref={missionRef}
           aria-labelledby="about-mission-title"
@@ -62,10 +62,10 @@ export const AboutMissionVision: React.FC = () => {
           onFocus={() => { if (canExpand()) setActivePanel('mission'); }}
           onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setActivePanel(null); }}
           style={{ flexGrow: panelGrow('mission') }}
-          className="about-split-panel relative isolate flex min-h-[27rem] flex-col justify-center overflow-hidden bg-[#16A34A] px-[5%] py-16 text-[#0B0F0D] outline-none transition-[flex-grow] duration-500 ease-out focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#0B0F0D] sm:px-[7%] lg:min-h-[34rem] lg:basis-0 lg:flex-1"
+          className="about-split-panel relative isolate flex min-h-[27rem] flex-col justify-center overflow-hidden bg-[#16A34A] px-(--site-gutter) lg:pr-[5%] py-16 text-[#0B0F0D] outline-none transition-[flex-grow] duration-500 ease-out focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#0B0F0D] sm:px-[7%] lg:min-h-[34rem] lg:basis-0 lg:flex-1"
         >
           <MissionArt barsRef={missionBarsRef} />
-          <div className="relative z-10 mx-auto w-full max-w-2xl">
+          <div className="relative z-10 mx-auto w-full max-w-2xl lg:mx-0">
             <SectionLabel tone="green">{aboutContent.mission.eyebrow}</SectionLabel>
             <h2 id="about-mission-title" className="font-display text-[clamp(1.35rem,4vw,3.1rem)] font-extrabold leading-[1.25] tracking-[-0.03em] sm:leading-[1.2]">
               <span data-panel-word className="inline-block">Making</span>{' '}
@@ -86,10 +86,10 @@ export const AboutMissionVision: React.FC = () => {
           onFocus={() => { if (canExpand()) setActivePanel('vision'); }}
           onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setActivePanel(null); }}
           style={{ flexGrow: panelGrow('vision') }}
-          className="about-split-panel relative isolate flex min-h-[27rem] flex-col justify-center overflow-hidden bg-[#0B0F0D] px-[5%] py-16 text-white outline-none transition-[flex-grow] duration-500 ease-out focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#22C55E] sm:px-[7%] lg:min-h-[34rem] lg:basis-0 lg:flex-1"
+          className="about-split-panel relative isolate flex min-h-[27rem] flex-col justify-center overflow-hidden bg-[#0B0F0D] px-(--site-gutter) lg:pl-[5%] py-16 text-white outline-none transition-[flex-grow] duration-500 ease-out focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#22C55E] sm:px-[7%] lg:min-h-[34rem] lg:basis-0 lg:flex-1"
         >
           <VisionArt />
-          <div className="relative z-10 mx-auto w-full max-w-2xl">
+          <div className="relative z-10 mx-auto w-full max-w-2xl lg:mx-0">
             <SectionLabel tone="ink">{aboutContent.vision.eyebrow}</SectionLabel>
             <h2 id="about-vision-title" className="font-display text-[clamp(1.35rem,4vw,3.1rem)] font-extrabold leading-[1.25] tracking-[-0.03em] sm:leading-[1.2]">
               <span data-panel-word className="inline-block">Building</span>{' '}

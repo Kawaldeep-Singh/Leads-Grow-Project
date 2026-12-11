@@ -7,7 +7,7 @@ import { useGSAP } from '@gsap/react';
 import type { CreativeDesigningContent } from '@/data/servicePages/creative-designing';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { gsap, registerGsapPlugins } from '@/lib/gsap-register';
-import { Eyebrow } from '../ServiceUI';
+import { SectionHeading } from '../SectionHeading';
 import { PhotoBadge, playServiceIconMotion } from './PhotoBadge';
 import { ServicesViewToggle, type ServicesView } from './ServicesViewToggle';
 import { serviceIcons } from './serviceIcons';
@@ -82,11 +82,10 @@ export function ServicesPhotoV2({ content, onChangeView }: { content: CreativeDe
     gsap.to(event.currentTarget, { rotateX: 0, rotateY: 0, duration: .45, ease: 'power2.out', overwrite: true });
   };
 
-  return <section ref={sectionRef} aria-labelledby="creative-services-title" className="relative overflow-hidden bg-[#0B0F0D] py-16 text-white sm:py-20 lg:py-24">
-    <div className="mx-auto w-[90%] max-w-[1280px]">
-      <div className="flex flex-wrap items-center justify-between gap-4"><Eyebrow>{content.services.eyebrow}</Eyebrow><ServicesViewToggle value="v2" onChange={onChangeView}/></div>
-      <h2 id="creative-services-title" className="mt-5 max-w-[20ch] font-display text-[clamp(2rem,4vw,3.5rem)] font-extrabold leading-[1.08] tracking-[-.03em]">{content.services.title}</h2>
-      <p className="mt-4 max-w-[44em] text-base leading-[1.7] text-white/[.74] sm:text-[18px]">{content.services.text}</p>
+  return <section ref={sectionRef} aria-labelledby="creative-services-title" className="section-y relative overflow-hidden bg-[#0B0F0D] text-white">
+    <div className="site-container">
+      <div className="mb-6 flex justify-end"><ServicesViewToggle value="v2" onChange={onChangeView}/></div>
+      <SectionHeading dark id="creative-services-title" eyebrow={content.services.eyebrow} title={content.services.title} text={content.services.text} />
 
       <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-6 lg:grid-cols-12 lg:gap-6">
         {content.services.items.map((name, index) => {

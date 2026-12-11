@@ -92,7 +92,7 @@ export function Hero({
       <HeroBackground />
 
       {/* Hero Headline content - Centered */}
-      <div className="relative z-10 w-[95%] max-w-5xl lg:max-w-6xl mx-auto flex flex-col items-center text-center mb-5 lg:mb-2.5">
+      <div className="site-container relative z-10 flex flex-col items-center text-center mb-5 lg:mb-2.5">
         <HeroHeadline
           badgeRef={badgeRef}
           line1Ref={line1Ref}

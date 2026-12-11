@@ -2,7 +2,7 @@ export const affiliateMarketing = {
   slug: 'affiliate-marketing',
   hero: {
     eyebrow: 'Affiliate Marketing',
-    title: 'Grow Your Sales Through the Power of Partnerships.',
+    lines: ['Grow Your Sales', 'Through the Power', 'of Partnerships.'],
     text: 'We connect your business with the right affiliates and partners who promote your products or services, helping you reach new audiences, generate sales and grow through performance-based marketing.',
   },
   what: {

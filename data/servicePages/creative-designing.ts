@@ -4,8 +4,7 @@ export const creativeDesigning = {
   slug: 'creative-designing',
   hero: {
     eyebrow: 'Creative & Designing',
-    title: 'We Think. We Write. We Design.',
-    subtitle: 'Make Your Brand Speak Louder.',
+    lines: ['We Think.', 'We Write.', 'We Design.'],
     text: 'We bring together creativity, content and design to make your brand more visible, memorable and impossible to ignore.',
   },
   why: {

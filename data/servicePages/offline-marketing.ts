@@ -2,7 +2,7 @@ export const offlineMarketing = {
   slug: 'offline-marketing',
   hero: {
     eyebrow: 'Offline Marketing',
-    title: 'Connect with People Beyond the Digital World',
+    lines: ['Connect with People', 'Beyond the', 'Digital World.'],
     text: 'We help your business reach more people through printing, outdoor advertising, branding and ground promotions.',
   },
   why: {

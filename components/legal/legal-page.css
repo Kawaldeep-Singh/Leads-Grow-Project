@@ -10,7 +10,7 @@
 
 body:has(.legal-page) > div[class~="z-[90]"] { display: none; }
 
-.legal-container { width: 85%; max-width: 80rem; margin-inline: auto; }
+.legal-container { width: var(--site-width); max-width: var(--site-max); margin-inline: auto; }
 .legal-hero { min-height: clamp(280px, 38vh, 420px); display: flex; align-items: center; overflow: hidden; background: var(--legal-ink); color: white; }
 .legal-hero-inner { display: flex; align-items: center; justify-content: space-between; gap: 48px; padding-top: 104px; padding-bottom: 36px; }
 .legal-hero-copy { min-width: 0; }

@@ -4,9 +4,8 @@ export const digitalMarketing = {
   slug: 'digital-marketing',
   hero: {
     eyebrow: 'Digital Marketing',
-    title: 'More Leads. More Customers. More Revenue.',
+    lines: ['More Leads.', 'More Customers.', 'More Revenue.'],
     text: 'We create result-driven digital marketing strategies that increase your brand visibility, attract quality leads, bring in more customers, boost sales and grow your revenue.',
-    flow: ['Visibility', 'Leads', 'Customers', 'Sales', 'Revenue'],
   },
   what: {
     title: 'What Is Digital Marketing and Why Does Your Business Need It?',

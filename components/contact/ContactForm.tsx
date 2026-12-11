@@ -25,10 +25,6 @@ function ContactSuccessPanel({ reducedMotion }: { reducedMotion: boolean | null 
   );
 }
 
-function escapeHtml(value: string): string {
-  return value.replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character] ?? character);
-}
-
 export function ContactForm() {
   const [values, setValues] = useState<ContactValues>(emptyContactValues);
   const [errors, setErrors] = useState<ContactErrors>({});
@@ -111,13 +107,14 @@ export function ContactForm() {
     setIsSubmitting(true);
     setSubmitError(false);
     try {
-      const companyLine = clean.company ? `Company Name: ${escapeHtml(clean.company)}\n\n` : '';
+      // Plain text is sent; the server escapes it wherever it is rendered as HTML.
+      const companyLine = clean.company ? `Company Name: ${clean.company}\n\n` : '';
       const payload = {
-        name: escapeHtml(clean.name),
+        name: clean.name,
         email: clean.email,
         phone: clean.phone,
         service: clean.service || 'General Consultation',
-        message: `${companyLine}${escapeHtml(clean.message)}`,
+        message: `${companyLine}${clean.message}`,
         source: 'custom',
       };
       if (JSON.stringify(payload).length > 20 * 1024) throw new Error('request-size');

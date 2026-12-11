@@ -1,12 +1,11 @@
 'use client';
 
 import { useRef } from 'react';
-import { Gauge, Laptop, ShieldCheck, Smartphone } from 'lucide-react';
 import { useGSAP } from '@gsap/react';
 import type { WebsiteDevelopmentContent } from '@/data/servicePages';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import { ServiceBreadcrumb } from './ServiceBreadcrumb';
-import { gsap, registerGsapPlugins, ScrollTrigger } from '@/lib/gsap-register';
+import { gsap, registerGsapPlugins } from '@/lib/gsap-register';
+import { ServicePageHero } from './ServicePageHero';
 import { BrowserFrame, CodePanel, LaptopFrame, PhoneFrame, ShieldBadge, UiSkeleton } from './mockups';
 
 function WebsiteBuildScene({ reducedMotion }: { reducedMotion: boolean }) {
@@ -96,7 +95,7 @@ function WebsiteBuildScene({ reducedMotion }: { reducedMotion: boolean }) {
   }, { scope: sceneRef, dependencies: [reducedMotion], revertOnUpdate: true });
 
   return (
-    <div ref={sceneRef} aria-hidden="true" className="relative mx-auto flex min-h-[270px] w-full max-w-[620px] items-center justify-center [perspective:1000px] sm:min-h-[360px] lg:min-h-[500px]">
+    <div ref={sceneRef} aria-hidden="true" className="relative mx-auto flex h-full w-full max-w-[620px] items-center justify-center [perspective:1000px]">
       <div className="pointer-events-none absolute inset-[10%] rounded-full bg-[#16A34A]/20 blur-[65px]" />
       <div ref={codeRef} className="absolute left-0 top-[17%] z-0 hidden w-[33%] rotate-[-3deg] opacity-80 sm:block"><CodePanel cursorBlink={!reducedMotion} className="w-full" /></div>
       <div ref={laptopRef} className="relative z-10 w-[88%] max-w-[570px] aspect-[1.38] will-change-transform">
@@ -116,59 +115,14 @@ function WebsiteBuildScene({ reducedMotion }: { reducedMotion: boolean }) {
 }
 
 export function WebsiteHero({ content }: { content: WebsiteDevelopmentContent }) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const lineRefs = useRef<HTMLSpanElement[]>([]);
-  const eyebrowRef = useRef<HTMLDivElement>(null);
-  const paragraphRef = useRef<HTMLParagraphElement>(null);
-  const trustRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
-
-  useGSAP(() => {
-    registerGsapPlugins();
-    const section = sectionRef.current;
-    const lines = lineRefs.current.filter(Boolean);
-    if (!section || !lines.length || reducedMotion) return;
-    const eyebrow = eyebrowRef.current;
-    const paragraph = paragraphRef.current;
-    const trust = trustRef.current;
-    const entranceTargets = [eyebrow, paragraph, trust].filter((target): target is HTMLDivElement | HTMLParagraphElement => target !== null);
-    const context = gsap.context(() => {
-      gsap.set(entranceTargets, { opacity: 0, y: 14 });
-      gsap.set(lines, { opacity: 0, y: 32, rotateX: 40, transformPerspective: 600, transformOrigin: '50% 100%' });
-      const timeline = gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top+=90', once: true } });
-      if (eyebrow) timeline.to(eyebrow, { opacity: 1, y: 0, duration: 0.35, ease: 'expo.out' });
-      timeline
-        .to(lines, { opacity: 1, y: 0, rotateX: 0, duration: 0.7, stagger: 0.12, ease: 'expo.out' }, eyebrow ? '-=0.08' : 0)
-        .to(lines[1], { color: '#F6FAF7', WebkitTextStrokeColor: '#16A34A', duration: 0.2, yoyo: true, repeat: 1, ease: 'power2.inOut' }, '-=0.12');
-      if (paragraph) timeline.to(paragraph, { opacity: 1, y: 0, duration: 0.55, ease: 'expo.out' }, '-=0.05');
-      if (trust) timeline.to(trust, { opacity: 1, y: 0, duration: 0.45, ease: 'expo.out' }, '-=0.25');
-    }, section);
-    return () => context.revert();
-  }, { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true });
-
   return (
-    <section ref={sectionRef} aria-labelledby="website-hero-title" className="website-development-hero relative isolate min-h-[100svh] overflow-hidden bg-[#0B0F0D] text-white">
-      <div className="relative z-10 mx-auto grid min-h-[100svh] w-[85%] max-w-[1280px] grid-cols-1 content-center gap-y-5 pb-10 pt-28 sm:gap-y-7 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-0 lg:pb-8 lg:pt-[112px]">
-        <div ref={eyebrowRef} className="order-1 mb-1 flex min-w-0 items-center lg:col-span-7 lg:col-start-1 lg:row-start-1">
-          <ServiceBreadcrumb current="Website Development" />
-        </div>
-        <h1 id="website-hero-title" className="hero-display-title order-2 m-0 max-[639px]:text-center lg:col-span-7 lg:col-start-1 lg:row-start-2">
-          <span ref={(node) => { if (node) lineRefs.current[0] = node; }} className="block">We Turn Your Ideas</span>{' '}
-          <span ref={(node) => { if (node) lineRefs.current[1] = node; }} data-outline-line className="block text-transparent" style={{ WebkitTextStroke: '1.5px rgba(255,255,255,.9)', WebkitTextFillColor: 'transparent' }}>into Powerful</span>{' '}
-          <span ref={(node) => { if (node) lineRefs.current[2] = node; }} className="block bg-gradient-to-r from-[#22C55E] to-[#16A34A] bg-clip-text text-transparent">Websites.</span>
-        </h1>
-        <div className="order-3 mx-auto w-full lg:col-span-5 lg:col-start-8 lg:row-span-4 lg:row-start-1 lg:row-end-5 lg:self-center">
-          <WebsiteBuildScene reducedMotion={reducedMotion} />
-        </div>
-        <p ref={paragraphRef} className="order-4 mt-1 max-w-[36em] text-base leading-[1.65] text-white/[0.76] sm:text-[18px] lg:col-span-7 lg:col-start-1 lg:row-start-3 lg:mt-4 lg:text-[20px]">{content.hero.text}</p>
-        <div ref={trustRef} aria-hidden="true" className="order-5 mt-1 flex items-center gap-3 sm:gap-4 lg:col-span-7 lg:col-start-1 lg:row-start-4 lg:mt-3">
-          <span className="flex size-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#22C55E] sm:size-12"><ShieldCheck className="size-5 sm:size-6" /></span>
-          <span className="flex size-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#22C55E] sm:size-12"><span className="relative"><Laptop className="size-5 sm:size-6" /><Smartphone className="absolute -bottom-1 -right-2 size-3 bg-[#0B0F0D] sm:size-3.5" /></span></span>
-          <span className="flex size-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#22C55E] sm:size-12"><Gauge className="size-5 sm:size-6" /></span>
-        </div>
-      </div>
-      <style jsx>{`@media (orientation: landscape) and (max-height: 500px) { .website-development-hero, .website-development-hero > div { min-height: auto; } }`}</style>
-      
-    </section>
+    <ServicePageHero
+      id="website-hero-title"
+      service={content.hero.eyebrow}
+      lines={content.hero.lines}
+      text={content.hero.text}
+      visual={<WebsiteBuildScene reducedMotion={reducedMotion} />}
+    />
   );
 }

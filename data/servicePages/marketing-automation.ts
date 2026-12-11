@@ -2,7 +2,7 @@ export const marketingAutomation = {
   slug: 'marketing-automation',
   hero: {
     eyebrow: 'Marketing Automation',
-    title: 'Make Marketing Smarter. Make Business Easier.',
+    lines: ['Make Marketing Smarter.', 'Make Business', 'Easier.'],
     text: 'Automate WhatsApp, SMS, Email and customer communication with smart messaging, chatbots and notifications that save time and keep your customers connected.',
   },
   what: {

@@ -2,7 +2,7 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding-block: clamp(96px, 12vw, 180px);
+  padding-block: var(--section-y);
   color: #f6faf7;
   background: #0b0f0d;
 }
@@ -21,64 +21,25 @@
 }
 
 .services-channels__container {
-  width: min(90%, 1280px);
+  width: var(--site-width);
+  max-width: var(--site-max);
   margin-inline: auto;
 }
 
 .channel-header {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 28px;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  color: #f6faf7;
   margin-bottom: clamp(40px, 5vw, 64px);
 }
 
-.channel-header__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7em;
-  margin: 0 0 22px;
-  padding: 0.6em 1.25em;
-  border-radius: 999px;
-  color: #0b0f0d;
-  background: #22c55e;
-  font-family: var(--font-display), sans-serif;
-  font-size: clamp(1rem, 0.9rem + 0.6vw, 1.4rem);
-  font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
-}
 
-.channel-header__eyebrow::before {
-  width: 0.48em;
-  height: 0.48em;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: #0b0f0d;
-  content: '';
-}
-
-.channel-header__title {
-  max-width: 19ch;
-  margin: 0;
-  color: #f6faf7;
-  font-family: var(--font-display), sans-serif;
-  font-size: clamp(2.1rem, 4.4vw, 4rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-}
-
-.channel-header__title [data-channel-heading-word] {
+.channel-header [data-channel-heading-word] {
   display: inline-block;
 }
 
-.channel-header__highlight {
-  color: #22c55e;
-  background: linear-gradient(100deg, #22c55e 4%, #b6f23d 100%);
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
 
 .channel-count {
   display: inline-flex;
@@ -376,8 +337,8 @@
   max-width: 100%;
   color: rgba(255, 255, 255, 0.62);
   font-family: var(--font-display), sans-serif;
-  font-size: clamp(1.3rem, 1.05rem + 1.2vw, 2rem);
-  font-weight: 700;
+  font-size: clamp(1.1rem, 0.95rem + 0.7vw, 1.5rem);
+  font-weight: 500;
   line-height: 1.14;
   overflow-wrap: anywhere;
   transition: color 240ms ease;
@@ -437,8 +398,6 @@
 @keyframes channel-row-progress { to { transform: scaleX(1); } }
 
 @media (min-width: 640px) and (max-width: 1023px) {
-  .channel-header { align-items: flex-start; }
-  .channel-header__title { max-width: 15ch; }
   .channel-stage { grid-template-columns: minmax(0, 1fr); gap: 38px; }
   .channel-stage__dial-column,
   .channel-list { grid-column: 1; }
@@ -448,16 +407,12 @@
   .channel-row__arrow { width: 38px; height: 38px; }
   .channel-row__copy { gap: 5px; }
   .channel-row[data-active='true'] .channel-row__copy { transform: translateX(6px); }
-  .channel-row__name { font-size: clamp(1.2rem, 2.4vw, 1.55rem); }
+  .channel-row__name { font-size: clamp(1.05rem, 2vw, 1.3rem); }
 }
 
 @media (max-width: 639px) {
-  .services-channels { padding-block: 88px 100px; }
-  .services-channels__container { width: min(92%, 480px); }
   .services-channels__glow { top: 34%; left: -15%; width: 125vw; }
-  .channel-header { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; margin-bottom: 26px; }
-  .channel-header__eyebrow { margin-bottom: 16px; font-size: clamp(1rem, 0.88rem + 0.8vw, 1.2rem); }
-  .channel-header__title { max-width: 16ch; font-size: clamp(2rem, 8.4vw, 2.7rem); }
+  .channel-header { gap: 18px; margin-bottom: 26px; }
   .channel-count { min-height: 42px; padding: 7px 13px; font-size: 13px; }
   .channel-count__ring { width: 23px; height: 23px; }
   .channel-stage { display: flex; flex-direction: column; gap: 12px; }
@@ -481,7 +436,7 @@
   .channel-row__copy { gap: 3px; }
   .channel-row[data-active='true'] .channel-row__copy { transform: translateX(5px); }
   .channel-row__tag { gap: 6px; font-size: 11px; letter-spacing: 0.035em; }
-  .channel-row__name { font-size: clamp(1.06rem, 4.7vw, 1.35rem); line-height: 1.18; }
+  .channel-row__name { font-size: clamp(1rem, 4.2vw, 1.15rem); line-height: 1.2; }
   .channel-row__arrow { width: 36px; height: 36px; }
   .channel-row__arrow svg { width: 17px; height: 17px; }
 }

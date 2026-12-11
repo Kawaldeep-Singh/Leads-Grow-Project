@@ -31,8 +31,8 @@ import {
 import type { PerformanceMarketingContent } from '@/data/servicePages/performance-marketing';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { gsap, registerGsapPlugins } from '@/lib/gsap-register';
-import { Eyebrow } from './ServiceUI';
 import { PlatformsViewToggle, type PlatformsView } from './PlatformsViewToggle';
+import { Accent, SectionHeading } from './SectionHeading';
 
 interface PlatformVisualConfig {
   image: string;
@@ -268,26 +268,20 @@ export function PerformancePlatformsV2({
     <section
       ref={sectionRef}
       aria-labelledby="performance-platforms-title"
-      className="relative overflow-hidden bg-[#0B0F0D] pb-16 pt-28 text-white sm:pb-20 sm:pt-32 lg:pb-24 lg:pt-36"
+      className="section-y relative overflow-hidden bg-[#0B0F0D] text-white"
     >
-      <div className="mx-auto w-[90%] max-w-[1280px]">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <Eyebrow>{content.platforms.eyebrow}</Eyebrow>
+      <div className="site-container">
+        <div className="mb-6 flex justify-end">
           <PlatformsViewToggle value="v2" onChange={onChangeView} />
         </div>
 
-        <h2
+        <SectionHeading
+          dark
           id="performance-platforms-title"
-          className="mt-5 max-w-[24ch] font-display text-[clamp(1.9rem,4vw,3.4rem)] font-extrabold leading-[1.08] tracking-[-.04em]"
-        >
-          Your Audience Is Everywhere.{' '}
-          <span className="bg-gradient-to-r from-[#22C55E] to-[#B6F23D] bg-clip-text text-transparent">
-            So Are We.
-          </span>
-        </h2>
-        <p className="mt-5 max-w-[44em] text-base leading-[1.75] text-white/75 sm:text-lg">
-          {content.platforms.text}
-        </p>
+          eyebrow={content.platforms.eyebrow}
+          title={<>Your Audience Is Everywhere. <Accent>So Are We.</Accent></>}
+          text={content.platforms.text}
+        />
 
         <ul
           onPointerMove={moveSpotlight}

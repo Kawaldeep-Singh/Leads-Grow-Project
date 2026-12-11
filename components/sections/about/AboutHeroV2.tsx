@@ -42,7 +42,7 @@ export function AboutHeroV2() {
 
   return (
     <section ref={rootRef} aria-labelledby="about-hero-v2-title" className="relative overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#FFFFFF_72%,#F6FAF7_100%)] text-[#0B0F0D]">
-      <div className="mx-auto w-[90%] max-w-[1200px] pb-12 pt-28 sm:w-[88%] lg:flex lg:min-h-[calc(100svh-72px)] lg:flex-col lg:justify-center lg:pt-24">
+      <div className="site-container pb-12 pt-28 lg:flex lg:min-h-[calc(100svh-72px)] lg:flex-col lg:justify-center lg:pt-24">
         <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-12 sm:gap-5 lg:flex-1 lg:grid-cols-12 lg:gap-0">
           <div className="sm:col-span-8 lg:col-span-7">
             <div ref={eyebrowRef} className="mb-5 flex items-center gap-3 font-mono text-[12px] tracking-[0.18em] text-[#15803D]">

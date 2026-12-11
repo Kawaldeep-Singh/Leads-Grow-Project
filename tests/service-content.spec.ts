@@ -11,9 +11,8 @@ import { offlineMarketing } from '../data/servicePages/offline-marketing';
 
 const copyStrings = [
   digitalMarketing.hero.eyebrow,
-  digitalMarketing.hero.title,
+  digitalMarketing.hero.lines.join(' '),
   digitalMarketing.hero.text,
-  ...digitalMarketing.hero.flow,
   digitalMarketing.what.title,
   ...digitalMarketing.what.paragraphs,
   digitalMarketing.services.eyebrow,
@@ -88,7 +87,7 @@ test.describe('Digital Marketing service page', () => {
       return clone.innerText;
     });
     const normalizedText = normalizeCopy(visibleText);
-    for (const string of copyStrings.filter((copy) => copy !== digitalMarketing.hero.title && !digitalMarketing.why.stats.some(({ value }) => copy === value))) {
+    for (const string of copyStrings.filter((copy) => copy !== digitalMarketing.hero.lines.join(' ') && !digitalMarketing.why.stats.some(({ value }) => copy === value))) {
       expect(normalizedText).toContain(normalizeCopy(string));
     }
 
@@ -134,7 +133,7 @@ test.describe('Website Development service page', () => {
     await expect(page).toHaveTitle('Website Development | LeadsGrow');
     const text = normalizeCopy(await page.locator('main').innerText());
     const required = [
-      websiteDevelopment.hero.eyebrow, websiteDevelopment.hero.title, websiteDevelopment.hero.text,
+      websiteDevelopment.hero.eyebrow, websiteDevelopment.hero.lines.join(' '), websiteDevelopment.hero.text,
       websiteDevelopment.why.eyebrow, websiteDevelopment.why.title, websiteDevelopment.why.text,
       ...websiteDevelopment.why.benefits,
       websiteDevelopment.services.eyebrow, websiteDevelopment.services.title, websiteDevelopment.services.text,
@@ -214,13 +213,13 @@ test.describe('App Development service page', () => {
     await expect(page.locator('#app-services-title')).toHaveText(appDevelopment.services.title);
 
     const required = [
-      appDevelopment.hero.eyebrow, appDevelopment.hero.title, appDevelopment.hero.text,
+      appDevelopment.hero.eyebrow, appDevelopment.hero.lines.join(' '), appDevelopment.hero.text,
       appDevelopment.why.title, appDevelopment.why.text, appDevelopment.why.subLabel,
       ...appDevelopment.why.benefits,
       appDevelopment.services.eyebrow, appDevelopment.services.title, appDevelopment.services.text,
-      appDevelopment.services.servicesSubLabel, appDevelopment.services.featuresSubLabel,
+      appDevelopment.services.featuresSubLabel,
       ...appDevelopment.services.items, ...appDevelopment.services.features,
-      appDevelopment.process.eyebrow, appDevelopment.process.title, appDevelopment.process.text, appDevelopment.process.subLabel,
+      appDevelopment.process.eyebrow, appDevelopment.process.title, appDevelopment.process.text,
       ...appDevelopment.process.steps.flatMap(({ title, text }) => [title, text]),
       appDevelopment.whyChoose.eyebrow, appDevelopment.whyChoose.title, ...appDevelopment.whyChoose.points,
       appDevelopment.industries.title,
@@ -228,7 +227,7 @@ test.describe('App Development service page', () => {
     const text = normalizeCopy(await page.locator('main').innerText());
     required.forEach((copy) => expect(text).toContain(normalizeCopy(copy)));
     expect(text.split(normalizeCopy('Scalable App Architecture')).length - 1).toBe(2);
-    for (const label of ['Key Benefits', 'Services to Showcase', 'Features to Highlight', 'Our 6-Step Process']) {
+    for (const label of ['Key Benefits', 'Features to Highlight']) {
       await expect(page.locator('main').getByText(label, { exact: true })).toBeVisible();
     }
 
@@ -309,7 +308,7 @@ test.describe('Performance Marketing service page', () => {
     const normalize = (value: string) => value.replace(/[’]/g, "'").replace(/\s+/g, ' ').trim();
     await expect(page).toHaveTitle('Performance Marketing | LeadsGrow');
     await expect(page.locator('main h1')).toHaveCount(1);
-    expect(normalize(await page.locator('main h1').innerText())).toBe(normalize(performanceMarketing.hero.title));
+    expect(normalize(await page.locator('main h1').innerText())).toBe(normalize(performanceMarketing.hero.lines.join(' ')));
 
     const expected = [
       performanceMarketing.hero.eyebrow, performanceMarketing.hero.text,
@@ -360,7 +359,7 @@ test.describe('Offline Marketing service page', () => {
     await page.goto('/services/offline-marketing', { waitUntil: 'domcontentloaded' });
     await expect(page).toHaveTitle('Offline Marketing | LeadsGrow');
     await expect(page.locator('main h1')).toHaveCount(1);
-    expect(normalizeCopy(await page.locator('main h1').innerText())).toBe(normalizeCopy(offlineMarketing.hero.title));
+    expect(normalizeCopy(await page.locator('main h1').innerText())).toBe(normalizeCopy(offlineMarketing.hero.lines.join(' ')));
     await expect(page.getByRole('link', { name: 'Services', exact: true })).toHaveAttribute('aria-current', 'page');
 
     const expected = [

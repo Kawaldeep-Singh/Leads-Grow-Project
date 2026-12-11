@@ -9,6 +9,7 @@ import { gsap, registerGsapPlugins, ScrollTrigger } from '@/lib/gsap-register';
 import { ShowcasePreview } from './ShowcasePreview';
 import { ShowcaseRow } from './ShowcaseRow';
 import { useActiveRow } from './useActiveRow';
+import { SectionHeading } from '../SectionHeading';
 
 export function ServicesShowcase({ content }: { content: WebsiteDevelopmentContent }) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -90,16 +91,22 @@ export function ServicesShowcase({ content }: { content: WebsiteDevelopmentConte
 
   return (
     <section ref={sectionRef} id="website-services-title" aria-labelledby="website-services-heading" className="services-showcase relative bg-[#F6FAF7] text-[#0B0F0D]">
-      <div className="services-showcase-container mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
-        <div className="services-showcase-layout grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="services-showcase-container site-container">
+        <SectionHeading
+          id="website-services-heading"
+          eyebrow={content.services.eyebrow}
+          eyebrowProps={{ 'data-showcase-eyebrow': true }}
+          titleProps={{ ref: headingRef }}
+          title={<>
+            <span data-showcase-heading-word className="showcase-heading-line">{content.services.title.split(' We Build It.')[0]}</span>
+            {' '}
+            <span data-showcase-heading-word className="showcase-heading-line svc-accent">We Build It.</span>
+          </>}
+          text={content.services.text}
+          textProps={{ 'data-showcase-paragraph': true }}
+        />
+        <div className="services-showcase-layout mt-10 grid grid-cols-1 gap-12 lg:mt-14 lg:grid-cols-12 lg:gap-10">
           <div ref={leftRef} className="services-showcase-intro min-w-0 lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
-            <p data-showcase-eyebrow className="showcase-eyebrow"><span className="showcase-eyebrow-dot" aria-hidden="true" />{content.services.eyebrow}</p>
-            <h2 ref={headingRef} id="website-services-heading" className="showcase-heading font-display">
-              <span data-showcase-heading-word className="showcase-heading-line">{content.services.title.split(' We Build It.')[0]}</span>
-              {' '}
-              <span data-showcase-heading-word className="showcase-heading-line text-[#16A34A]">We Build It.</span>
-            </h2>
-            <p data-showcase-paragraph className="showcase-paragraph">{content.services.text}</p>
             <div data-showcase-preview className="showcase-preview-wrap">
               <div data-showcase-preview-card className="hidden lg:block">
                 <ShowcasePreview index={rows.activeIndex} names={content.services.items} />
@@ -136,14 +143,8 @@ export function ServicesShowcase({ content }: { content: WebsiteDevelopmentConte
         </div>
       </div>
       <style jsx>{`
-        .services-showcase { padding-block:clamp(96px,12vw,180px); background-color:#F6FAF7; background-image:radial-gradient(60% 50% at 15% 0%,rgba(34,197,94,.10),transparent 70%); }
-        .services-showcase-container { width:100%; }
-        .showcase-eyebrow { display:inline-flex; align-items:center; gap:.7em; min-height:42px; padding:.6em 1.3em; border-radius:999px; background:#0B0F0D; color:#16A34A; white-space:nowrap; font:700 clamp(1rem,.9rem + .6vw,1.2rem)/1 var(--font-display); }
-        .showcase-eyebrow-dot { width:.5em; height:.5em; flex:none; border-radius:999px; background:#22C55E; }
-        .showcase-heading { margin-top:26px; max-width:12ch; font-size:clamp(2.1rem,4.2vw,3.8rem); font-weight:800; line-height:1.05; letter-spacing:-.03em; }
-        .showcase-heading-line { display:block; }
-        .showcase-paragraph { margin-top:20px; max-width:30em; color:#5B6B63; font-size:clamp(1.125rem,1rem + .3vw,1.25rem); line-height:1.65; }
-        .showcase-preview-wrap { margin-top:34px; }
+        .services-showcase { padding-block:var(--section-y); background-color:#F6FAF7; background-image:radial-gradient(60% 50% at 15% 0%,rgba(34,197,94,.10),transparent 70%); }
+        .showcase-heading-line { display:inline-block; }
         .showcase-tablet-preview,.showcase-tablet-sticky { display:none; }
         .showcase-list { margin:0; padding:0; list-style:none; }
         .showcase-list-wrap { position:relative; }
@@ -152,7 +153,6 @@ export function ServicesShowcase({ content }: { content: WebsiteDevelopmentConte
         .showcase-list-rail-active i { position:absolute; top:50%; left:50%; display:block; width:10px; height:10px; border:2px solid #F6FAF7; border-radius:50%; background:#16A34A; transform:translate(-50%,-50%); }
         @media(min-width:640px) and (max-width:1023px) {
           .services-showcase-layout { gap:34px; }
-          .showcase-heading { max-width:16ch; }
           .showcase-tablet-preview { display:block; position:sticky; top:88px; z-index:5; margin-top:28px; }
         }
         @media(min-width:640px) and (max-width:1023px) {
@@ -161,16 +161,11 @@ export function ServicesShowcase({ content }: { content: WebsiteDevelopmentConte
           .showcase-list-column { position:relative; }
         }
         @media(max-width:639px) {
-          .services-showcase { padding-block:88px; }
-          .services-showcase-container { padding-inline:20px; }
           .services-showcase-layout { gap:26px; }
-          .showcase-eyebrow { min-height:38px; padding:.6em 1.1em; font-size:1rem; }
-          .showcase-heading { max-width:14ch; margin-top:20px; font-size:clamp(2rem,8vw,2.7rem); }
-          .showcase-paragraph { margin-top:14px; font-size:1rem; line-height:1.6; }
           .showcase-preview-wrap,.showcase-tablet-preview,.showcase-tablet-sticky { display:none; }
           .showcase-list-rail { display:none; }
         }
-        @media(prefers-reduced-motion:reduce) { .showcase-heading [data-showcase-heading-word],.showcase-eyebrow,.showcase-paragraph,.showcase-preview-wrap,[data-showcase-row] { will-change:auto !important; } }
+        @media(prefers-reduced-motion:reduce) { .showcase-heading-line,[data-showcase-eyebrow],[data-showcase-paragraph],.showcase-preview-wrap,[data-showcase-row] { will-change:auto !important; } }
       `}</style>
     </section>
   );

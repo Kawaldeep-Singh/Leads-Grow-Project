@@ -8,8 +8,8 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { gsap, registerGsapPlugins, ScrollTrigger } from '@/lib/gsap-register';
 import { AboutStory } from '@/components/sections/about/AboutStory';
 import { Industries } from '@/components/sections/Industries';
-import { Eyebrow } from './ServiceUI';
-import { ServiceBreadcrumb } from './ServiceBreadcrumb';
+import { ServicePageHero } from './ServicePageHero';
+import { Accent, SectionHeading } from './SectionHeading';
 import { Artboard, CursorArrow, PenHandles, Ruler, StickyNote, SwatchRow, Tape, StudioDoodle, artifactIllustrations } from './mockups/studio/StudioKit';
 import { ServicesPhotoV2 } from './services-photo/ServicesPhotoV2';
 import { ServicesViewToggle, type ServicesView } from './services-photo/ServicesViewToggle';
@@ -66,7 +66,7 @@ function HeroStudio({ reducedMotion }: { reducedMotion: boolean }) {
     return () => { observer.disconnect(); document.removeEventListener('visibilitychange', visibility); board.removeEventListener('pointermove', onMove); board.removeEventListener('pointerleave', onLeave); out.scrollTrigger?.kill(); float.kill(); cursorFloat.kill(); };
   }, { scope: rootRef, dependencies: [reducedMotion], revertOnUpdate: true });
 
-  return <div ref={rootRef} className="relative mx-auto flex h-[300px] w-full max-w-[590px] items-center justify-center sm:h-[380px] lg:h-[470px]">
+  return <div ref={rootRef} className="relative mx-auto flex h-full w-full max-w-[590px] items-center justify-center">
     <div aria-hidden="true" className="absolute inset-[18%] rounded-full bg-[#16A34A]/20 blur-[70px]" />
     <div ref={boardRef} className="relative z-10 h-[76%] w-[66%] rotate-[-4deg] sm:h-[84%] sm:w-[74%]" style={{ transformStyle: 'preserve-3d' }}>
       <Artboard className="h-full w-full overflow-hidden p-5 sm:p-8">
@@ -91,48 +91,14 @@ function HeroStudio({ reducedMotion }: { reducedMotion: boolean }) {
 }
 
 function CreativeHero({ content }: { content: CreativeDesigningContent }) {
-  const headingLines = ['We Think.', 'We Write.', 'We Design.'];
-  const reducedMotion=useReducedMotion();
-  const titleRef=useRef<HTMLHeadingElement>(null);
-  const lineRefs=useRef<HTMLSpanElement[]>([]);
-  const thoughtRef=useRef<SVGSVGElement>(null);
-  const scribbleRef=useRef<SVGPathElement>(null);
-  const anchorsRef=useRef<SVGSVGElement>(null);
-  useGSAP(()=>{
-    registerGsapPlugins();
-    const lines=lineRefs.current.filter(Boolean);
-    const thought=thoughtRef.current;
-    const scribble=scribbleRef.current;
-    const anchors=anchorsRef.current;
-    if(lines.length!==3||!thought||!scribble||!anchors)return;
-    if(reducedMotion){gsap.set(lines,{opacity:1,y:0,rotateX:0});return;}
-    const intro=gsap.timeline({delay:.1});
-    intro.fromTo(lines,{y:38,rotateX:32,opacity:0,transformOrigin:'50% 100%'},{y:0,rotateX:0,opacity:1,duration:.72,stagger:.15,ease:'expo.out'})
-      .fromTo(thought.querySelectorAll('circle'),{scale:0,transformOrigin:'center'},{scale:1,duration:.3,stagger:.09,ease:'back.out(1.7)'},'-.08')
-      .fromTo(scribble,{strokeDashoffset:140},{strokeDashoffset:0,duration:.45,ease:'power2.inOut'},'-.18')
-      .fromTo(anchors.querySelectorAll('rect, path'),{opacity:0,y:5},{opacity:1,y:0,duration:.35,stagger:.04,ease:'back.out(1.7)'},'-.16')
-      .to(lines[2],{color:'#F6FAF7',duration:.2,repeat:1,yoyo:true,ease:'power2.inOut'},'+=.08');
-  },{scope:titleRef,dependencies:[reducedMotion],revertOnUpdate:true});
-  return <section aria-labelledby="creative-hero-title" className="relative isolate overflow-hidden bg-[#0B0F0D] text-white">
-    <div className="mx-auto grid min-h-[100svh] w-[90%] max-w-[1280px] content-center gap-y-5 pb-12 pt-28 sm:gap-y-7 lg:grid-cols-12 lg:items-center lg:gap-x-7 lg:pb-8 lg:pt-28">
-      <div className="lg:col-span-7 lg:row-start-1">
-        <ServiceBreadcrumb current={content.hero.eyebrow}/>
-        <h1 ref={titleRef} id="creative-hero-title" className="hero-display-title mt-7 max-[639px]:text-center">
-          {headingLines.map((line, index) => <span key={line} ref={(node)=>{if(node)lineRefs.current[index]=node;}} className={`relative block transition-transform duration-300 motion-safe:hover:translate-x-1 ${index === 1 ? 'w-fit text-transparent' : ''} ${index === 2 ? 'w-fit bg-gradient-to-r from-[#22C55E] to-[#B6F23D] bg-clip-text text-transparent' : ''}`} style={index === 1 ? { WebkitTextStroke: '1.5px rgba(246,250,247,.9)' } : undefined}>
-            {line}
-            {index === 0 && <svg ref={thoughtRef} aria-hidden="true" viewBox="0 0 55 42" className="absolute -right-14 top-0 hidden h-10 w-12 sm:block"><circle cx="12" cy="12" r="3" fill="#22C55E"/><circle cx="24" cy="12" r="5" fill="#22C55E"/><circle cx="39" cy="12" r="8" fill="#22C55E"/><path d="M8 22h38v9a6 6 0 0 1-6 6H16a8 8 0 0 1-8-8v-7Z" stroke="#22C55E" fill="none"/></svg>}
-            {index === 1 && <svg aria-hidden="true" viewBox="0 0 260 14" className="absolute -bottom-2 left-0 w-full"><path ref={scribbleRef} d="M3 8c66 0 138-5 253 0" fill="none" stroke="#B6F23D" strokeWidth="4" strokeLinecap="round"/></svg>}
-            {index === 2 && <svg ref={anchorsRef} aria-hidden="true" viewBox="0 0 260 20" className="absolute -bottom-1 left-0 h-5 w-full"><rect x="8" y="6" width="7" height="7" fill="#F6FAF7" stroke="#0B0F0D"/><rect x="75" y="6" width="7" height="7" fill="#F6FAF7" stroke="#0B0F0D"/><rect x="150" y="6" width="7" height="7" fill="#F6FAF7" stroke="#0B0F0D"/><rect x="225" y="6" width="7" height="7" fill="#F6FAF7" stroke="#0B0F0D"/><path d="M12 9h217M78 9V1m78 8 14 8" stroke="#B6F23D" strokeDasharray="3 4"/></svg>}
-            {index < 2 && ' '}
-          </span>)}
-        </h1>
-        <p className="mt-7 font-display text-[clamp(1.4rem,1rem+1.6vw,2.2rem)] font-bold leading-tight">{content.hero.subtitle.replace('Louder.', '')}<span className="text-[#B6F23D]">Louder.</span></p>
-      </div>
-      <div className="lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1"><HeroStudio reducedMotion={reducedMotion}/></div>
-      <p className="mt-1 max-w-[36em] text-base leading-[1.65] text-white/[.76] sm:text-[17px] lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:mt-4 lg:text-[18px]">{content.hero.text}</p>
-    </div>
-    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#22C55E]/40 to-transparent"/>
-  </section>;
+  const reducedMotion = useReducedMotion();
+  return <ServicePageHero
+    id="creative-hero-title"
+    service={content.hero.eyebrow}
+    lines={content.hero.lines}
+    text={content.hero.text}
+    visual={<HeroStudio reducedMotion={reducedMotion}/>}
+  />;
 }
 
 const whyIcons = [Eye, ShieldCheck, UsersRound, Trophy];
@@ -167,12 +133,15 @@ function CreativeWhy({ content }: { content: CreativeDesigningContent }) {
     const items = stickersRef.current.filter(Boolean);
     gsap.fromTo(items, { opacity: 0, y: 24, scale: .85, rotate: (index) => index % 2 ? 8 : -8 }, { opacity: 1, y: 0, scale: 1, rotate: (index) => [-3,2,-2,3][index], duration: .65, stagger: .1, ease: 'back.out(1.6)', scrollTrigger: { trigger: sectionRef.current, start: 'top 82%', once: true } });
   }, { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true });
-  return <section ref={sectionRef} aria-labelledby="creative-why-title" className="relative overflow-hidden bg-[#F6FAF7] py-16 text-[#0B0F0D] sm:py-20 lg:py-24">
-    <div className="mx-auto grid w-[90%] max-w-[1280px] items-center gap-8 lg:grid-cols-12 lg:gap-12">
-      <div className="lg:col-span-7"><h2 id="creative-why-title" className="max-w-[22ch] font-display text-[clamp(1.9rem,4vw,3.4rem)] font-extrabold leading-[1.08] tracking-[-.035em]">{content.why.title.replace('Good Product.', '')}<span className="relative inline-block">Good Product.<span aria-hidden="true" className="absolute -bottom-1 left-0 -z-0 h-[35%] w-full origin-left rounded-sm bg-[#B6F23D]/75"/></span></h2><p className="mt-5 max-w-[34em] text-[17px] leading-[1.75] text-[#5B6B63] sm:text-[19px]">{content.why.text}</p>
+  return <section ref={sectionRef} aria-labelledby="creative-why-title" className="section-y relative overflow-hidden bg-[#F6FAF7] text-[#0B0F0D]">
+    <div className="site-container">
+    <SectionHeading id="creative-why-title" title={<>{content.why.title.replace('Good Product.', '')}<Accent>Good Product.</Accent></>} />
+    <div className="mt-8 grid items-center gap-8 lg:mt-10 lg:grid-cols-12 lg:gap-12">
+      <div className="lg:col-span-7"><p className="max-w-[34em] text-[17px] leading-[1.75] text-[#5B6B63] sm:text-[19px]">{content.why.text}</p>
       <ul className="mt-8 grid gap-4 sm:grid-cols-2">{content.why.points.map((point,index) => { const Icon=whyIcons[index]; return <li key={point} ref={(node)=>{if(node) stickersRef.current[index]=node;}} className={`group relative flex min-h-[116px] items-center gap-4 rounded-[18px] border border-[#0B0F0D]/[.08] bg-white p-5 shadow-[0_12px_28px_rgba(11,15,13,.07)] transition duration-300 motion-safe:hover:-translate-y-1.5 motion-safe:hover:rotate-0 motion-safe:hover:shadow-[0_18px_35px_rgba(11,15,13,.14)] ${stickerRotations[index]} max-[767px]:rotate-[1deg]`}><Tape/><span aria-hidden="true" className={`grid size-11 shrink-0 place-items-center rounded-full transition-transform duration-300 motion-safe:group-hover:scale-110 ${index%2?'bg-[#CFE8FF] text-[#0B0F0D]':'bg-[#B6F23D] text-[#0B0F0D]'}`}><Icon className="size-5"/></span><span className="text-[17px] font-semibold leading-snug sm:text-[19px]">{point}</span></li>;})}</ul>
       </div>
       <div className="lg:col-span-5"><ProductBoxes reducedMotion={reducedMotion}/></div>
+    </div>
     </div>
   </section>;
 }
@@ -188,8 +157,8 @@ function Pinboard({ content, onChangeView }: { content: CreativeDesigningContent
     const cards = cardRefs.current.filter(Boolean);
     gsap.fromTo(cards, { opacity: 0, y: -40, rotate: (index) => index % 2 ? 8 : -8 }, { opacity: 1, y: 0, rotate: (index) => [-2,2,-1,3,-3,1,-2,2,-1,0][index], duration: .65, stagger: .07, ease: 'expo.out', scrollTrigger: { trigger: rootRef.current, start: 'top 82%', once: true } });
   }, { scope: rootRef, dependencies: [reducedMotion], revertOnUpdate: true });
-  return <section ref={rootRef} aria-labelledby="creative-services-title" className="overflow-hidden bg-[#0B0F0D] py-16 text-white sm:py-20 lg:py-24">
-    <div className="mx-auto w-[90%] max-w-[1280px]"><div className="flex flex-wrap items-center justify-between gap-4"><Eyebrow>{content.services.eyebrow}</Eyebrow><ServicesViewToggle value="v1" onChange={onChangeView}/></div><h2 id="creative-services-title" className="mt-5 max-w-[20ch] font-display text-[clamp(2rem,4vw,3.5rem)] font-extrabold leading-[1.08] tracking-[-.03em]">{content.services.title}</h2><p className="mt-4 max-w-[44em] text-base leading-[1.7] text-white/[.74] sm:text-[18px]">{content.services.text}</p>
+  return <section ref={rootRef} aria-labelledby="creative-services-title" className="section-y overflow-hidden bg-[#0B0F0D] text-white">
+    <div className="site-container"><div className="mb-6 flex justify-end"><ServicesViewToggle value="v1" onChange={onChangeView}/></div><SectionHeading dark id="creative-services-title" eyebrow={content.services.eyebrow} title={content.services.title} text={content.services.text} />
       <ul className="mt-10 grid grid-cols-2 gap-3 rounded-[26px] border border-white/[.08] bg-[#111815] p-3 sm:grid-cols-2 sm:gap-5 sm:p-6 lg:grid-cols-12 lg:gap-6 lg:p-8">
         {content.services.items.map((item,index)=>{const Artifact=artifactIllustrations[index];const wide=index===9;const spans=['lg:col-span-5','lg:col-span-3','lg:col-span-4','lg:col-span-4','lg:col-span-3','lg:col-span-5','lg:col-span-4','lg:col-span-4','lg:col-span-4','lg:col-span-12'];return <li key={item} ref={(node)=>{if(node)cardRefs.current[index]=node;}} onMouseEnter={()=>{if(matchMedia('(hover: hover) and (pointer: fine)').matches)setHoveredCard(index);}} onMouseLeave={()=>setHoveredCard(null)} style={{opacity:(hoveredCard!==null&&hoveredCard!==index)?0.72:1}} className={`group relative min-w-0 transition-opacity duration-300 ${spans[index]} ${wide?'col-span-2':''}`}>
           <div className={`relative h-full min-h-[190px] overflow-visible transition duration-300 motion-safe:group-hover:-translate-y-2 motion-safe:group-hover:rotate-0 ${wide?'min-h-[156px]':''}`}>
@@ -241,8 +210,8 @@ function CreativeDifference({ content }: { content: CreativeDesigningContent }) 
   const reducedMotion=useReducedMotion();
   const rowsRef=useRef<HTMLLIElement[]>([]);
   const [value,setValue]=useState(50);
-  return <section aria-labelledby="creative-different-title" className="relative overflow-hidden bg-gradient-to-b from-[#F3FAD9] to-[#F6FAF7] py-16 text-[#0B0F0D] sm:py-20 lg:py-24">
-    <div className="mx-auto w-[90%] max-w-[1280px]"><Eyebrow tone="ink">{content.different.eyebrow}</Eyebrow><div className="mt-5 grid items-center gap-8 lg:grid-cols-12 lg:gap-12"><div className="lg:col-span-7"><h2 id="creative-different-title" className="mb-7 max-w-[19ch] font-display text-[clamp(2rem,4vw,3.5rem)] font-extrabold leading-[1.08] tracking-[-.03em]">{content.different.title}</h2><ComparisonSlider reducedMotion={reducedMotion} onValueChange={setValue}/></div>
+  return <section aria-labelledby="creative-different-title" className="section-y relative overflow-hidden bg-gradient-to-b from-[#F3FAD9] to-[#F6FAF7] text-[#0B0F0D]">
+    <div className="site-container"><SectionHeading id="creative-different-title" eyebrow={content.different.eyebrow} title={content.different.title} /><div className="mt-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-12"><div className="lg:col-span-7"><ComparisonSlider reducedMotion={reducedMotion} onValueChange={setValue}/></div>
       <ul className="divide-y divide-[#0B0F0D]/15 lg:col-span-5">{content.different.points.map((point,index)=><li key={point} ref={(node)=>{if(node)rowsRef.current[index]=node;}} className="group flex min-h-[70px] items-center gap-4 py-4 text-[17px] font-semibold leading-snug transition-colors duration-300 motion-safe:hover:translate-x-1 sm:text-[19px]" style={{color:reducedMotion||value>=(index+1)/content.different.points.length*100?ink:'rgba(11,15,13,.45)'}}><span aria-hidden="true" className={`grid size-6 shrink-0 place-items-center rounded-full border transition-all duration-300 group-hover:scale-110 ${reducedMotion||value>=(index+1)/content.different.points.length*100?'border-[#16A34A] bg-[#16A34A] text-white':'border-[#0B0F0D]/25 text-transparent group-hover:border-[#16A34A] group-hover:bg-[#16A34A]/10'}`}><Check className="size-4"/></span>{point}</li>)}</ul>
     </div></div>
   </section>;
@@ -270,8 +239,8 @@ function CreativeProcess({ content }: { content: CreativeDesigningContent }) {
     });
     gsap.fromTo(cardRefs.current.filter(Boolean),{opacity:0,y:20,scale:.94},{opacity:1,y:0,scale:1,duration:.55,stagger:.1,ease:'back.out(1.4)',scrollTrigger:{trigger:sectionRef.current,start:'top 80%',once:true}});
   },{scope:sectionRef,dependencies:[reducedMotion],revertOnUpdate:true});
-  return <section ref={sectionRef} aria-labelledby="creative-process-title" className="relative overflow-hidden bg-[#0B0F0D] py-16 text-white sm:py-20 lg:py-24">
-    <div className="relative z-10 mx-auto w-[90%] max-w-[1280px]"><Eyebrow>{content.process.eyebrow}</Eyebrow><h2 id="creative-process-title" className="mt-5 max-w-[20ch] font-display text-[clamp(2rem,4vw,3.5rem)] font-extrabold leading-[1.08] tracking-[-.03em]">{content.process.title}</h2>
+  return <section ref={sectionRef} aria-labelledby="creative-process-title" className="section-y relative overflow-hidden bg-[#0B0F0D] text-white">
+    <div className="site-container relative z-10"><SectionHeading dark id="creative-process-title" eyebrow={content.process.eyebrow} title={content.process.title} />
       <div className="relative mt-12 lg:mt-16">
         <svg aria-hidden="true" viewBox="0 0 1200 900" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"><defs><linearGradient id="idea-trail-gradient"><stop stopColor="#16A34A"/><stop offset="1" stopColor="#B6F23D"/></linearGradient></defs><path d="M40 95 C210 95 220 225 400 225 S560 370 710 390 S875 555 1020 570 S1110 740 1160 800" fill="none" stroke="url(#idea-trail-gradient)" strokeWidth="3" strokeDasharray="8 11" strokeLinecap="round" opacity=".3"/><path ref={trailRef} d="M40 95 C210 95 220 225 400 225 S560 370 710 390 S875 555 1020 570 S1110 740 1160 800" fill="none" stroke="url(#idea-trail-gradient)" strokeWidth="3" strokeLinecap="round"/>{!reducedMotion&&<circle ref={trailPointerRef} cx="40" cy="95" r="7" fill="#B6F23D" stroke="#0B0F0D" strokeWidth="2"/>}</svg>
         <svg aria-hidden="true" viewBox="0 0 24 700" preserveAspectRatio="none" className="pointer-events-none absolute bottom-0 left-3 top-0 h-full w-6 lg:hidden"><path d="M12 0 C3 100 21 120 12 200 S21 320 12 360 S3 480 12 520 S21 620 12 700" fill="none" stroke="#22C55E" strokeWidth="2" strokeDasharray="6 8" opacity=".3"/><path ref={mobileTrailRef} d="M12 0 C3 100 21 120 12 200 S21 320 12 360 S3 480 12 520 S21 620 12 700" fill="none" stroke="#22C55E" strokeWidth="2"/>{!reducedMotion&&<circle ref={mobilePointerRef} cx="12" cy="0" r="3" fill="#B6F23D"/>}</svg>
@@ -313,7 +282,7 @@ export function CreativeDesigningPage({ content, onSelectIndustry, initialServic
       : <Pinboard key="services-v1" content={content} onChangeView={changeServicesView}/> ,
     different: () => <CreativeDifference key="different" content={content}/> ,
     process: () => <CreativeProcess key="process" content={content}/> ,
-    whyLeadsGrow: () => <AboutStory key="whyLeadsGrow"/> ,
+    whyLeadsGrow: () => <AboutStory key="whyLeadsGrow" compact /> ,
     industries: () => <Industries key="industries" onSelectIndustry={onSelectIndustry}/> ,
   };
   return <>{content.sections.map((section)=>registry[section]())}</>;

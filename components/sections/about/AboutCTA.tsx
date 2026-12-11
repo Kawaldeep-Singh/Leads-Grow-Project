@@ -96,7 +96,7 @@ export const AboutCTA: React.FC = () => {
         <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#0B0F0D]/[0.04] to-transparent" />
       </div>
 
-      <div className="relative z-10 mx-auto flex w-[90%] max-w-5xl flex-col items-center text-center">
+      <div className="site-container relative z-10 flex flex-col items-center text-center">
         <h2 ref={titleRef} id="about-cta-title" className="font-display text-[clamp(1.35rem,4vw,3.1rem)] font-extrabold leading-[1.25] tracking-[-0.03em] sm:leading-[1.2]">
           <span data-cta-word className="inline-block">Ready</span>{' '}
           <span data-cta-word className="inline-block">to</span>{' '}

@@ -112,7 +112,7 @@ export function AboutHeroV3() {
 
   return (
     <section ref={rootRef} aria-labelledby="about-hero-v3-title" className="relative isolate min-h-[100svh] overflow-hidden bg-[#0B0F0D] text-white">
-      <div className="relative z-10 mx-auto grid min-h-[100svh] w-[90%] max-w-[1280px] grid-cols-1 content-center gap-x-4 gap-y-4 pb-12 pt-24 sm:w-[88%] lg:min-h-[100svh] lg:w-[85%] lg:grid-cols-12 lg:gap-x-4 xl:gap-x-8 lg:gap-y-0 lg:pb-10 lg:pt-[88px]">
+      <div className="site-container relative z-10 grid min-h-[100svh] grid-cols-1 content-center gap-x-4 gap-y-4 pb-12 pt-24 lg:min-h-[100svh] lg:grid-cols-12 lg:gap-x-4 xl:gap-x-8 lg:gap-y-0 lg:pb-10 lg:pt-[88px]">
         <div ref={eyebrowRef} className="order-1 mb-1 flex items-center gap-3 font-mono text-[12px] tracking-[0.2em] text-[#22C55E] lg:col-span-7 lg:col-start-1 lg:row-start-1">
           <span ref={ruleRef} className="h-px w-6 origin-left bg-[#22C55E]" aria-hidden="true" />
           <span>{eyebrow}</span>

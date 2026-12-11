@@ -3,17 +3,15 @@ import nodemailer from 'nodemailer';
 import { getDatabase } from '@/lib/mongodb';
 import { emailNotificationsEnabled } from '@/lib/admin/settings';
 import { randomUUID } from 'crypto';
+import { clientIp, rateLimited, sameOrigin } from '@/lib/security';
 import { clean, fields, fileError, validMagic, validate, type Field } from '@/lib/careers/validation';
 export const runtime='nodejs';
-const requests = new Map<string,number[]>();
 export async function POST(req:Request) {
- const host=req.headers.get('host'); const origin=req.headers.get('origin');
- try { if(!origin || new URL(origin).host!==host)return NextResponse.json({ok:false},{status:403}); } catch { return NextResponse.json({ok:false},{status:403}); }
- const ip=req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'; const now=Date.now();
- const recent=(requests.get(ip)||[]).filter(t=>now-t<1800000); if(recent.length>=3)return NextResponse.json({ok:false},{status:429}); requests.set(ip,[...recent,now]);
- if(requests.size>1000) requests.delete(requests.keys().next().value as string); // TODO: shared Redis limiter
+ if(!sameOrigin(req))return NextResponse.json({ok:false},{status:403});
+ const now=Date.now();
  const length=Number(req.headers.get('content-length')); if(!Number.isFinite(length)||length<=0||length>5.5*1024*1024)return NextResponse.json({ok:false},{status:413});
  try {
+  if(await rateLimited('careers',clientIp(req),3,30*60_000))return NextResponse.json({ok:false},{status:429});
   const reader=req.body?.getReader(); if(!reader)return NextResponse.json({ok:false},{status:400}); const chunks:Uint8Array[]=[]; let total=0; while(true){const {done,value}=await reader.read(); if(done)break; total+=value.byteLength; if(total>5.5*1024*1024){await reader.cancel();return NextResponse.json({ok:false},{status:413});} chunks.push(value); } const payload=Buffer.concat(chunks); const data=await new Request(req.url,{method:'POST',headers:{'content-type':req.headers.get('content-type')||''},body:payload}).formData(); if(data.get('website') || now-Number(data.get('started'))<3000 || !Number(data.get('started')) || Number(data.get('started'))>now)return NextResponse.json({ok:false},{status:400});
   const values=Object.fromEntries(fields.map(k=>[k,clean(String(data.get(k)||''))])) as Record<Field,string>; const errors=validate(values); const file=data.get('resume');
   if(!(file instanceof File) || data.getAll('resume').length!==1)return NextResponse.json({ok:false,errors:{...errors,resume:'Please upload your resume.'}},{status:400});

@@ -1,9 +1,10 @@
+import type { HeroLines } from './types';
 export type WebsiteDevelopmentSection = 'hero' | 'why' | 'services' | 'process' | 'techStack' | 'whyLeadsGrow' | 'counters';
 
 export interface WebsiteDevelopmentContent {
   slug: 'website-development';
   sections: readonly WebsiteDevelopmentSection[];
-  hero: { eyebrow: string; title: string; text: string };
+  hero: { eyebrow: string; lines: HeroLines; text: string };
   why: { eyebrow: string; title: string; text: string; benefits: readonly string[] };
   services: { eyebrow: string; title: string; text: string; items: readonly string[] };
   process: { eyebrow: string; title: string; text: string; steps: readonly { title: string; text: string }[] };
@@ -14,7 +15,7 @@ export const websiteDevelopment = {
   sections: ['hero', 'why', 'services', 'process', 'techStack', 'whyLeadsGrow', 'counters'],
   hero: {
     eyebrow: 'Website Development',
-    title: 'We Turn Your Ideas into Powerful Websites.',
+    lines: ['We Turn Your Ideas', 'into Powerful', 'Websites.'],
     text: 'Get a website that looks stunning, works smoothly and keeps your business secure. We combine smart design, powerful development and mobile-friendly experiences to help your brand grow.',
   },
   why: {

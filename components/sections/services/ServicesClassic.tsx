@@ -73,7 +73,7 @@ export const ServicesClassic: React.FC<ServicesClassicProps> = ({
 
       {/* Dynamic Grid: Centered gracefully depending on number of filtered cards */}
       <div
-        className={`relative z-10 w-[85%] max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-6 transition-all duration-300 ${
+        className={`site-container relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-6 transition-all duration-300 ${
           filteredServices.length >= 4
             ? 'lg:grid-cols-4'
             : filteredServices.length === 3

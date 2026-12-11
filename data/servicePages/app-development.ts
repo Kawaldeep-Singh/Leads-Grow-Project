@@ -1,10 +1,11 @@
+import type { HeroLines } from './types';
 export type AppDevelopmentSection = 'hero' | 'why' | 'services' | 'process' | 'whyChoose' | 'industries' | 'counters';
 
 export interface AppDevelopmentContent {
   slug: 'app-development';
   sections: readonly AppDevelopmentSection[];
   showSubLabels: true;
-  hero: { eyebrow: string; title: string; text: string };
+  hero: { eyebrow: string; lines: HeroLines; text: string };
   why: { title: string; text: string; benefits: readonly string[]; subLabel: string };
   services: { eyebrow: string; title: string; text: string; items: readonly string[]; features: readonly string[]; servicesSubLabel: string; featuresSubLabel: string };
   process: { eyebrow: string; title: string; text: string; steps: readonly { title: string; text: string }[]; subLabel: string };
@@ -18,7 +19,7 @@ export const appDevelopment = {
   showSubLabels: true,
   hero: {
     eyebrow: 'App Development',
-    title: 'We Turn Your Ideas into Powerful Apps.',
+    lines: ['We Turn Your Ideas', 'into Powerful', 'Apps.'],
     text: 'From your idea to the app store, we create powerful mobile applications that are easy to use, built to perform and designed to grow with your business.',
   },
   why: {

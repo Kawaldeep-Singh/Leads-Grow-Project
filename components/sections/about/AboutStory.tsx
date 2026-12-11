@@ -8,7 +8,8 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { ScrollWords } from './ScrollWords';
 import { SectionLabel } from './SectionLabel';
 
-export const AboutStory: React.FC = () => {
+/** compact: standard section spacing (used on the service pages). */
+export const AboutStory: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const stemRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -57,7 +58,7 @@ export const AboutStory: React.FC = () => {
   }, { dependencies: [reduced], revertOnUpdate: true });
 
   return (
-    <section ref={sectionRef} aria-labelledby="about-story-title" className="relative overflow-x-clip bg-[#0B0F0D] py-24 text-white sm:py-28 lg:py-36">
+    <section ref={sectionRef} aria-labelledby="about-story-title" className={`relative overflow-x-clip bg-[#0B0F0D] text-white ${compact ? 'section-y' : 'py-24 sm:py-28 lg:py-36'}`}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -right-52 top-1/4 h-[32rem] w-[32rem] rounded-full bg-[#16A34A]/10 blur-[130px]" />
         <svg className="absolute -right-10 top-0 h-full w-[55%] opacity-[0.045]" viewBox="0 0 700 900" preserveAspectRatio="none">
@@ -71,7 +72,7 @@ export const AboutStory: React.FC = () => {
         </svg>
       </div>
 
-      <div className="relative z-10 mx-auto grid w-[90%] max-w-7xl grid-cols-1 gap-14 lg:w-[85%] lg:grid-cols-12 lg:gap-16">
+      <div className="site-container relative z-10 grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5 lg:sticky lg:top-32 lg:self-start">
           <SectionLabel tone="dark">{aboutContent.story.eyebrow}</SectionLabel>
           <h2 ref={headingRef} id="about-story-title" className="font-display text-[clamp(1.35rem,4vw,3.1rem)] font-extrabold leading-[1.25] tracking-[-0.03em] sm:leading-[1.2]">

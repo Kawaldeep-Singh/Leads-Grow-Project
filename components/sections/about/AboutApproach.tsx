@@ -8,7 +8,10 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { ScrollWords } from './ScrollWords';
 import { SectionLabel } from './SectionLabel';
 
-const desktopHeights = [220, 255, 290, 325, 355];
+// Tallest card height, shrunk on short screens. Every card is a fixed fraction of it,
+// so each step up the staircase is exactly the same size.
+const DESKTOP_TALLEST = 'min(360px, max(240px, calc(100svh - 360px)))';
+const stepFraction = (index: number) => 0.6 + index * 0.1;
 
 export const AboutApproach: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -126,7 +129,7 @@ export const AboutApproach: React.FC = () => {
   return (
     <section ref={sectionRef} aria-label={aboutContent.approach.eyebrow} className="relative overflow-x-clip bg-[#F6FAF7] py-24 text-[#0B0F0D] sm:py-28 lg:py-32">
       <div aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 h-[34rem] w-[34rem] rounded-full bg-[#16A34A]/[0.06] blur-[120px]" />
-      <div className="relative z-10 mx-auto w-[90%] lg:w-[85%] max-w-7xl">
+      <div className="site-container relative z-10">
         <div className="mb-12 max-w-3xl sm:mb-16 lg:hidden">
           <SectionLabel tone="light">{aboutContent.approach.eyebrow}</SectionLabel>
           <h2 id="about-approach-title-mobile" className="font-display text-[clamp(1.35rem,4vw,3.1rem)] font-extrabold leading-[1.25] tracking-[-0.03em] sm:leading-[1.2]">
@@ -165,8 +168,7 @@ export const AboutApproach: React.FC = () => {
                   aria-labelledby={`approach-desktop-${step.number}`}
                   className={`relative flex min-w-0 origin-bottom flex-col justify-end border-t-2 p-4 pb-5 xl:p-5 ${activeStep === index ? 'border-[#16A34A] bg-white shadow-[0_14px_42px_rgba(11,15,13,0.1)]' : 'border-[#0B0F0D]/15 bg-white/75'}`}
                   style={{
-                    height: `${desktopHeights[index]}px`,
-                    maxHeight: `max(190px, calc(100svh - ${410 - index * 12}px))`,
+                    height: `calc(${DESKTOP_TALLEST} * ${stepFraction(index)})`,
                   }}
                 >
                   <span data-step-copy className="mb-auto font-display text-5xl font-extrabold leading-none tracking-[-0.06em] text-[#16A34A]/35 xl:text-6xl">{step.number}</span>

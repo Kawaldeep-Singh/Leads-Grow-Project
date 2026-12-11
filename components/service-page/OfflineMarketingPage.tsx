@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { useGSAP } from '@gsap/react';
-import { ArrowUpRight, CarFront, Gift, MapPin, Megaphone, Printer, Store, Building2 } from 'lucide-react';
+import { ArrowUpRight, CarFront, Gift, MapPin, Megaphone, Presentation, Printer, Store, Building2 } from 'lucide-react';
 import { AboutStory } from '@/components/sections/about/AboutStory';
 import { Industries } from '@/components/sections/Industries';
 import type { OfflineMarketingContent } from '@/data/servicePages/offline-marketing';
@@ -11,10 +11,10 @@ import { offlineMarketingMedia } from '@/data/servicePages/offline-marketing.med
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { gsap, registerGsapPlugins, ScrollTrigger } from '@/lib/gsap-register';
 import { ServiceCTA } from './ServiceSections';
-import { ServiceBreadcrumb } from './ServiceBreadcrumb';
+import { ServicePageHero } from './ServicePageHero';
+import { Accent, SectionHeading } from './SectionHeading';
 import { AmbientZone } from './ambient/AmbientZone';
-import { Eyebrow } from './ServiceUI';
-import { AutoRickshaw, Billboard, Bus, Leaflet, LiftDoors, Person, ShopFront, SkylineLayer, StreetPin, StreetServiceIllustration } from './mockups/street/StreetKit';
+import { AutoRickshaw, Billboard, Leaflet, LiftDoors, Person, ShopFront, SkylineLayer, StreetPin, StreetServiceIllustration } from './mockups/street/StreetKit';
 
 const ink = '#0B0F0D';
 const green = '#16A34A';
@@ -132,33 +132,21 @@ function StreetHeroScene({ reducedMotion }: { reducedMotion: boolean }) {
 }
 
 function OfflineHero({ content }: { content: OfflineMarketingContent }) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
   const reducedMotion = useReducedMotion();
-  useGSAP(() => {
-    registerGsapPlugins();
-    const section = sectionRef.current;
-    const lines = titleRef.current?.querySelectorAll<HTMLElement>('[data-hero-line]');
-    if (!section || !lines?.length || reducedMotion) return;
-    const timeline = gsap.timeline({ delay: 0.1, scrollTrigger: { trigger: section, start: 'top 85%', once: true } });
-    timeline.fromTo(lines, { yPercent: 110, rotateX: 40, opacity: 0, transformOrigin: '50% 100%' }, { yPercent: 0, rotateX: 0, opacity: 1, duration: 0.72, stagger: 0.15, ease: 'expo.out' });
-    timeline.fromTo(lines[2], { color: ink }, { color: brightGreen, duration: 0.4, ease: 'power2.inOut' }, '+=.1');
-    return () => timeline.scrollTrigger?.kill();
-  }, { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true });
-  return <section ref={sectionRef} aria-labelledby="offline-hero-title" className="offline-hero relative isolate overflow-hidden bg-[#0B0F0D] pb-10 pt-[148px] text-white sm:pb-14 sm:pt-[164px] lg:min-h-[100svh] lg:pb-12 lg:pt-[180px] [@media(max-height:520px)_and_(orientation:landscape)]:min-h-0">
-    <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-[18%] h-[30rem] w-[30rem] rounded-full bg-[#16A34A]/10 blur-[130px]"/>
-    <div className="relative mx-auto grid w-[90%] max-w-7xl items-center gap-x-8 gap-y-7 lg:grid-cols-12 lg:gap-x-10">
-      <div className="relative z-10 lg:col-span-7"><ServiceBreadcrumb current={content.hero.eyebrow}/><h1 ref={titleRef} id="offline-hero-title" className="mt-7 max-w-none font-display text-[clamp(2.1rem,9.5vw,3rem)] font-extrabold leading-[1.02] tracking-[-.035em] sm:text-[clamp(2.6rem,5.8vw,5.4rem)] lg:text-[clamp(2.6rem,5vw,4rem)]">
-        <span data-hero-line className="block lg:whitespace-nowrap">Connect with People</span><span data-hero-line className="block text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,.82)]">Beyond the</span><span data-hero-line className="block bg-gradient-to-r from-[#22C55E] via-[#4ADE80] to-[#B6F23D] bg-clip-text text-transparent">Digital World</span>
-      </h1><p className="mt-6 hidden max-w-[36em] text-[18px] leading-[1.7] text-white/[.72] sm:text-[19px] lg:block">{content.hero.text}</p></div>
-      <div className="lg:col-span-5 lg:col-start-8 lg:row-span-2"><StreetHeroScene reducedMotion={reducedMotion}/></div>
-      <p className="text-base leading-[1.7] text-white/[.72] sm:text-lg lg:hidden">{content.hero.text}</p>
-    </div>
-  </section>;
+  return <ServicePageHero
+    id="offline-hero-title"
+    service={content.hero.eyebrow}
+    lines={content.hero.lines}
+    text={content.hero.text}
+    visual={<StreetHeroScene reducedMotion={reducedMotion}/>}
+  />;
 }
 
+const MAP_PINS = [[82,164],[418,164],[411,354],[88,354],[174,72],[326,72]] as const;
+const BENEFIT_CYCLE_MS = 2600;
+
 function LocalMap({ activeBenefit, mapRef }: { activeBenefit: number | null; mapRef: RefObject<SVGSVGElement | null> }) {
-  const pins = [[82,164],[418,164],[411,354],[88,354],[174,72],[326,72]] as const;
+  const pins = MAP_PINS;
   const routes = ['M250 250Q166 205 82 164','M250 250Q335 206 418 164','M250 250Q353 301 411 354','M250 250Q146 299 88 354','M250 250Q181 145 174 72','M250 250Q320 144 326 72'];
   return <svg ref={mapRef} aria-hidden="true" viewBox="0 0 500 500" className="relative block aspect-square w-full overflow-hidden rounded-[24px] border border-[#0B0F0D]/10 bg-[#EAF3EC] shadow-[0_24px_70px_rgba(11,15,13,.12)] sm:rounded-[28px]">
     <defs>
@@ -229,7 +217,7 @@ function OfflineWhy({ content }: { content: OfflineMarketingContent }) {
     if (!section) return;
     let visible = false;
     let timer: ReturnType<typeof setInterval> | undefined;
-    const start = () => { if (visible && !document.hidden && !interacting && !timer) timer = setInterval(() => setActiveBenefit((index) => ((index ?? -1) + 1) % content.why.points.length), 2000); };
+    const start = () => { if (visible && !document.hidden && !interacting && !timer) timer = setInterval(() => setActiveBenefit((index) => ((index ?? -1) + 1) % content.why.points.length), BENEFIT_CYCLE_MS); };
     const stop = () => { if (timer) clearInterval(timer); timer = undefined; };
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) start(); else stop(); }, { threshold: 0.12 });
     observer.observe(section);
@@ -248,16 +236,57 @@ function OfflineWhy({ content }: { content: OfflineMarketingContent }) {
     if (marker) gsap.fromTo(marker, { scale: 0.82, transformOrigin: '50% 50%' }, { scale: 1.22, duration: 0.22, yoyo: true, repeat: 1, ease: 'back.out(1.6)' });
     if (ripple) gsap.fromTo(ripple, { scale: 0.5, opacity: 0.8, transformOrigin: '50% 50%' }, { scale: 1.8, opacity: 0, duration: 0.65, ease: 'power2.out' });
     if (route) gsap.fromTo(route, { strokeDashoffset: 80 }, { strokeDashoffset: 0, duration: 0.55, ease: 'power2.inOut' });
+    const callout = sectionRef.current?.querySelector<HTMLElement>('[data-map-callout] > span');
+    if (callout) gsap.fromTo(callout, { y: 8, opacity: 0, scale: .92 }, { y: 0, opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(1.7)' });
   }, [activeBenefit, reducedMotion]);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || activeBenefit === null) return;
+    const bar = section.querySelector<HTMLElement>(`[data-benefit-bar="${activeBenefit}"]`);
+    if (!bar) return;
+    if (reducedMotion || interacting) { gsap.set(bar, { scaleX: 1 }); return; }
+    const tween = gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: BENEFIT_CYCLE_MS / 1000, ease: 'none' });
+    return () => { tween.kill(); };
+  }, [activeBenefit, interacting, reducedMotion]);
 
   const activate = (index: number) => { setActiveBenefit(index); setInteracting(true); };
   const resetInteraction = () => setInteracting(false);
-  return <section ref={sectionRef} aria-labelledby="offline-why-title" className="relative overflow-hidden bg-[#F6FAF7] py-20 text-[#0B0F0D] sm:py-24 lg:py-28">
-    <div className="mx-auto w-[90%] max-w-[1280px]">
-      <div className="grid items-start gap-9 lg:grid-cols-12 lg:gap-12"><div className="lg:col-span-5"><h2 id="offline-why-title" className="font-display text-[clamp(1.9rem,4vw,3.4rem)] font-extrabold leading-[1.08] tracking-[-.04em]">Why <span className="relative inline-block"><span className="relative z-10">Offline Marketing?</span><span data-highlighter aria-hidden="true" className="absolute inset-x-0 bottom-[.04em] -z-0 h-[.28em] origin-left scale-x-0 bg-[#B6F23D]/60"/></span></h2><p ref={copyRef} className="mt-6 max-w-[34em] text-base leading-[1.75] text-[#5B6B63] sm:text-lg">{content.why.text.split(/(\s+)/).map((part, index) => /\s+/.test(part) ? part : <span data-map-word key={`${index}-${part}`}>{part}</span>)}</p></div>
-        <div className="lg:col-span-7"><LocalMap activeBenefit={activeBenefit} mapRef={mapRef}/></div>
+  const activePin = activeBenefit === null ? null : MAP_PINS[activeBenefit];
+  const activePoint = activeBenefit === null ? null : content.why.points[activeBenefit];
+  return <section ref={sectionRef} aria-labelledby="offline-why-title" className="section-y relative overflow-hidden bg-[#F6FAF7] text-[#0B0F0D]">
+    <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-24 size-[520px] rounded-full bg-[#16A34A]/[.07] blur-[120px]" />
+    <div aria-hidden="true" className="pointer-events-none absolute -left-32 bottom-0 size-[380px] rounded-full bg-[#B6F23D]/[.12] blur-[110px]" />
+    <div className="site-container relative">
+      <SectionHeading id="offline-why-title" title={<>Why <Accent>Offline Marketing?</Accent></>} />
+      <div className="mt-8 grid items-center gap-10 lg:mt-12 lg:grid-cols-12 lg:gap-14">
+        <div className="lg:col-span-6">
+          <p ref={copyRef} className="max-w-[36em] border-l-4 border-[#16A34A] pl-5 text-lg font-medium leading-[1.7] text-[#5B6B63] sm:text-xl">{content.why.text.split(/(\s+)/).map((part, index) => /\s+/.test(part) ? part : <span data-map-word key={`${index}-${part}`}>{part}</span>)}</p>
+          <ul className="mt-8 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">{content.why.points.map((point, index) => {
+            const active = activeBenefit === index;
+            return <li key={point} ref={(node) => { if (node) benefitRefs.current[index] = node; }}>
+              <button type="button" onPointerEnter={() => activate(index)} onFocus={() => activate(index)} onClick={() => activate(index)} onPointerLeave={resetInteraction} onBlur={resetInteraction} aria-pressed={active} className={`group relative flex min-h-[64px] w-full items-center gap-4 overflow-hidden rounded-2xl border px-4 py-3 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A] ${active ? 'border-[#0B0F0D] bg-[#0B0F0D] text-white shadow-[0_18px_40px_rgba(11,15,13,.18)] lg:translate-x-2' : 'border-[#0B0F0D]/[.08] bg-white text-[#0B0F0D] hover:border-[#16A34A]/40'}`}>
+                <span aria-hidden="true" className={`font-mono text-xs font-bold tracking-[.12em] ${active ? 'text-[#B6F23D]' : 'text-[#16A34A]/60'}`}>{String(index + 1).padStart(2, '0')}</span>
+                <span aria-hidden="true" className={`grid size-9 shrink-0 place-items-center rounded-xl transition-all duration-300 ${active ? 'bg-[#16A34A] text-[#0B0F0D]' : 'bg-[#16A34A]/10 text-[#16A34A]'}`}><MapPin className="size-[17px]"/></span>
+                <span className="flex-1 text-[16px] font-semibold leading-snug sm:text-[17px]">{point}</span>
+                <ArrowUpRight aria-hidden="true" className={`size-5 shrink-0 transition-all duration-300 ${active ? 'text-[#B6F23D] opacity-100' : 'text-[#0B0F0D]/25 opacity-0 group-hover:opacity-100'}`} />
+                <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-transparent"><span data-benefit-bar={index} className={`block h-full origin-left bg-gradient-to-r from-[#16A34A] to-[#B6F23D] ${active ? '' : 'scale-x-0'}`} /></span>
+              </button>
+            </li>;
+          })}</ul>
+        </div>
+        <div className="lg:col-span-6">
+          <div className="relative mx-auto w-full max-w-[560px]">
+            <LocalMap activeBenefit={activeBenefit} mapRef={mapRef}/>
+            {activePin && activePoint && <div aria-hidden="true" key={activeBenefit} data-map-callout className="pointer-events-none absolute z-10" style={{ left: `${activePin[0] / 5}%`, top: `${activePin[1] / 5}%`, transform: `translate(${activePin[0] < 150 ? '-18%' : activePin[0] > 350 ? '-82%' : '-50%'}, ${activePin[1] < 120 ? '18px' : 'calc(-100% - 26px)'})` }}>
+              <span className="flex items-center gap-2 whitespace-nowrap rounded-full bg-[#0B0F0D] px-3.5 py-2 text-[12px] font-bold text-white shadow-[0_12px_30px_rgba(11,15,13,.3)] sm:text-[13px]"><span className="size-2 rounded-full bg-[#B6F23D] shadow-[0_0_10px_rgba(182,242,61,.8)]" />{activePoint}</span>
+            </div>}
+            <div aria-hidden="true" className="absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-[#0B0F0D]/10 bg-white px-3 py-2 shadow-[0_10px_28px_rgba(11,15,13,.12)]">
+              {content.why.points.map((point, index) => <span key={point} className={`h-1.5 rounded-full transition-all duration-300 ${activeBenefit === index ? 'w-6 bg-[#16A34A]' : 'w-1.5 bg-[#0B0F0D]/20'}`} />)}
+            </div>
+          </div>
+        </div>
       </div>
-      <ul className="mt-8 grid gap-0 sm:grid-cols-2 lg:grid-cols-3">{content.why.points.map((point,index) => <li key={point} ref={(node) => { if (node) benefitRefs.current[index] = node; }} className="border-t border-[#0B0F0D]/10"><button type="button" data-n={`0${index+1}`} onPointerEnter={() => activate(index)} onFocus={() => activate(index)} onClick={() => activate(index)} onPointerLeave={resetInteraction} onBlur={resetInteraction} aria-pressed={activeBenefit===index} className={`group flex min-h-[76px] w-full items-center gap-3 py-4 text-left text-[16px] font-semibold leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A] sm:pr-4 sm:text-[17px] before:mr-1 before:font-mono before:text-xs before:tracking-[.12em] before:text-[#16A34A]/60 before:content-[attr(data-n)] ${activeBenefit===index?'text-[#0B0F0D]':'text-[#33433A] hover:text-[#0B0F0D]'}`}><span aria-hidden="true" className={`grid size-9 shrink-0 place-items-center rounded-xl transition-all duration-300 ${activeBenefit===index?'bg-[#16A34A] text-[#0B0F0D] shadow-[0_0_20px_rgba(22,197,94,.22)]':'border border-[#16A34A]/20 text-[#16A34A]'}`}><MapPin className="size-[17px]"/></span>{point}</button></li>)}</ul>
     </div>
   </section>;
 }
@@ -265,6 +294,7 @@ function OfflineWhy({ content }: { content: OfflineMarketingContent }) {
 function OfflineApproach({ content }: { content: OfflineMarketingContent }) {
   const sectionRef = useRef<HTMLElement>(null);
   const routeRef = useRef<HTMLDivElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
   const desktopFillRef = useRef<HTMLDivElement>(null);
   const desktopBusRef = useRef<HTMLDivElement>(null);
   const mobileFillRef = useRef<HTMLDivElement>(null);
@@ -281,10 +311,14 @@ function OfflineApproach({ content }: { content: OfflineMarketingContent }) {
       return;
     }
     const route = routeRef.current;
-    if (!route || !cards.length || !stations.length) return;
+    const pinTarget = pinRef.current;
+    if (!route || !pinTarget || !cards.length || !stations.length) return;
+    // Desktop: pin heading + route together so the title stays on screen while the 7 steps animate.
+    // Mobile: the stacked steps are taller than the screen, so only the route is pinned.
+    const pinned = window.matchMedia('(min-width: 1024px)').matches ? pinTarget : route;
     const timeline = gsap.timeline({
       scrollTrigger: {
-        trigger: route,
+        trigger: pinned,
         start: () => {
           const headerHeight = document.querySelector('header')?.getBoundingClientRect().height ?? 0;
           return `top top+=${Math.ceil(headerHeight + 12)}`;
@@ -316,14 +350,14 @@ function OfflineApproach({ content }: { content: OfflineMarketingContent }) {
     return () => timeline.scrollTrigger?.kill();
   }, { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true });
 
-  return <section ref={sectionRef} aria-labelledby="offline-approach-title" className="relative overflow-x-clip bg-[#0B0F0D] py-20 text-white sm:py-24 lg:py-28">
+  return <section ref={sectionRef} aria-labelledby="offline-approach-title" className="section-y relative overflow-x-clip bg-[#0B0F0D] text-white">
     <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#22C55E]/35 to-transparent"/>
-    <div className="mx-auto w-[90%] max-w-[1280px]"><h2 id="offline-approach-title" className="font-display text-[clamp(1.9rem,4vw,3.4rem)] font-extrabold leading-[1.08] tracking-[-.04em]">Our Offline Marketing <span className="bg-gradient-to-r from-[#22C55E] to-[#B6F23D] bg-clip-text text-transparent">Approach</span></h2><p className="mt-5 max-w-[46em] text-base leading-[1.75] text-white/[.72] sm:text-lg">{content.approach.text}</p>
+    <div ref={pinRef} className="site-container"><SectionHeading dark id="offline-approach-title" title={<>Our Offline Marketing <Accent>Approach</Accent></>} text={content.approach.text} />
       <div ref={routeRef} className="relative mt-10 lg:mt-12">
-      <div className="relative hidden min-h-[410px] lg:block">
+      <div className="relative hidden min-h-[clamp(300px,calc(100svh-400px),410px)] lg:block">
         <div aria-hidden="true" className="absolute inset-x-[7.14%] top-1/2 z-0 h-[6px] -translate-y-1/2 rounded-full bg-white/[.12]"><div ref={desktopFillRef} className="h-full w-full origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#16A34A] to-[#B6F23D]"/></div>
-        <div aria-hidden="true" className="absolute inset-x-[7.14%] top-1/2 z-20 h-9 -translate-y-1/2"><div ref={desktopBusRef} className="absolute left-0 top-1/2 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-xl border border-[#0B0F0D] bg-[#B6F23D] shadow-[0_0_24px_rgba(182,242,61,.38)]"><svg viewBox="0 0 58 42" className="h-7 w-8"><Bus/></svg></div></div>
-        <ol className="relative grid min-h-[410px] list-none grid-cols-7">
+        <div aria-hidden="true" className="absolute inset-x-[7.14%] top-1/2 z-20 h-9 -translate-y-1/2"><div ref={desktopBusRef} className="absolute left-0 top-1/2 grid h-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[#22C55E]/60 bg-[#0B0F0D] px-3 shadow-[0_0_24px_rgba(34,197,94,.4)]"><Image src="/Logo-Light.webp" alt="" width={96} height={16} className="h-[15px] w-auto max-w-none" /></div></div>
+        <ol className="relative grid min-h-[clamp(300px,calc(100svh-400px),410px)] list-none grid-cols-7">
           {content.approach.steps.map((step,index) => <li key={step} className="relative z-10 grid min-w-0 grid-rows-[1fr_34px_1fr]">
             <div data-approach-card className={`relative ${index%2===0?'row-start-1 self-end pb-4':'row-start-3 self-start pt-4'} ${index%2===0?'border-b':'border-t'} border-[#22C55E]/35`}><p data-n={`0${index+1}`} className="text-[clamp(1.05rem,.95rem + .6vw,1.35rem)] font-bold leading-snug text-white before:mb-2 before:block before:font-mono before:text-xs before:tracking-[.16em] before:text-[#22C55E] before:content-[attr(data-n)]">{step}</p></div>
             <span data-approach-station aria-hidden="true" className="relative z-10 row-start-2 mx-auto mt-[3px] size-7 rounded-full border-[3px] border-white bg-[#0B0F0D] shadow-[0_0_0_5px_rgba(11,15,13,.8)]"/>
@@ -333,7 +367,7 @@ function OfflineApproach({ content }: { content: OfflineMarketingContent }) {
       </div>
       <div className="relative lg:hidden">
         <div aria-hidden="true" className="absolute bottom-8 left-[17px] top-8 w-[6px] overflow-hidden rounded-full bg-white/[.12]"><div ref={mobileFillRef} className="h-full w-full origin-top scale-y-0 rounded-full bg-gradient-to-b from-[#16A34A] to-[#B6F23D]"/></div>
-        <div aria-hidden="true" className="absolute left-[3px] top-0 z-20 h-[calc(100%-2rem)] w-9"><div ref={mobileBusRef} className="absolute left-1/2 top-0 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-xl border border-[#0B0F0D] bg-[#B6F23D] shadow-[0_0_24px_rgba(182,242,61,.38)]"><svg viewBox="0 0 58 42" className="h-7 w-8"><Bus/></svg></div></div>
+        <div aria-hidden="true" className="absolute left-[3px] top-0 z-20 h-[calc(100%-2rem)] w-9"><div ref={mobileBusRef} className="absolute left-1/2 top-0 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[#22C55E]/60 bg-white p-0.5 shadow-[0_0_24px_rgba(34,197,94,.4)]"><Image src="/favicon.png" alt="" width={32} height={32} className="size-full" /></div></div>
         <ol className="relative grid list-none gap-0">
           {content.approach.steps.map((step,index) => <li key={step} className="relative grid min-h-[clamp(5.25rem,12svh,7rem)] grid-cols-[38px_1fr] gap-4 pb-6 last:min-h-[clamp(4rem,9svh,5rem)] last:pb-0">
             <span data-approach-station aria-hidden="true" className="relative z-10 mt-1 size-8 rounded-full border-[3px] border-white bg-[#0B0F0D] shadow-[0_0_0_5px_rgba(11,15,13,.8)]"/>
@@ -347,23 +381,32 @@ function OfflineApproach({ content }: { content: OfflineMarketingContent }) {
 }
 
 const offerKinds = ['printing','lift','vehicle','hoarding','ground','retail','merchandise'] as const;
-const offerIcons = [Printer, Building2, CarFront, Building2, Megaphone, Store, Gift];
+const offerIcons = [Printer, Building2, CarFront, Presentation, Megaphone, Store, Gift];
 
-function OfferRow({ content, index }: { content: OfflineMarketingContent; index: number }) {
+// Bento layout on large screens: wide, small / small, small, small / small, wide.
+const offerSpans = ['lg:col-span-2', '', '', '', '', '', 'lg:col-span-2'];
+
+function OfferCard({ content, index }: { content: OfflineMarketingContent; index: number }) {
   const item = content.offer.items[index];
   const media = offlineMarketingMedia[index];
   const Icon = offerIcons[index];
+  const wide = offerSpans[index] !== '';
   const [photoFailed, setPhotoFailed] = useState(false);
-  return <article data-offer-row className="group/offer grid items-center gap-6 sm:gap-8 lg:min-h-[clamp(320px,38vw,460px)] lg:grid-cols-12 lg:gap-10">
-    <div data-offer-panel className={`amb-shimmer group relative isolate aspect-[16/10] min-w-0 overflow-hidden rounded-[26px] border border-[#0B0F0D]/10 bg-gradient-to-br from-[#12311F] via-[#14271B] to-[#0B0F0D] shadow-[0_22px_60px_rgba(11,15,13,.12)] sm:rounded-[32px] lg:col-span-7 ${index%2===1?'lg:col-start-6 lg:row-start-1':''}`}>
-      <div data-offer-visual className="absolute -inset-y-[6%] inset-x-0 transition-transform duration-700 group-hover:scale-[1.05]">
-        {!media.photo || photoFailed ? <StreetServiceIllustration kind={offerKinds[index]} className="h-full w-full"/> : <Image src={media.photo} fill alt="" sizes="(min-width:1024px) 58vw, 100vw" style={{ objectFit: 'cover', objectPosition: media.focalPoint, filter: 'saturate(.92) contrast(1.04)' }} onError={() => setPhotoFailed(true)}/>}
+  return <article data-offer-card className={`group/offer relative flex h-full flex-col overflow-hidden rounded-[28px] ${wide ? 'lg:flex-row' : ''} border border-[#0B0F0D]/[.08] bg-white shadow-[0_14px_40px_rgba(11,15,13,.06)] transition-all duration-500 hover:-translate-y-1.5 hover:border-[#16A34A]/45 hover:shadow-[0_26px_60px_rgba(11,15,13,.14)]`}>
+    <div data-offer-panel className={`relative isolate m-2.5 overflow-hidden rounded-[22px] bg-gradient-to-br from-[#12311F] via-[#14271B] to-[#0B0F0D] aspect-[16/10] ${wide ? 'lg:aspect-auto lg:min-h-[280px] lg:w-[56%] lg:shrink-0' : ''}`}>
+      <div data-offer-visual className="absolute inset-0 transition-transform duration-700 ease-out group-hover/offer:scale-[1.06]">
+        {!media.photo || photoFailed ? <StreetServiceIllustration kind={offerKinds[index]} className="h-full w-full"/> : <Image src={media.photo} fill alt="" sizes="(min-width:1024px) 40vw, 100vw" style={{ objectFit: 'cover', objectPosition: media.focalPoint }} onError={() => setPhotoFailed(true)}/>}
       </div>
-      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,rgba(11,15,13,.42),transparent_45%)] mix-blend-multiply"/><div aria-hidden="true" className="absolute inset-0 bg-[#16A34A]/[.08] mix-blend-soft-light"/>
-      <span aria-hidden="true" data-n={`0${index+1}`} className="absolute left-4 top-4 z-10 grid size-12 place-items-center rounded-full border border-white/30 bg-white/[.16] font-mono text-sm font-semibold text-white shadow-sm backdrop-blur-[10px] before:content-[attr(data-n)] sm:left-6 sm:top-6 sm:size-14"/>
-      <span aria-hidden="true" className="absolute bottom-4 right-4 z-10 grid size-10 place-items-center rounded-2xl border border-white/30 bg-white/[.16] text-white shadow-sm backdrop-blur-[10px] transition-all duration-300 group-hover:rotate-[-6deg] group-hover:bg-[#B6F23D] group-hover:text-[#0B0F0D] sm:bottom-6 sm:right-6 sm:size-14"><Icon className="size-[18px] sm:size-6"/></span>
+      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,rgba(11,15,13,.55),transparent_55%)]"/>
+      <span aria-hidden="true" className="absolute left-4 top-4 z-10 rounded-full border border-white/25 bg-black/30 px-3 py-1 font-mono text-xs font-semibold tracking-[.14em] text-white backdrop-blur-md">{String(index + 1).padStart(2, '0')}</span>
+      <span aria-hidden="true" className="absolute bottom-4 left-4 z-10 grid size-12 place-items-center rounded-2xl bg-[#16A34A] text-[#0B0F0D] shadow-[0_10px_30px_rgba(22,163,74,.45)] transition-transform duration-500 group-hover/offer:rotate-[-8deg] group-hover/offer:scale-110"><Icon className="size-6" strokeWidth={1.8}/></span>
+      <span aria-hidden="true" className="absolute bottom-4 right-4 z-10 grid size-10 translate-y-2 place-items-center rounded-full bg-[#B6F23D] text-[#0B0F0D] opacity-0 transition-all duration-300 group-hover/offer:translate-y-0 group-hover/offer:opacity-100"><ArrowUpRight className="size-5"/></span>
     </div>
-    <div className={`min-w-0 lg:col-span-5 ${index%2===1?'lg:col-start-1 lg:row-start-1 lg:pl-4':''}`}><h3 data-offer-title className="max-w-[20ch] font-display text-[clamp(1.6rem,1.1rem + 2vw,2.6rem)] font-extrabold leading-[1.1] tracking-[-.02em] text-[#0B0F0D]">{item.title}</h3><span data-offer-rule aria-hidden="true" className="mt-4 block h-[3px] w-14 origin-left rounded-full bg-[#16A34A] transition-[width] duration-500 group-hover/offer:w-[120px]"/><p data-offer-copy className="mt-4 max-w-[30em] text-base leading-[1.65] text-[#5B6B63] sm:text-[17px] lg:text-[18px]">{item.text}</p></div>
+    <div className={`flex flex-1 flex-col px-5 pb-6 pt-3 sm:px-6 ${wide ? 'lg:justify-center lg:px-8 lg:py-8' : ''}`}>
+      <h3 data-offer-title className={`font-display font-extrabold leading-[1.15] tracking-[-.02em] text-[#0B0F0D] ${wide ? 'text-[clamp(1.35rem,1.1rem + 1vw,1.85rem)]' : 'text-[clamp(1.2rem,1rem + .6vw,1.45rem)]'}`}>{item.title}</h3>
+      <p data-offer-copy className="mb-5 mt-2.5 text-[15px] leading-[1.65] text-[#5B6B63] sm:text-base">{item.text}</p>
+      <span data-offer-rule aria-hidden="true" className={`mt-auto block ${wide ? 'lg:mt-0' : ''} h-[3px] w-10 origin-left rounded-full bg-[#16A34A] transition-[width] duration-500 group-hover/offer:w-24`}/>
+    </div>
   </article>;
 }
 
@@ -374,36 +417,27 @@ function OfflineOffer({ content }: { content: OfflineMarketingContent }) {
     registerGsapPlugins();
     const heading = sectionRef.current?.querySelector<HTMLElement>('[data-offer-heading]');
     const introCopy = sectionRef.current?.querySelector<HTMLElement>('[data-offer-intro-copy]');
-    const rows = gsap.utils.toArray<HTMLElement>('[data-offer-row]', sectionRef.current);
+    const cards = gsap.utils.toArray<HTMLElement>('[data-offer-card]', sectionRef.current);
     if (reducedMotion) {
-      gsap.set(rows, { opacity: 1, clearProps: 'all' });
-      if (heading) gsap.set(heading, { opacity: 1, y: 0, clearProps: 'all' });
-      if (introCopy) gsap.set(introCopy, { opacity: 1, y: 0, clearProps: 'all' });
+      gsap.set([...cards, heading, introCopy].filter(Boolean), { opacity: 1, clearProps: 'all' });
       return;
     }
     if (heading) gsap.fromTo(heading, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: 'expo.out', scrollTrigger: { trigger: heading, start: 'top 88%', once: true } });
     if (introCopy) gsap.fromTo(introCopy, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.62, delay: 0.08, ease: 'expo.out', scrollTrigger: { trigger: introCopy, start: 'top 90%', once: true } });
-    rows.forEach((row, index) => {
-      const panel = row.querySelector<HTMLElement>('[data-offer-panel]');
-      const visual = row.querySelector<HTMLElement>('[data-offer-visual]');
-      const serviceArt = row.querySelector<SVGElement>('[data-service-art]');
-      const title = row.querySelector<HTMLElement>('[data-offer-title]');
-      const rule = row.querySelector<HTMLElement>('[data-offer-rule]');
-      const copy = row.querySelector<HTMLElement>('[data-offer-copy]');
-      const fromSide = index % 2 === 0 ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)';
-      const intro = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 88%', once: true } });
-      if (panel) intro.fromTo(panel, { clipPath: fromSide, opacity: 0 }, { clipPath: 'inset(0 0 0 0)', opacity: 1, duration: 0.72, ease: 'expo.out' }, 0);
-      if (visual) intro.fromTo(visual, { scale: 1.08 }, { scale: 1, duration: 0.9, ease: 'expo.out' }, 0);
-      if (serviceArt) intro.fromTo(serviceArt, { y: 14, rotate: -1.5, scale: 0.96, transformOrigin: '50% 55%' }, { y: 0, rotate: 0, scale: 1, duration: 0.82, ease: 'back.out(1.25)' }, 0.12);
-      if (title) intro.fromTo(title, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: 'expo.out' }, 0.2);
-      if (rule) intro.fromTo(rule, { scaleX: 0 }, { scaleX: 1, duration: 0.48, ease: 'power2.inOut' }, 0.4);
-      if (copy) intro.fromTo(copy, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'expo.out' }, 0.34);
-      if (visual && window.matchMedia('(min-width: 768px)').matches) gsap.to(visual, { yPercent: index % 2 ? 2.4 : -2.4, ease: 'none', scrollTrigger: { trigger: row, start: 'top 85%', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true } });
+    cards.forEach((card, index) => {
+      const panel = card.querySelector<HTMLElement>('[data-offer-panel]');
+      const visual = card.querySelector<HTMLElement>('[data-offer-visual]');
+      const intro = gsap.timeline({ scrollTrigger: { trigger: card, start: 'top 90%', once: true }, delay: (index % 3) * 0.08 });
+      intro.fromTo(card, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'expo.out' }, 0);
+      if (panel) intro.fromTo(panel, { clipPath: 'inset(0 0 100% 0 round 22px)' }, { clipPath: 'inset(0 0 0% 0 round 22px)', duration: 0.8, ease: 'expo.out' }, 0.05);
+      if (visual) intro.fromTo(visual, { scale: 1.15 }, { scale: 1, duration: 1, ease: 'expo.out', clearProps: 'transform' }, 0.05);
     });
   }, { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true });
-  return <section ref={sectionRef} aria-labelledby="offline-offer-title" className="relative overflow-hidden bg-[#F6FAF7] py-20 text-[#0B0F0D] sm:py-24 lg:py-28">
-    <div className="mx-auto w-[90%] max-w-[1280px]"><h2 data-offer-heading id="offline-offer-title" className="font-display text-[clamp(2rem,4.1vw,3.5rem)] font-extrabold leading-[1.08] tracking-[-.04em]">What We <span className="text-[#16A34A]">Offer</span></h2><p data-offer-intro-copy className="mt-5 max-w-[46em] text-base leading-[1.75] text-[#5B6B63] sm:text-lg">{content.offer.text}</p>
-      <ul className="mt-10 grid list-none gap-10 sm:mt-12 sm:gap-12 lg:mt-14 lg:gap-14">{content.offer.items.map((_,index) => <li key={offerKinds[index]}><OfferRow content={content} index={index}/></li>)}</ul>
+  return <section ref={sectionRef} aria-labelledby="offline-offer-title" className="section-y relative overflow-hidden bg-[#F6FAF7] text-[#0B0F0D]">
+    <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-40 size-[480px] rounded-full bg-[#16A34A]/[.07] blur-[120px]"/>
+    <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-20 size-[420px] rounded-full bg-[#B6F23D]/[.12] blur-[110px]"/>
+    <div className="site-container relative"><SectionHeading id="offline-offer-title" titleProps={{ 'data-offer-heading': true }} title={<>What We <Accent>Offer</Accent></>} text={content.offer.text} textProps={{ 'data-offer-intro-copy': true }} />
+      <ul className="mt-10 grid list-none gap-5 sm:mt-12 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-6">{content.offer.items.map((_,index) => <li key={offerKinds[index]} className={`${offerSpans[index]} ${index === content.offer.items.length - 1 ? 'sm:col-span-2' : ''}`}><OfferCard content={content} index={index}/></li>)}</ul>
     </div>
   </section>;
 }
@@ -421,7 +455,7 @@ export function OfflineMarketingPage({ content, onSelectIndustry }: { content: O
     why: () => <OfflineWhy key="why" content={content}/> ,
     approach: () => <OfflineApproach key="approach" content={content}/> ,
     offer: () => <AmbientZone key="offer"><OfflineOffer content={content}/></AmbientZone> ,
-    whyLeadsGrow: () => <AboutStory key="whyLeadsGrow"/> ,
+    whyLeadsGrow: () => <AboutStory key="whyLeadsGrow" compact /> ,
     industries: () => <Industries key="industries" onSelectIndustry={onSelectIndustry}/> ,
     cta: () => <ServiceCTA key="cta" content={content} locationMotif/> ,
   };

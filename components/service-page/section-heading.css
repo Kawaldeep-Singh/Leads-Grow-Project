@@ -1,0 +1,77 @@
+/*
+ * Shared section heading for every service page (everything after the hero):
+ * green pill label, then one centred title size, then an optional centred intro.
+ * Change it here and all eight pages follow.
+ */
+
+.svc-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-inline: auto;
+  max-width: 56rem;
+  text-align: center;
+}
+
+.svc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  border-radius: 9999px;
+  background: #22C55E;
+  padding: 0.6em 1.25em;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(0.875rem, 0.8rem + 0.3vw, 1.0625rem);
+  font-weight: 700;
+  line-height: 1;
+  color: #0B0F0D;
+}
+
+.svc-eyebrow__dot {
+  width: 0.48em;
+  height: 0.48em;
+  flex: none;
+  border-radius: 9999px;
+  background: #0B0F0D;
+}
+
+.svc-title {
+  margin: 0;
+  max-width: 28ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.05rem + 2.1vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.svc-eyebrow + .svc-title {
+  margin-top: 22px;
+}
+
+/* Highlighted words inside a title: the green gradient, same on every page. */
+.svc-accent {
+  color: #16A34A;
+  background: linear-gradient(100deg, #16A34A 4%, #22C55E 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.svc-head--dark .svc-accent {
+  color: #22C55E;
+  background-image: linear-gradient(100deg, #22C55E 4%, #B6F23D 100%);
+}
+
+.svc-lead {
+  margin: 16px 0 0;
+  max-width: 46em;
+  font-size: 16px;
+  line-height: 1.7;
+  color: color-mix(in srgb, currentColor 72%, transparent);
+}
+
+@media (min-width: 640px) {
+  .svc-lead { font-size: 17px; }
+}

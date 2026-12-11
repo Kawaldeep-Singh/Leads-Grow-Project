@@ -6,7 +6,7 @@ import { Check, Code2, Rocket, ShieldCheck, Smartphone, Target } from 'lucide-re
 import type { WebsiteDevelopmentContent } from '@/data/servicePages';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { gsap, registerGsapPlugins, ScrollTrigger } from '@/lib/gsap-register';
-import { Eyebrow } from './ServiceUI';
+import { SectionHeading } from './SectionHeading';
 
 function ProcessStage({ index }: { index: number }) {
   const marks = Array.from({ length: index + 3 }, (_, item) => item);
@@ -88,12 +88,10 @@ export function WebsiteDevelopmentProcess({ content }: { content: WebsiteDevelop
   }, { scope: sectionRef, dependencies: [reducedMotion, content], revertOnUpdate: true });
 
   return <section ref={sectionRef} aria-labelledby="website-process-title" className="relative bg-[#F6FAF7] text-[#0B0F0D]">
-    <div className="mx-auto w-[90%] max-w-[1280px] py-16 sm:py-24">
-      <div className="max-[639px]:flex max-[639px]:justify-center"><Eyebrow tone="ink">{content.process.eyebrow}</Eyebrow></div>
-      <h2 id="website-process-title" className="mt-5 max-w-[18em] font-display text-[clamp(1.9rem,4vw,3.4rem)] font-extrabold leading-[1.05] tracking-[-0.03em] max-[639px]:mx-auto max-[639px]:text-center">{content.process.title}</h2>
-      <p className="mt-4 max-w-[44em] text-base leading-[1.65] text-[#5B6B63] sm:text-[18px] max-[639px]:mx-auto max-[639px]:text-center">{content.process.text}</p>
+    <div className="site-container pt-(--section-y)">
+      <SectionHeading id="website-process-title" eyebrow={content.process.eyebrow} title={content.process.title} text={content.process.text} />
     </div>
-    <div ref={trackRef} className={`relative mx-auto w-[90%] max-w-[1280px] pb-16 sm:pb-24 ${reducedMotion ? '' : 'lg:h-[300svh] lg:pb-0'}`}>
+    <div ref={trackRef} className={`site-container relative mt-10 pb-(--section-y) ${reducedMotion ? '' : 'lg:h-[300svh] lg:pb-0'}`}>
       <div ref={stageRef} className={`lg:grid lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center lg:gap-8 xl:gap-12 ${reducedMotion ? '' : 'lg:sticky lg:top-[76px] lg:h-[calc(100svh-112px)]'}`}>
         <div className="relative hidden min-w-0 aspect-[1.2] lg:block">
           {content.process.steps.map((step,index)=><div key={step.title} ref={(node)=>{if(node) sceneLayers.current[index]=node;}} className={`absolute inset-0 ${index === (reducedMotion ? 5 : 0) ? 'opacity-100' : 'opacity-0'}`}><ProcessStage index={index}/></div>)}

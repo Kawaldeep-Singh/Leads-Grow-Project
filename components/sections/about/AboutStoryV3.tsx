@@ -236,7 +236,7 @@ export function AboutStoryV3() {
       aria-labelledby="about-hero-v3-title"
       className="relative bg-[#F6FAF7] pt-[clamp(72px,9vw,140px)] pb-[clamp(96px,12vw,180px)]"
     >
-      <div className="mx-auto w-[90%] sm:w-[88%] lg:w-[85%] max-w-[1280px]">
+      <div className="site-container">
         {/* Card 1: INK #0B0F0D */}
         <StackCard
           key={paragraphs[0]}

@@ -27,6 +27,7 @@ import { MarketingAutomationPage } from './MarketingAutomationPage';
 import { OfflineMarketingPage } from './OfflineMarketingPage';
 import type { ServicesView } from './services-photo/ServicesViewToggle';
 import type { PlatformsView } from './PlatformsViewToggle';
+import { LeadModalContext } from './leadModalContext';
 
 export function ServiceLandingPage({
   content,
@@ -56,7 +57,7 @@ export function ServiceLandingPage({
     : content.slug === 'performance-marketing'
       ? <PerformanceMarketingPage content={content} initialPlatformsView={initialPlatformsView} onSelectIndustry={(name) => openLeadModal(`Growth for ${name}`, `service-page-industry-${name}`)} />
     : content.slug === 'affiliate-marketing'
-      ? <AffiliateMarketingPage content={content} initialServicesView={initialCreativeServicesView} onSelectIndustry={(name) => openLeadModal(`Growth for ${name}`, `service-page-industry-${name}`)} />
+      ? <AffiliateMarketingPage content={content} onSelectIndustry={(name) => openLeadModal(`Growth for ${name}`, `service-page-industry-${name}`)} />
     : content.slug === 'offline-marketing'
       ? <OfflineMarketingPage content={content} onSelectIndustry={(name) => openLeadModal(`Growth for ${name}`, `service-page-industry-${name}`)} />
     : content.slug === 'digital-marketing'
@@ -68,7 +69,7 @@ export function ServiceLandingPage({
         case 'why': return <ServiceProof key={section} content={content} />;
         case 'process': return <ServiceProcess key={section} content={content} />;
         case 'industries': return <Industries key={section} onSelectIndustry={(name) => openLeadModal(`Growth for ${name}`, `service-page-industry-${name}`)} />;
-        case 'cta': return <ServiceCTA key={section} content={content} />;
+        case 'cta': return <ServiceCTA key={section} content={content} centered />;
       }
       })
       : content.sections.map((section) => {
@@ -78,8 +79,8 @@ export function ServiceLandingPage({
         case 'services': return <ServicesShowcase key={section} content={content} />;
         case 'process': return <WebsiteDevelopmentProcess key={section} content={content} />;
         case 'techStack': return <TechStack key={section} />;
-        case 'whyLeadsGrow': return <AboutStory key={section} />;
-        case 'counters': return <Stats key={section} overlap={false} />;
+        case 'whyLeadsGrow': return <AboutStory key={section} compact />;
+        case 'counters': return <Stats key={section} overlap={false} compact />;
       }
     });
 
@@ -93,6 +94,7 @@ export function ServiceLandingPage({
   }, []);
 
   return (
+    <LeadModalContext.Provider value={openLeadModal}>
     <div className="relative flex min-h-screen flex-col bg-[#0B0F0D] font-sans">
       <Header theme="dark" onOpenAudit={() => openLeadModal(undefined, 'service-page-nav-audit')} />
       <main className="relative flex-1 overflow-x-clip">
@@ -101,5 +103,6 @@ export function ServiceLandingPage({
       <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} defaultService={selectedService} source={modalSource} />
       <Footer />
     </div>
+    </LeadModalContext.Provider>
   );
 }

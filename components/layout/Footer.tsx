@@ -101,8 +101,8 @@ export const Footer: React.FC = () => {
       {/* ── 2.1 Growth Ticker Strip (Top Edge) ── */}
       <FooterTicker />
 
-      {/* ── Main Container (Aligned with Navbar w-[85%]) ── */}
-      <div className="w-[85%] max-w-7xl mx-auto relative z-10 pt-8 sm:pt-10 pb-4 sm:pb-5">
+      {/* ── Main Container (site-container, aligned with the navbar) ── */}
+      <div className="site-container relative z-10 pt-8 sm:pt-10 pb-4 sm:pb-5">
         {/* ── 2.2 Hero Row ("The Closer") ── */}
         {/* <div ref={closerRef}>
           <FooterCloser onAnchorClick={handleAnchorClick} />

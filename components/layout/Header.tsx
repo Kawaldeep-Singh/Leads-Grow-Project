@@ -109,8 +109,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAudit, theme }) => {
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about' },
     { label: 'Services', href: '/#services', hasMegaMenu: true },
-    { label: 'Contact Us', href: '/contact' },
     { label: 'Careers', href: '/careers' },
+    { label: 'Contact Us', href: '/contact' },
     // { label: 'Tech Stack', href: '/#tech-stack' },
     // { label: 'Testimonials', href: '/#testimonials' },
     // { label: 'Contact', href: '/#cta' },
@@ -126,7 +126,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAudit, theme }) => {
           } ${isHeaderScrolled ? 'h-0 py-0 opacity-0 overflow-hidden border-b-0' : 'h-10.5 py-1.5 opacity-100'
           }`}
       >
-        <div className="w-[85%] max-w-7xl mx-auto flex items-center justify-between">
+        <div className="site-container flex items-center justify-between">
           {/* Left Social Links with Circular Animation */}
           <div className="flex items-center gap-2">
             {socialLinks.map((item) => {
@@ -201,7 +201,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAudit, theme }) => {
                 : 'bg-[#0B0F0D]/90 backdrop-blur-md border-b border-[#1A2420]/60 py-4 shadow-md shadow-black/20'
             }`}
         >
-          <div className="w-[85%] max-w-7xl mx-auto flex items-center justify-between">
+          <div className="site-container flex items-center justify-between">
             {/* Logo on Light/Dark Background */}
             <Link href="/" className="flex items-center gap-2 group relative z-20">
               <div className="relative h-11 w-48 sm:w-56">

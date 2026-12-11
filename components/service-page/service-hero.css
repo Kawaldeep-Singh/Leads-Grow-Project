@@ -1,0 +1,163 @@
+/*
+ * Shared hero for all service pages. Every size and gap lives here so the
+ * eight heroes stay identical: change it once, every page follows.
+ */
+
+.service-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0B0F0D;
+  color: #fff;
+}
+
+.service-hero__glow {
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  top: 18%;
+  right: -6rem;
+  width: 30rem;
+  height: 30rem;
+  border-radius: 9999px;
+  background: rgba(22, 163, 74, 0.14);
+  filter: blur(130px);
+}
+
+.service-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 40px;
+  padding-top: 132px;
+  padding-bottom: 56px;
+}
+
+.service-hero__copy {
+  position: relative;
+  z-index: 10;
+  min-width: 0;
+}
+
+.service-hero__title {
+  margin: 34px 0 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  /* 6.8vw keeps the longest line ("Make Marketing Smarter.") inside the column. */
+  font-size: clamp(1.3rem, 6.8vw, 2.6rem);
+}
+
+.service-hero__line {
+  display: block;
+  white-space: nowrap;
+}
+
+.service-hero__line--outline {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.92);
+}
+
+.service-hero__line--accent {
+  background-image: linear-gradient(90deg, #22C55E 0%, #16A34A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.service-hero__text {
+  max-width: 36em;
+  margin: 24px 0 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.service-hero__actions {
+  margin-top: 32px;
+}
+
+.service-hero__cta {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  gap: 10px;
+  border-radius: 9999px;
+  background: #16A34A;
+  padding: 0 26px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(22, 163, 74, 0.3);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service-hero__cta:hover {
+  background: #15803D;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(22, 163, 74, 0.38);
+}
+
+.service-hero__cta:focus-visible {
+  outline: 2px solid #B6F23D;
+  outline-offset: 3px;
+}
+
+.service-hero__cta svg {
+  transition: transform 0.2s ease;
+}
+
+.service-hero__cta:hover svg {
+  transform: translateX(3px);
+}
+
+/* The right-hand visual sits in a fixed-height box, so the text column lands
+   at the same height on every page whatever the artwork is. */
+.service-hero__visual {
+  position: relative;
+  display: flex;
+  height: 320px;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-hero__visual > * {
+  width: 100%;
+  max-height: 100%;
+}
+
+@media (min-width: 640px) {
+  .service-hero__grid { padding-top: 148px; }
+  .service-hero__title { font-size: clamp(2.4rem, 6.2vw, 3.2rem); }
+  .service-hero__text { font-size: 17px; }
+  .service-hero__visual { height: 400px; }
+}
+
+@media (min-width: 1024px) {
+  .service-hero__grid {
+    min-height: 100svh;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 40px;
+    align-content: center;
+    align-items: start;
+    /* 141/59 instead of 136/64 keeps the breadcrumb in place after the 10px headline shift. */
+    padding-top: 141px;
+    padding-bottom: 59px;
+  }
+  .service-hero__copy { grid-column: 1 / span 7; }
+  .service-hero__title { margin-top: 38px; font-size: clamp(2.5rem, 3.6vw, 3.6rem); }
+  .service-hero__text { font-size: 18px; }
+  .service-hero__visual {
+    grid-column: 8 / span 5;
+    height: clamp(420px, 60vh, 540px);
+    margin-top: 10px;
+  }
+}
+
+/* Short landscape phones: let the hero shrink to its content. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .service-hero__grid { min-height: 0; }
+}

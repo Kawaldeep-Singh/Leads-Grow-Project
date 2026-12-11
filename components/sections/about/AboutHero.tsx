@@ -56,7 +56,7 @@ export const AboutHero: React.FC = () => {
       className="relative min-h-[88svh] flex items-center bg-[#F6FAF7] text-[#0B0F0D] overflow-x-clip pt-28 pb-16 sm:py-24 lg:py-28"
     >
       <BlueprintBackground />
-      <div className="relative z-10 w-[90%] sm:w-[85%] max-w-[88rem] mx-auto">
+      <div className="site-container relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           <div className="lg:col-span-7">
             <div ref={eyebrowRef} className="flex items-center gap-3 mb-6 font-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#15803D]">

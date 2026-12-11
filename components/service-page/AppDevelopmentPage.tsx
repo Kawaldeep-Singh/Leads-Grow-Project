@@ -8,7 +8,8 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { Industries } from '@/components/sections/Industries';
 import { Stats } from '@/components/sections/Stats';
 import { Eyebrow } from './ServiceUI';
-import { ServiceBreadcrumb } from './ServiceBreadcrumb';
+import { ServicePageHero } from './ServicePageHero';
+import { SectionHeading } from './SectionHeading';
 import { AppIcon, AppScreen, Notification, PhoneFrame, StoreGlyph } from './mockups/phone/PhoneKit';
 import { gsap, registerGsapPlugins, ScrollTrigger } from '@/lib/gsap-register';
 
@@ -29,7 +30,6 @@ function AppHero({ content }: { content: AppDevelopmentContent }) {
   const launchRef = useRef<HTMLDivElement>(null);
   const pingRef = useRef<HTMLSpanElement>(null);
   const reducedMotion = useReducedMotion();
-  const titleLines = ['We Turn Your Ideas', 'into Powerful', 'Apps.'];
   useGSAP(() => {
     registerGsapPlugins();
     const scene = sceneRef.current;
@@ -65,17 +65,13 @@ function AppHero({ content }: { content: AppDevelopmentContent }) {
     document.addEventListener('visibilitychange', visibility);
     return () => { observer.disconnect(); document.removeEventListener('visibilitychange', visibility); build.kill(); float.kill(); pingLoop.kill(); };
   }, { scope: sceneRef, dependencies: [reducedMotion], revertOnUpdate: true });
-  return <section aria-labelledby="app-hero-title" className="relative isolate min-h-[100svh] overflow-hidden bg-[#0B0F0D] text-white">
-    <div className="mx-auto grid min-h-[100svh] w-[90%] max-w-[1280px] grid-cols-1 items-center gap-6 pb-12 pt-28 sm:pt-32 lg:grid-cols-12 lg:gap-8 lg:pb-10 lg:pt-24">
-      <div className="relative z-10 order-1 flex min-w-0 flex-col lg:col-span-6 lg:row-start-1">
-        <div className="mb-1 flex min-w-0 items-center">
-          <ServiceBreadcrumb current={content.hero.eyebrow} />
-        </div>
-        <h1 id="app-hero-title" className="mt-4 font-display text-[clamp(2.1rem,9.5vw,3rem)] font-extrabold leading-[1.1] tracking-[-.035em] sm:text-[clamp(2.6rem,3.8vw,4.4rem)] sm:leading-[1.08]">
-          <span className="block lg:whitespace-nowrap">{titleLines[0]}</span><span className="block text-transparent lg:whitespace-nowrap" style={{ WebkitTextStroke: '1.5px rgba(255,255,255,.92)', WebkitTextFillColor: 'transparent' }}>{titleLines[1]}</span><span className="block bg-gradient-to-r from-[#22C55E] to-[#B6F23D] bg-clip-text text-transparent">{titleLines[2]}</span>
-        </h1>
-      </div>
-      <div ref={sceneRef} aria-hidden="true" className="relative mx-auto order-2 flex h-[380px] sm:h-[460px] w-full max-w-[560px] items-center justify-center lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:h-[620px]">
+  return <ServicePageHero
+    id="app-hero-title"
+    service={content.hero.eyebrow}
+    lines={content.hero.lines}
+    text={content.hero.text}
+    visual={
+      <div ref={sceneRef} aria-hidden="true" className="relative mx-auto flex h-full w-full max-w-[560px] items-center justify-center">
         <div className="absolute size-[75%] rounded-full bg-[radial-gradient(circle,rgba(34,197,94,.25),rgba(22,163,74,.08)_45%,transparent_72%)]" />
 
         {/* Android Phone (left, punch-hole camera, 9:16 aspect ratio, reduced by ~20% and shifted down) */}
@@ -227,31 +223,25 @@ function AppHero({ content }: { content: AppDevelopmentContent }) {
         <div ref={launchRef} className="absolute right-[3%] sm:right-[5%] top-[6%] sm:top-[8%] flex flex-col items-center gap-2 z-20"><StoreGlyph /><span className="text-[#B6F23D]"><ArrowDown className="size-5" /></span><AppIcon className="size-8 rounded-xl" /></div>
         <span className="absolute bottom-[14%] right-[19%] size-3 motion-safe:animate-ping rounded-full bg-[#B6F23D]/60" />
       </div>
-      <div className="relative z-10 order-3 min-w-0 lg:col-span-6 lg:col-start-1 lg:row-start-2">
-        <p className="max-w-[36em] text-[16px] leading-relaxed text-white/75 sm:text-[18px] lg:text-[20px]">{content.hero.text}</p>
-        <div aria-hidden="true" className="mt-6 flex items-center gap-3">
-          <span className="grid size-10 place-items-center rounded-full border border-white/15 bg-white/[.06] text-[#22C55E]"><Smartphone className="size-5" /></span>
-          <span className="grid size-10 place-items-center rounded-full border border-white/15 bg-white/[.06] text-[#22C55E]"><Check className="size-5" /></span>
-          <StoreGlyph />
-        </div>
-      </div>
-    </div>
-  </section>;
+    }
+  />;
 }
 
 function AppWhy({ content }: { content: AppDevelopmentContent }) {
-  return <section aria-labelledby="app-why-title" className="overflow-hidden bg-[#F6FAF7] pt-24 pb-14 text-[#0B0F0D] sm:py-20">
-    <div className="mx-auto grid w-[90%] max-w-[1280px] items-center gap-10 lg:grid-cols-12 lg:gap-12">
+  return <section aria-labelledby="app-why-title" className="section-y overflow-hidden bg-[#F6FAF7] text-[#0B0F0D]">
+    <div className="site-container">
+    <SectionHeading id="app-why-title" title={content.why.title} />
+    <div className="mt-8 grid items-center gap-10 lg:mt-10 lg:grid-cols-12 lg:gap-12">
       <div className="lg:col-span-5">
-        <h2 id="app-why-title" className="max-w-[18ch] font-display text-[clamp(1.9rem,4vw,3.4rem)] font-extrabold leading-[1.08] tracking-[-.03em]">{content.why.title}</h2>
-        <p className="mt-5 max-w-[52ch] text-[16px] leading-[1.7] text-[#5B6B63] sm:text-[18px]">{content.why.text}</p>
+        <p className="max-w-[52ch] text-[16px] leading-[1.7] text-[#5B6B63] sm:text-[18px]">{content.why.text}</p>
       </div>
-      <div className="relative mx-auto flex h-[480px] w-full max-w-[420px] items-center justify-center sm:h-[520px] lg:col-span-7 lg:h-[580px]">
+      <div className="relative mx-auto flex h-[420px] w-full max-w-[420px] items-center justify-center sm:h-[440px] lg:col-span-7 lg:h-[470px]">
         {content.showSubLabels && <div className="absolute left-1 top-0 z-10 lg:left-[-4%]"><Eyebrow tone="ink">{content.why.subLabel}</Eyebrow></div>}
         <div aria-hidden="true" className="absolute inset-[10%] rounded-full bg-gradient-to-br from-[#22C55E]/20 via-[#B6F23D]/10 to-transparent blur-3xl" />
-        <PhoneFrame variant="punch" decorative={false} className="relative h-[95%] aspect-[9/18.5] w-auto max-w-[320px] rotate-[1.5deg] shadow-[0_30px_70px_rgba(0,0,0,.28)]">
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0F2618] via-[#0B150F] to-[#080B09]" />
-          <div className="absolute inset-x-0 -top-10 h-36 bg-[radial-gradient(circle_at_50%_0%,rgba(34,197,94,.4),transparent_70%)]" />
+        <PhoneFrame variant="punch" decorative={false} className="relative h-[95%] aspect-[9/16] w-auto max-w-[320px] rotate-[1.5deg] shadow-[0_30px_70px_rgba(0,0,0,.28)]">
+          <div className="absolute inset-0 bg-gradient-to-b from-[#15803D] via-[#14532D] to-[#0F2A1A]" />
+          <div className="absolute inset-x-0 -top-10 h-44 bg-[radial-gradient(circle_at_50%_0%,rgba(182,242,61,.35),transparent_70%)]" />
+          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-[radial-gradient(circle_at_50%_100%,rgba(34,197,94,.3),transparent_70%)]" />
 
           {/* Top In-App Status Header */}
           <div className="absolute inset-x-3.5 top-7 flex items-center justify-between rounded-2xl border border-white/15 bg-white/[0.08] px-3 py-2.5 backdrop-blur-md">
@@ -271,7 +261,7 @@ function AppWhy({ content }: { content: AppDevelopmentContent }) {
           </div>
 
           {/* Notification / Benefit Cards cleanly aligned inside phone */}
-          <ul className="absolute inset-x-3.5 bottom-4 top-24 flex flex-col justify-center gap-2 sm:gap-2.5">
+          <ul className="absolute inset-x-3.5 bottom-5 top-[5.5rem] flex flex-col justify-evenly">
             {content.why.benefits.map((benefit, index) => (
               <li key={benefit}>
                 <div className="flex items-center gap-2.5 rounded-2xl border border-white/80 bg-white/[0.95] p-2.5 sm:p-3 shadow-[0_8px_20px_rgba(0,0,0,.12)] backdrop-blur-xl transition hover:-translate-y-0.5">
@@ -295,6 +285,7 @@ function AppWhy({ content }: { content: AppDevelopmentContent }) {
           </ul>
         </PhoneFrame>
       </div>
+    </div>
     </div>
   </section>;
 }
@@ -632,6 +623,33 @@ function ServiceCarousel({ content }: { content: AppDevelopmentContent }) {
   const dragRef = useRef({ active: false, startX: 0, scrollLeft: 0 });
   const targetScrollRef = useRef(0);
   const animIdRef = useRef<number | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const pinTriggerRef = useRef<ScrollTrigger | null>(null);
+  const reducedMotion = useReducedMotion();
+
+  // Desktop: pin the carousel and move through the 8 cards as the page scrolls.
+  // Cards finish at ~85% of the scroll, so the last card stays visible before the page moves on.
+  const SLIDE_SHARE = 0.85;
+  useGSAP(() => {
+    registerGsapPlugins();
+    const rail = railRef.current;
+    const track = trackRef.current;
+    if (reducedMotion || !rail || !track) return;
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 1024px)', () => {
+      const timeline = gsap.timeline({
+        scrollTrigger: { trigger: track, start: 'top 88px', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true },
+        onUpdate: updateProgress,
+      });
+      timeline
+        .fromTo(rail, { scrollLeft: 0 }, { scrollLeft: () => Math.max(0, rail.scrollWidth - rail.clientWidth), ease: 'none', duration: SLIDE_SHARE })
+        .to({}, { duration: 1 - SLIDE_SHARE });
+      pinTriggerRef.current = timeline.scrollTrigger ?? null;
+      return () => { pinTriggerRef.current = null; };
+    });
+    return () => mm.revert();
+  }, { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true });
 
   const updateProgress = () => {
     if (!railRef.current || !progressRef.current) return;
@@ -675,6 +693,12 @@ function ServiceCarousel({ content }: { content: AppDevelopmentContent }) {
     const step = rail.clientWidth > 640 ? 340 : 280;
     const current = rail.scrollLeft;
     targetScrollRef.current = Math.max(0, Math.min(maxScroll, current + direction * step));
+    const pin = pinTriggerRef.current;
+    if (pin && maxScroll > 0) {
+      const progress = (targetScrollRef.current / maxScroll) * SLIDE_SHARE;
+      window.scrollTo({ top: pin.start + progress * (pin.end - pin.start), behavior: 'smooth' });
+      return;
+    }
     smoothScrollTo(targetScrollRef.current);
   };
 
@@ -689,7 +713,7 @@ function ServiceCarousel({ content }: { content: AppDevelopmentContent }) {
   }, []);
 
   const startDrag = (event: ReactPointerEvent<HTMLUListElement>) => {
-    if (event.pointerType !== 'mouse' || event.button !== 0 || !railRef.current) return;
+    if (event.pointerType !== 'mouse' || event.button !== 0 || !railRef.current || pinTriggerRef.current) return;
     if (animIdRef.current) cancelAnimationFrame(animIdRef.current);
     dragRef.current = { active: true, startX: event.clientX, scrollLeft: railRef.current.scrollLeft };
     railRef.current.setPointerCapture(event.pointerId);
@@ -706,14 +730,11 @@ function ServiceCarousel({ content }: { content: AppDevelopmentContent }) {
   };
 
   return (
-    <section aria-labelledby="app-services-title" className="overflow-hidden bg-[#0B0F0D] pt-24 pb-16 text-white sm:py-24">
-      <div className="mx-auto w-[90%] max-w-[1280px]">
-        <Eyebrow>{content.services.eyebrow}</Eyebrow>
-        <h2 id="app-services-title" className="mt-5 max-w-[22ch] font-display text-[clamp(2rem,4vw,3.5rem)] font-extrabold leading-[1.08] tracking-[-.03em]">{content.services.title}</h2>
-        <p className="mt-4 max-w-[48em] text-base leading-[1.7] text-white/75 sm:text-[18px]">{content.services.text}</p>
+    <section ref={sectionRef} aria-labelledby="app-services-title" className="section-y overflow-x-clip bg-[#0B0F0D] text-white">
+      <div className="site-container">
+        <SectionHeading dark id="app-services-title" eyebrow={content.services.eyebrow} title={content.services.title} text={content.services.text} />
         {content.showSubLabels && (
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-            <Eyebrow>{content.services.servicesSubLabel}</Eyebrow>
+          <div className="mt-8 flex flex-wrap items-center justify-end gap-4">
             <div className="flex gap-2">
               <button
                 type="button"
@@ -734,7 +755,9 @@ function ServiceCarousel({ content }: { content: AppDevelopmentContent }) {
             </div>
           </div>
         )}
-        <div className="relative mt-8">
+        <div ref={trackRef} className={reducedMotion ? '' : 'lg:h-[320svh]'}>
+        <div className={reducedMotion ? '' : 'lg:sticky lg:top-[88px] lg:flex lg:h-[calc(100svh-88px)] lg:flex-col lg:justify-center'}>
+        <div className="relative mt-8 lg:mt-0">
           {/* Floating Left Button */}
           <button
             type="button"
@@ -788,15 +811,18 @@ function ServiceCarousel({ content }: { content: AppDevelopmentContent }) {
         <div aria-hidden="true" className="mx-auto mt-4 h-1 max-w-[240px] overflow-hidden rounded-full bg-white/10">
           <div ref={progressRef} className="h-full w-full origin-left scale-x-[.06] rounded-full bg-[#22C55E] transition-transform duration-150" />
         </div>
+        </div>
+        </div>
       </div>
     </section>
   );
 }
 
 function FeatureCircuit({ content }: { content: AppDevelopmentContent }) {
-  return <div aria-labelledby="app-features-label" className="bg-[#0B0F0D] pt-24 pb-20 text-white sm:pb-24">
-    <div className="mx-auto w-[90%] max-w-[1280px]">
-      {content.showSubLabels && <div className="mb-8"><Eyebrow>{content.services.featuresSubLabel}</Eyebrow></div>}
+  return <div aria-labelledby="app-features-label" className="relative border-t border-[#22C55E]/25 bg-gradient-to-b from-[#0F2A1A] via-[#0D1F15] to-[#0B0F0D] pt-16 pb-20 text-white sm:pt-20 sm:pb-24">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#B6F23D] to-transparent" />
+    <div className="site-container">
+      {content.showSubLabels && <div className="mb-10 flex justify-center"><Eyebrow>{content.services.featuresSubLabel}</Eyebrow></div>}
       <section id="app-features-label" aria-label={content.services.featuresSubLabel} className="relative grid items-center gap-8 lg:grid-cols-[1fr_260px_1fr] lg:gap-8">
         <svg aria-hidden="true" className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block" viewBox="0 0 1000 400" preserveAspectRatio="none"><path d="M0 44 C190 44 290 80 500 200 M0 145 C190 145 320 150 500 200 M0 255 C190 255 320 250 500 200 M0 356 C190 356 290 320 500 200 M1000 44 C810 44 710 80 500 200 M1000 145 C810 145 680 150 500 200 M1000 255 C810 255 680 250 500 200 M1000 356 C810 356 710 320 500 200" fill="none" stroke="rgba(34,197,94,.28)" strokeWidth="1.5"/><circle cx="500" cy="200" r="4" fill="#B6F23D" className="motion-safe:animate-pulse"/></svg>
         <ul className="relative z-10 order-2 grid gap-3 sm:grid-cols-2 max-[399px]:grid-cols-1 lg:order-none lg:grid-cols-1">
@@ -1117,16 +1143,14 @@ function AppProcess({ content }: { content: AppDevelopmentContent }) {
     const train = trainRef.current;
     const mm = gsap.matchMedia();
     mm.add('(min-width: 1024px)', () => {
-      gsap.to(panels, {
-        x: () => Math.min(0, viewport.clientWidth - panels.scrollWidth),
-        ease: 'none',
-        scrollTrigger: { trigger: track, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true },
+      // Cards finish sliding at ~80% of the scroll, so the last card stays on screen before the section leaves.
+      const timeline = gsap.timeline({
+        scrollTrigger: { trigger: track, start: 'top 88px', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true },
       });
-      gsap.to(train, {
-        x: () => Math.max(0, viewport.clientWidth - train.offsetWidth),
-        ease: 'none',
-        scrollTrigger: { trigger: track, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true },
-      });
+      timeline
+        .to(panels, { x: () => Math.min(0, viewport.clientWidth - panels.scrollWidth), ease: 'none', duration: 0.8 }, 0)
+        .to(train, { x: () => Math.max(0, viewport.clientWidth - train.offsetWidth), ease: 'none', duration: 0.8 }, 0)
+        .to({}, { duration: 0.2 });
       return () => ScrollTrigger.refresh();
     });
     return () => mm.revert();
@@ -1138,10 +1162,10 @@ function AppProcess({ content }: { content: AppDevelopmentContent }) {
     const train = rail?.querySelector<HTMLElement>('[data-process-train]');
     if (rail && train) train.style.transform = `translateX(${progress * (rail.clientWidth - train.offsetWidth)}px)`;
   };
-  return <section ref={sectionRef} aria-labelledby="app-process-title" className="relative bg-[#F6FAF7] pt-24 pb-16 text-[#0B0F0D] sm:py-24">
-    <div className="mx-auto w-[90%] max-w-[1280px]"><Eyebrow tone="ink">{content.process.eyebrow}</Eyebrow><h2 id="app-process-title" className="mt-5 max-w-[23ch] font-display text-[clamp(2rem,4vw,3.5rem)] font-extrabold leading-[1.08] tracking-[-.03em]">{content.process.title}</h2><p className="mt-4 max-w-[48em] text-base leading-[1.7] text-[#5B6B63] sm:text-[18px]">{content.process.text}</p>{content.showSubLabels && <div className="mt-8"><Eyebrow tone="ink">{content.process.subLabel}</Eyebrow></div>}</div>
-    <div ref={trackRef} className={`mx-auto mt-10 w-[90%] max-w-[1280px] ${reducedMotion ? '' : 'lg:h-[520svh]'}`}>
-      <div ref={viewportRef} className={`overflow-hidden ${reducedMotion ? '' : 'lg:sticky lg:top-0 lg:flex lg:h-[100svh] lg:items-center'}`}>
+  return <section ref={sectionRef} aria-labelledby="app-process-title" className="section-y relative bg-[#F6FAF7] text-[#0B0F0D]">
+    <div className="site-container"><SectionHeading id="app-process-title" eyebrow={content.process.eyebrow} title={content.process.title} text={content.process.text} /></div>
+    <div ref={trackRef} className={`site-container mt-8 ${reducedMotion ? '' : 'lg:h-[520svh]'}`}>
+      <div ref={viewportRef} className={`overflow-hidden ${reducedMotion ? '' : 'lg:sticky lg:top-[88px] lg:flex lg:h-[calc(100svh-88px)] lg:flex-col lg:justify-start lg:pt-[7svh]'}`}>
         <ol ref={panelsRef} tabIndex={reducedMotion ? undefined : 0} onScroll={updateTrain} className={`flex gap-4 pb-5 [scrollbar-width:thin] [scrollbar-color:#16A34A_#E4ECE7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#16A34A] lg:gap-6 ${reducedMotion ? 'flex-col overflow-visible' : 'snap-x snap-mandatory overflow-x-auto lg:overflow-visible lg:snap-none'} max-lg:flex-col max-lg:overflow-visible max-lg:pb-0`}>
           {content.process.steps.map((step, index) => <li key={step.title} className={`relative min-h-[360px] w-full max-w-none shrink-0 overflow-hidden rounded-[30px] border border-[#0B0F0D]/10 bg-white p-6 shadow-[0_25px_65px_rgba(11,15,13,.11)] sm:min-h-[390px] sm:p-9 lg:min-h-0 lg:h-[62svh] lg:w-[46vw] lg:max-w-[620px] ${reducedMotion ? 'w-full max-w-none' : ''}`}>
             <span aria-hidden="true" className="absolute -right-2 -top-12 font-display text-[clamp(9rem,24vw,18rem)] font-black leading-none text-transparent opacity-10" style={{ WebkitTextStroke: '2px #0B0F0D' }}>{String(index + 1).padStart(2, '0')}</span>
@@ -1159,12 +1183,13 @@ function AppProcess({ content }: { content: AppDevelopmentContent }) {
 }
 
 function AppWhyChoose({ content }: { content: AppDevelopmentContent }) {
-  return <section aria-labelledby="app-why-choose-title" className="bg-[#F6FAF7] px-4 py-8 sm:px-6 sm:py-12">
-    <div className="relative mx-auto max-w-[1280px] overflow-hidden rounded-[32px] bg-gradient-to-br from-[#0B0F0D] to-[#0F2A1A] px-6 py-12 text-white sm:rounded-[40px] sm:px-10 sm:py-16 lg:px-14">
+  return <section aria-labelledby="app-why-choose-title" className="bg-[#F6FAF7] py-6 sm:py-8">
+    <div className="site-container relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#0B0F0D] to-[#0F2A1A] px-6 py-10 text-white sm:rounded-[40px] sm:px-10 sm:py-12 lg:px-14">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#B6F23D] to-transparent" />
-      <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
-        <div className="lg:col-span-5"><Eyebrow tone="green">{content.whyChoose.eyebrow}</Eyebrow><h2 id="app-why-choose-title" className="mt-6 max-w-[16ch] font-display text-[clamp(2rem,4vw,3.3rem)] font-extrabold leading-[1.08] tracking-[-.03em]">{content.whyChoose.title}</h2><div aria-hidden="true" className="mt-8 flex flex-wrap gap-3">{[0, 1, 2, 3, 4].map((item) => <AppIcon key={item} className={`size-11 ${item % 2 ? 'bg-gradient-to-br from-[#B6F23D] to-[#16A34A]' : ''}`} />)}</div></div>
-        <ul className="grid gap-x-8 lg:col-span-7 lg:grid-cols-2">{content.whyChoose.points.map((point) => <li key={point} className="flex min-h-[68px] items-center gap-3 border-b border-white/10 py-4 text-[16px] font-semibold leading-snug sm:text-[18px]"><span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-[#16A34A] text-[#0B0F0D]"><Check className="size-4" /></span><span>{point}</span></li>)}</ul>
+      <div className="relative">
+        <SectionHeading dark id="app-why-choose-title" eyebrow={content.whyChoose.eyebrow} title={content.whyChoose.title} />
+        <div aria-hidden="true" className="mt-8 flex flex-wrap justify-center gap-3">{[0, 1, 2, 3, 4].map((item) => <AppIcon key={item} className={`size-11 ${item % 2 ? 'bg-gradient-to-br from-[#B6F23D] to-[#16A34A]' : ''}`} />)}</div>
+        <ul className="mt-8 grid gap-x-8 md:grid-cols-2 lg:mt-10">{content.whyChoose.points.map((point) => <li key={point} className="flex min-h-[68px] items-center gap-3 border-b border-white/10 py-4 text-[16px] font-semibold leading-snug sm:text-[18px]"><span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-[#16A34A] text-[#0B0F0D]"><Check className="size-4" /></span><span>{point}</span></li>)}</ul>
       </div>
     </div>
   </section>;
@@ -1179,7 +1204,7 @@ export function AppDevelopmentPage({ content, onSelectIndustry }: { content: App
       case 'process': return <AppProcess key={section} content={content} />;
       case 'whyChoose': return <AppWhyChoose key={section} content={content} />;
       case 'industries': return <div key={section} className="bg-white pt-8 sm:pt-12"><Industries onSelectIndustry={onSelectIndustry} /></div>;
-      case 'counters': return <div key={section} className="bg-[#0B0F0D] pt-8 sm:pt-12"><Stats overlap={false} /></div>;
+      case 'counters': return <div key={section} className="bg-[#0B0F0D]"><Stats overlap={false} compact /></div>;
     }
   })}</>;
 }
