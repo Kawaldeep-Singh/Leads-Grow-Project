@@ -129,11 +129,15 @@
   max-height: 100%;
 }
 
+/* Phone mockups need more height on small screens or they read as tiny. */
+.service-hero__visual--phones { height: 450px; }
+
 @media (min-width: 640px) {
   .service-hero__grid { padding-top: 148px; }
   .service-hero__title { font-size: clamp(2.4rem, 6.2vw, 3.2rem); }
   .service-hero__text { font-size: 17px; }
   .service-hero__visual { height: 400px; }
+  .service-hero__visual--phones { height: 460px; }
 }
 
 @media (min-width: 1024px) {

@@ -70,12 +70,13 @@ function AppHero({ content }: { content: AppDevelopmentContent }) {
     service={content.hero.eyebrow}
     lines={content.hero.lines}
     text={content.hero.text}
+    visualClassName="service-hero__visual--phones"
     visual={
       <div ref={sceneRef} aria-hidden="true" className="relative mx-auto flex h-full w-full max-w-[560px] items-center justify-center">
         <div className="absolute size-[75%] rounded-full bg-[radial-gradient(circle,rgba(34,197,94,.25),rgba(22,163,74,.08)_45%,transparent_72%)]" />
 
         {/* Android Phone (left, punch-hole camera, 9:16 aspect ratio, reduced by ~20% and shifted down) */}
-        <div className="absolute left-[4%] sm:left-[8%] lg:left-[6%] top-[18%] sm:top-[16%] lg:top-[16%] h-[60%] sm:h-[64%] lg:h-[68%] aspect-[9/16] w-auto -rotate-[7deg] opacity-95 transition-transform duration-500">
+        <div className="absolute left-[2%] sm:left-[8%] lg:left-[6%] top-[14%] sm:top-[16%] lg:top-[16%] h-[66%] sm:h-[64%] lg:h-[68%] aspect-[9/16] w-auto -rotate-[7deg] opacity-95 transition-transform duration-500">
           <PhoneFrame variant="punch" className="h-full w-full aspect-[9/16] shadow-[0_25px_60px_rgba(0,0,0,.5)]">
             <div className="relative flex h-full flex-col bg-[#0C140F] p-2.5 sm:p-3 pt-5 text-white select-none">
               {/* Android Status Bar */}
@@ -147,7 +148,7 @@ function AppHero({ content }: { content: AppDevelopmentContent }) {
         </div>
 
         {/* iOS Phone (front right, Dynamic Island notch, 9:16 aspect ratio, reduced by ~20% and shifted down) */}
-        <div ref={frontRef} className="relative z-10 h-[68%] sm:h-[72%] lg:h-[76%] aspect-[9/16] w-auto translate-x-8 sm:translate-x-12 lg:translate-x-14 translate-y-8 sm:translate-y-10 lg:translate-y-12 rotate-[4deg] transition-transform duration-700">
+        <div ref={frontRef} className="relative z-10 h-[80%] sm:h-[72%] lg:h-[76%] aspect-[9/16] w-auto translate-x-10 sm:translate-x-12 lg:translate-x-14 translate-y-6 sm:translate-y-10 lg:translate-y-12 rotate-[4deg] transition-transform duration-700">
           <PhoneFrame variant="round" className="h-full w-full aspect-[9/16] shadow-[0_32px_75px_rgba(0,0,0,.55)]">
             <AppScreen className="opacity-0" />
             <div ref={sketchRef} className="absolute inset-[10%] grid place-items-center rounded-[24px] border-2 border-dashed border-[#16A34A]/60 bg-white/70"><div className="grid w-[72%] gap-3"><i className="h-14 rounded-xl border border-dashed border-[#16A34A]/50"/><i className="h-3 w-3/4 rounded-full bg-[#16A34A]/20"/><i className="h-3 w-1/2 rounded-full bg-[#16A34A]/15"/><i className="h-10 rounded-xl border border-dashed border-[#16A34A]/50"/></div></div>
@@ -220,7 +221,7 @@ function AppHero({ content }: { content: AppDevelopmentContent }) {
           </PhoneFrame>
         </div>
 
-        <div ref={launchRef} className="absolute right-[3%] sm:right-[5%] top-[6%] sm:top-[8%] flex flex-col items-center gap-2 z-20"><StoreGlyph /><span className="text-[#B6F23D]"><ArrowDown className="size-5" /></span><AppIcon className="size-8 rounded-xl" /></div>
+        <div ref={launchRef} className="absolute right-[2%] sm:right-[5%] top-0 sm:top-[8%] flex flex-row sm:flex-col items-center gap-2 z-20"><StoreGlyph /><span className="text-[#B6F23D]"><ArrowDown className="size-5 -rotate-90 sm:rotate-0" /></span><AppIcon className="size-8 rounded-xl" /></div>
         <span className="absolute bottom-[14%] right-[19%] size-3 motion-safe:animate-ping rounded-full bg-[#B6F23D]/60" />
       </div>
     }

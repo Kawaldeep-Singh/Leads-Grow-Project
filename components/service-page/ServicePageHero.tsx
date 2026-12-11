@@ -52,6 +52,7 @@ export function ServicePageHero({
   lines,
   text,
   visual,
+  visualClassName = '',
   ctaLabel = 'Get Free Consultation',
 }: {
   /** id for the <h1>; the section is labelled by it. */
@@ -61,6 +62,8 @@ export function ServicePageHero({
   lines: HeroLines;
   text: string;
   visual: ReactNode;
+  /** Extra class on the visual box, e.g. to give a tall artwork more room on phones. */
+  visualClassName?: string;
   ctaLabel?: string;
 }) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -135,7 +138,7 @@ export function ServicePageHero({
             </button>
           </div>
         </div>
-        <div className="service-hero__visual">{visual}</div>
+        <div className={`service-hero__visual ${visualClassName}`.trim()}>{visual}</div>
       </div>
     </section>
   );

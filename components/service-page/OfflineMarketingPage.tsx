@@ -392,7 +392,7 @@ function OfferCard({ content, index }: { content: OfflineMarketingContent; index
   const Icon = offerIcons[index];
   const wide = offerSpans[index] !== '';
   const [photoFailed, setPhotoFailed] = useState(false);
-  return <article data-offer-card className={`group/offer relative flex h-full flex-col overflow-hidden rounded-[28px] ${wide ? 'lg:flex-row' : ''} border border-[#0B0F0D]/[.08] bg-white shadow-[0_14px_40px_rgba(11,15,13,.06)] transition-all duration-500 hover:-translate-y-1.5 hover:border-[#16A34A]/45 hover:shadow-[0_26px_60px_rgba(11,15,13,.14)]`}>
+  return <article data-offer-card className={`group/offer relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-[28px] ${wide ? 'lg:flex-row' : ''} border border-[#0B0F0D]/[.08] bg-white shadow-[0_14px_40px_rgba(11,15,13,.06)] transition-all duration-500 hover:-translate-y-1.5 hover:border-[#16A34A]/45 hover:shadow-[0_26px_60px_rgba(11,15,13,.14)]`}>
     <div data-offer-panel className={`relative isolate m-2.5 overflow-hidden rounded-[22px] bg-gradient-to-br from-[#12311F] via-[#14271B] to-[#0B0F0D] aspect-[16/10] ${wide ? 'lg:aspect-auto lg:min-h-[280px] lg:w-[56%] lg:shrink-0' : ''}`}>
       <div data-offer-visual className="absolute inset-0 transition-transform duration-700 ease-out group-hover/offer:scale-[1.06]">
         {!media.photo || photoFailed ? <StreetServiceIllustration kind={offerKinds[index]} className="h-full w-full"/> : <Image src={media.photo} fill alt="" sizes="(min-width:1024px) 40vw, 100vw" style={{ objectFit: 'cover', objectPosition: media.focalPoint }} onError={() => setPhotoFailed(true)}/>}
@@ -437,7 +437,7 @@ function OfflineOffer({ content }: { content: OfflineMarketingContent }) {
     <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-40 size-[480px] rounded-full bg-[#16A34A]/[.07] blur-[120px]"/>
     <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-20 size-[420px] rounded-full bg-[#B6F23D]/[.12] blur-[110px]"/>
     <div className="site-container relative"><SectionHeading id="offline-offer-title" titleProps={{ 'data-offer-heading': true }} title={<>What We <Accent>Offer</Accent></>} text={content.offer.text} textProps={{ 'data-offer-intro-copy': true }} />
-      <ul className="mt-10 grid list-none gap-5 sm:mt-12 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-6">{content.offer.items.map((_,index) => <li key={offerKinds[index]} className={`${offerSpans[index]} ${index === content.offer.items.length - 1 ? 'sm:col-span-2' : ''}`}><OfferCard content={content} index={index}/></li>)}</ul>
+      <ul className="mt-10 grid list-none grid-cols-1 gap-5 sm:mt-12 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-6">{content.offer.items.map((_,index) => <li key={offerKinds[index]} className={`min-w-0 ${offerSpans[index]} ${index === content.offer.items.length - 1 ? 'sm:col-span-2' : ''}`}><OfferCard content={content} index={index}/></li>)}</ul>
     </div>
   </section>;
 }
