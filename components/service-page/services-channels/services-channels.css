@@ -230,6 +230,7 @@
 
 .channel-list {
   grid-column: span 6;
+  order: -1;
   display: grid;
   min-width: 0;
   margin: 0;
@@ -400,7 +401,7 @@
 @media (min-width: 640px) and (max-width: 1023px) {
   .channel-stage { grid-template-columns: minmax(0, 1fr); gap: 38px; }
   .channel-stage__dial-column,
-  .channel-list { grid-column: 1; }
+  .channel-list { grid-column: 1; order: 0; }
   .channel-dial-wrap { position: relative; top: auto; width: min(100%, 420px); }
   .channel-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 26px; }
   .channel-row { min-height: 94px; grid-template-columns: 34px minmax(0, 1fr) 42px; gap: 10px; padding-inline: 8px; }
@@ -430,7 +431,7 @@
   }
   .channel-dial__node { width: 34px; height: 34px; }
   .channel-dial__node::before { display: none; }
-  .channel-list { width: 100%; }
+  .channel-list { width: 100%; order: 0; }
   .channel-row { min-height: 68px; grid-template-columns: 32px minmax(0, 1fr) 42px; gap: 10px; padding: 10px 7px; }
   .channel-row__number { font-size: 12px; }
   .channel-row__copy { gap: 3px; }

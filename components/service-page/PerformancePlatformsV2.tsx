@@ -31,7 +31,6 @@ import {
 import type { PerformanceMarketingContent } from '@/data/servicePages/performance-marketing';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { gsap, registerGsapPlugins } from '@/lib/gsap-register';
-import { PlatformsViewToggle, type PlatformsView } from './PlatformsViewToggle';
 import { Accent, SectionHeading } from './SectionHeading';
 
 interface PlatformVisualConfig {
@@ -219,13 +218,7 @@ const platformConfigs: PlatformVisualConfig[] = [
   },
 ];
 
-export function PerformancePlatformsV2({
-  content,
-  onChangeView,
-}: {
-  content: PerformanceMarketingContent;
-  onChangeView: (view: PlatformsView) => void;
-}) {
+export function PerformancePlatformsV2({ content }: { content: PerformanceMarketingContent }) {
   const sectionRef = useRef<HTMLElement>(null);
   const cardRefs = useRef<HTMLLIElement[]>([]);
   const [spotlight, setSpotlight] = useState({ x: 50, y: 40 });
@@ -271,10 +264,6 @@ export function PerformancePlatformsV2({
       className="section-y relative overflow-hidden bg-[#0B0F0D] text-white"
     >
       <div className="site-container">
-        <div className="mb-6 flex justify-end">
-          <PlatformsViewToggle value="v2" onChange={onChangeView} />
-        </div>
-
         <SectionHeading
           dark
           id="performance-platforms-title"

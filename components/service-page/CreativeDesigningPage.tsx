@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type PointerEvent as ReactPointerEvent, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { Eye, ShieldCheck, UsersRound, Trophy, Check, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import { useGSAP } from '@gsap/react';
 import type { CreativeDesigningContent, CreativeDesigningSection } from '@/data/servicePages/creative-designing';
@@ -215,36 +215,95 @@ function CreativeDifference({ content }: { content: CreativeDesigningContent }) 
   </section>;
 }
 
+type TrailGeometry = { width: number; height: number; d: string; points: { x: number; y: number }[] };
+
+/** Smooth S-curve through every point: vertical tangents, so each bend lands exactly on a dot. */
+function trailThrough(points: { x: number; y: number }[]) {
+  if (!points.length) return '';
+  let d = `M${points[0].x} ${points[0].y}`;
+  for (let i = 1; i < points.length; i += 1) {
+    const a = points[i - 1];
+    const b = points[i];
+    const midY = (a.y + b.y) / 2;
+    d += ` C${a.x} ${midY} ${b.x} ${midY} ${b.x} ${b.y}`;
+  }
+  return d;
+}
+
 function CreativeProcess({ content }: { content: CreativeDesigningContent }) {
   const sectionRef=useRef<HTMLElement>(null);
+  const stageRef=useRef<HTMLDivElement>(null);
   const trailRef=useRef<SVGPathElement>(null);
   const mobileTrailRef=useRef<SVGPathElement>(null);
   const trailPointerRef=useRef<SVGCircleElement>(null);
   const mobilePointerRef=useRef<SVGCircleElement>(null);
   const cardRefs=useRef<HTMLLIElement[]>([]);
+  const dotRefs=useRef<HTMLSpanElement[]>([]);
   const reducedMotion=useReducedMotion();
+  const [trail,setTrail]=useState<TrailGeometry|null>(null);
+
+  // Measure where the five dots really sit (offsets ignore the cards' hover/intro transforms)
+  // and draw the desktop trail through them. Re-measured whenever the stage resizes.
+  useEffect(()=>{
+    const stage=stageRef.current;
+    if(!stage)return;
+    const measure=()=>{
+      if(!window.matchMedia('(min-width: 1024px)').matches){setTrail(null);return;}
+      const points=dotRefs.current.filter(Boolean).map((dot)=>{
+        let x=dot.offsetWidth/2,y=dot.offsetHeight/2,node:HTMLElement|null=dot;
+        while(node&&node!==stage){x+=node.offsetLeft;y+=node.offsetTop;node=node.offsetParent as HTMLElement|null;}
+        return {x:Math.round(x),y:Math.round(y)};
+      });
+      const next={width:stage.offsetWidth,height:stage.offsetHeight,d:trailThrough(points),points};
+      setTrail((prev)=>prev&&prev.d===next.d&&prev.width===next.width&&prev.height===next.height?prev:next);
+    };
+    measure();
+    const observer=new ResizeObserver(measure);
+    observer.observe(stage);
+    return ()=>observer.disconnect();
+  },[]);
+
   useGSAP(()=>{
     registerGsapPlugins();
     const section=sectionRef.current;
-    const desktopPath=trailRef.current;
-    const mobilePath=mobileTrailRef.current;
-    if(reducedMotion||!section||!desktopPath||!mobilePath)return;
-    const paths=[{path:desktopPath,pointer:trailPointerRef.current},{path:mobilePath,pointer:mobilePointerRef.current}];
-    paths.forEach(({path,pointer})=>{
+    if(!section)return;
+    const dots=dotRefs.current.filter(Boolean);
+    const setReached=(count:number)=>dots.forEach((dot,index)=>dot.toggleAttribute('data-reached',index<count));
+    if(reducedMotion){setReached(dots.length);return;}
+    const desktop=window.matchMedia('(min-width: 1024px)').matches;
+    const path=desktop?trailRef.current:mobileTrailRef.current;
+    const pointer=desktop?trailPointerRef.current:mobilePointerRef.current;
+    if(path&&(!desktop||trail)){
       const length=path.getTotalLength();
+      // Fraction of the trail at which each dot is reached: desktop dots are the curve's joints,
+      // mobile dots sit on a straight vertical line, so use their height share.
+      const stage=stageRef.current;
+      const stops=desktop&&trail
+        ? trail.points.map((_,index)=>{
+          // Length of the trail up to this dot, measured on a throwaway path with the same curve.
+          const probe=document.createElementNS('http://www.w3.org/2000/svg','path');
+          probe.setAttribute('d',trailThrough(trail.points.slice(0,index+1)));
+          return index===0?0:probe.getTotalLength()/length;
+        })
+        : dots.map((dot)=>stage?(dot.getBoundingClientRect().top+dot.offsetHeight/2-stage.getBoundingClientRect().top)/stage.offsetHeight:0);
       gsap.set(path,{strokeDasharray:length,strokeDashoffset:length});
-      gsap.to(path,{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:section,start:'top 65%',end:'bottom 60%',scrub:.6,invalidateOnRefresh:true,onUpdate:(self)=>{if(!pointer)return;const point=path.getPointAtLength(length*self.progress);pointer.setAttribute('cx',String(point.x));pointer.setAttribute('cy',String(point.y));}}});
-    });
-    gsap.fromTo(cardRefs.current.filter(Boolean),{opacity:0,y:20,scale:.94},{opacity:1,y:0,scale:1,duration:.55,stagger:.1,ease:'back.out(1.4)',scrollTrigger:{trigger:sectionRef.current,start:'top 80%',once:true}});
-  },{scope:sectionRef,dependencies:[reducedMotion],revertOnUpdate:true});
+      gsap.to(path,{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:section,start:'top 65%',end:'bottom 60%',scrub:.6,invalidateOnRefresh:true,onUpdate:(self)=>{
+        const point=path.getPointAtLength(length*self.progress);
+        if(pointer){pointer.setAttribute('cx',String(point.x));pointer.setAttribute('cy',String(point.y));}
+        setReached(stops.filter((stop)=>self.progress>=stop-0.005).length);
+      }}});
+    }
+    gsap.fromTo(cardRefs.current.filter(Boolean),{opacity:0,y:20,scale:.94},{opacity:1,y:0,scale:1,duration:.55,stagger:.1,ease:'back.out(1.4)',scrollTrigger:{trigger:section,start:'top 80%',once:true}});
+  },{scope:sectionRef,dependencies:[reducedMotion,trail?.d],revertOnUpdate:true});
+
   return <section ref={sectionRef} aria-labelledby="creative-process-title" className="section-y relative overflow-hidden bg-[#0B0F0D] text-white">
     <div className="site-container relative z-10"><SectionHeading dark id="creative-process-title" eyebrow={content.process.eyebrow} title={content.process.title} />
-      <div className="relative mt-12 lg:mt-16">
-        <svg aria-hidden="true" viewBox="0 0 1200 900" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"><defs><linearGradient id="idea-trail-gradient"><stop stopColor="#16A34A"/><stop offset="1" stopColor="#B6F23D"/></linearGradient></defs><path d="M40 95 C210 95 220 225 400 225 S560 370 710 390 S875 555 1020 570 S1110 740 1160 800" fill="none" stroke="url(#idea-trail-gradient)" strokeWidth="3" strokeDasharray="8 11" strokeLinecap="round" opacity=".3"/><path ref={trailRef} d="M40 95 C210 95 220 225 400 225 S560 370 710 390 S875 555 1020 570 S1110 740 1160 800" fill="none" stroke="url(#idea-trail-gradient)" strokeWidth="3" strokeLinecap="round"/>{!reducedMotion&&<circle ref={trailPointerRef} cx="40" cy="95" r="7" fill="#B6F23D" stroke="#0B0F0D" strokeWidth="2"/>}</svg>
+      <div ref={stageRef} className="relative mt-12 lg:mt-16">
+        {trail&&<svg aria-hidden="true" viewBox={`0 0 ${trail.width} ${trail.height}`} className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"><defs><linearGradient id="idea-trail-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={trail.width} y2={trail.height}><stop stopColor="#16A34A"/><stop offset="1" stopColor="#B6F23D"/></linearGradient></defs><path d={trail.d} fill="none" stroke="url(#idea-trail-gradient)" strokeWidth="3" strokeDasharray="8 11" strokeLinecap="round" opacity=".3"/><path ref={trailRef} d={trail.d} fill="none" stroke="url(#idea-trail-gradient)" strokeWidth="3" strokeLinecap="round"/>{!reducedMotion&&<circle ref={trailPointerRef} r="7" fill="#B6F23D" stroke="#0B0F0D" strokeWidth="2"/>}</svg>}
         <svg aria-hidden="true" viewBox="0 0 24 700" preserveAspectRatio="none" className="pointer-events-none absolute bottom-0 left-0 top-0 h-full w-6 lg:hidden"><path d="M12 0 L12 700" fill="none" stroke="#22C55E" strokeWidth="2" strokeDasharray="6 8" opacity=".3"/><path ref={mobileTrailRef} d="M12 0 L12 700" fill="none" stroke="#22C55E" strokeWidth="2"/>{!reducedMotion&&<circle ref={mobilePointerRef} cx="12" cy="0" r="3" fill="#B6F23D"/>}</svg>
         <ol className="relative grid gap-5 pl-9 lg:h-[900px] lg:grid-cols-2 lg:gap-x-20 lg:gap-y-0 lg:pl-0">
           {content.process.steps.map((step,index)=><li key={step.title} ref={(node)=>{if(node)cardRefs.current[index]=node;}} className={`group relative rounded-[24px] border border-white/[.08] bg-[#111815] p-5 shadow-[0_20px_48px_rgba(0,0,0,.25)] transition duration-300 motion-safe:hover:-translate-y-1.5 motion-safe:hover:border-[#22C55E]/40 motion-safe:hover:bg-[#132019] motion-safe:hover:shadow-[0_24px_54px_rgba(22,197,94,.12)] sm:p-7 lg:absolute lg:w-[42%] ${index%2===0?'lg:left-[2%]':'lg:right-[2%]'} ${['lg:top-[3%]','lg:top-[19%]','lg:top-[39%]','lg:top-[60%]','lg:top-[78%]'][index]}`}>
-            <span aria-hidden="true" className={`absolute -left-[32px] top-8 z-10 grid size-4 place-items-center rounded-full border-2 border-[#B6F23D] bg-[#0B0F0D] ${index%2===0?'lg:left-auto lg:-right-[35px]':'lg:right-auto lg:-left-[35px]'}`}><i className="size-1.5 rounded-full bg-[#22C55E]"/></span>
+            <span ref={(node)=>{if(node)dotRefs.current[index]=node;}} aria-hidden="true" className={`absolute -left-[32px] top-8 z-10 grid size-4 place-items-center rounded-full border-2 border-[#B6F23D]/40 bg-[#0B0F0D] transition-all duration-300 data-[reached]:scale-125 data-[reached]:border-[#B6F23D] data-[reached]:shadow-[0_0_14px_rgba(182,242,61,.7)] lg:size-5 ${index%2===0?'lg:left-auto lg:-right-[37px]':'lg:right-auto lg:-left-[37px]'}`}><i className="size-1.5 rounded-full bg-[#22C55E]"/></span>
             <div className="flex items-center gap-4"><div className="transition-transform duration-300 motion-safe:group-hover:scale-110 motion-safe:group-hover:-rotate-3"><StudioDoodle index={index}/></div><span aria-hidden="true" className="font-mono text-xl font-bold tracking-wider text-[#22C55E] transition-colors duration-300 group-hover:text-[#B6F23D]">{String(index+1).padStart(2,'0')}</span></div><h3 className="mt-4 font-display text-[20px] font-bold leading-tight transition-colors duration-300 group-hover:text-[#B6F23D] sm:text-[23px]">{step.title}</h3><p className="mt-2 text-[16px] leading-relaxed text-white/[.74] sm:text-[17px]">{step.text}</p>
           </li>)}
         </ol>

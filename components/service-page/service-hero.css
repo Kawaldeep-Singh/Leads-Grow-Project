@@ -28,7 +28,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   row-gap: 40px;
-  padding-top: 132px;
+  padding-top: 157px; /* +25px clear of the navbar */
   padding-bottom: 56px;
 }
 
@@ -133,7 +133,7 @@
 .service-hero__visual--phones { height: 450px; }
 
 @media (min-width: 640px) {
-  .service-hero__grid { padding-top: 148px; }
+  .service-hero__grid { padding-top: 173px; }
   .service-hero__title { font-size: clamp(2.4rem, 6.2vw, 3.2rem); }
   .service-hero__text { font-size: 17px; }
   .service-hero__visual { height: 400px; }
@@ -148,8 +148,9 @@
     align-content: center;
     align-items: start;
     /* 141/59 instead of 136/64 keeps the breadcrumb in place after the 10px headline shift. */
-    padding-top: 141px;
-    padding-bottom: 59px;
+    /* Top +15 / bottom -15 so the centred content moves the full 15px down. */
+    padding-top: 166px;
+    padding-bottom: 34px;
   }
   .service-hero__copy { grid-column: 1 / span 7; }
   .service-hero__title { margin-top: 38px; font-size: clamp(2.5rem, 3.6vw, 3.6rem); }

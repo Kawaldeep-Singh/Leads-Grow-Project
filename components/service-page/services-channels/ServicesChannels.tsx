@@ -16,28 +16,6 @@ function renderHeadingWords(value: string, startIndex = 0, className?: string) {
     : <span data-channel-heading-word className={className} key={`${startIndex + index}-${word}`}>{word}</span>);
 }
 
-function ChannelCount({ count, reducedMotion }: { count: string; reducedMotion: boolean }) {
-  return (
-    <div className="channel-count">
-      <svg className="channel-count__ring" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        {Array.from({ length: 9 }, (_, index) => {
-          const start = -90 + index * 40 + 3;
-          const end = start + 33;
-          const point = (angle: number) => ({
-            // Rounded so the server and the browser print the same path (avoids a hydration mismatch).
-            x: +(12 + 9 * Math.cos(angle * Math.PI / 180)).toFixed(3),
-            y: +(12 + 9 * Math.sin(angle * Math.PI / 180)).toFixed(3),
-          });
-          const a = point(start);
-          const b = point(end);
-          return <path key={index} data-count-segment d={`M${a.x} ${a.y} A9 9 0 0 1 ${b.x} ${b.y}`} pathLength="1" strokeDasharray="1" strokeDashoffset={reducedMotion ? 0 : 1} />;
-        })}
-      </svg>
-      <span>{count}</span>
-    </div>
-  );
-}
-
 export function ServicesChannels({ content }: { content: DigitalMarketingContent }) {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -99,7 +77,6 @@ export function ServicesChannels({ content }: { content: DigitalMarketingContent
               {renderHeadingWords('Grow Online.', 40, 'svc-accent')}
             </>}
           />
-          <ChannelCount count={content.services.count} reducedMotion={reducedMotion} />
         </header>
 
         <div

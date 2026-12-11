@@ -132,7 +132,7 @@ export const AboutApproach: React.FC = () => {
       <div className="site-container relative z-10">
         <div className="mb-12 max-w-3xl sm:mb-16 lg:hidden">
           <SectionLabel tone="light">{aboutContent.approach.eyebrow}</SectionLabel>
-          <h2 id="about-approach-title-mobile" className="font-display text-[clamp(1.35rem,4vw,3.1rem)] font-extrabold leading-[1.25] tracking-[-0.03em] sm:leading-[1.2]">
+          <h2 id="about-approach-title-mobile" className="svc-title">
             {emphasis(aboutContent.approach.title)}
           </h2>
           <p className="mt-5 text-base text-[#5B6B63] sm:text-lg">{aboutContent.approach.intro}</p>
@@ -142,7 +142,7 @@ export const AboutApproach: React.FC = () => {
           <div className="sticky top-[88px] flex h-[calc(100svh-88px)] flex-col overflow-hidden pt-6 pb-[4svh]">
             <div className="mx-auto w-full shrink-0 pb-5">
               <SectionLabel tone="light">{aboutContent.approach.eyebrow}</SectionLabel>
-              <h2 id="about-approach-title-desktop" className="font-display text-[clamp(1.35rem,4vw,3.1rem)] font-extrabold leading-[1.25] tracking-[-0.03em] sm:leading-[1.2]">
+              <h2 id="about-approach-title-desktop" className="svc-title">
                 {emphasis(aboutContent.approach.title)}
               </h2>
               <p className="mt-5 text-base text-[#5B6B63] sm:text-lg">{aboutContent.approach.intro}</p>

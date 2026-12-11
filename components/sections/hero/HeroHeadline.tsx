@@ -54,7 +54,9 @@ export function HeroHeadline({
       {/* ── CTA Buttons (Centered) ── */}
       <div
         ref={buttonsRef as React.RefObject<HTMLDivElement>}
-        className="flex flex-wrap gap-2.5 sm:gap-4 items-center justify-center pt-0 sm:pt-1"
+        // The intro timeline never fades this wrapper back in, so these buttons stay invisible;
+        // below lg they only left an empty gap and invisible tap targets, so take them out of the layout.
+        className="max-lg:hidden flex flex-wrap gap-2.5 sm:gap-4 items-center justify-center pt-0 sm:pt-1"
       >
         <MagneticHeroButton
           onClick={onOpenConsultation}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { useGSAP } from '@gsap/react';
 import { ChartNoAxesCombined, Compass, Lightbulb, Crosshair, FileChartColumnIncreasing, PanelsTopLeft, PenLine, Settings2, WalletCards, Megaphone, ChartSpline } from 'lucide-react';
 import { AboutStory } from '@/components/sections/about/AboutStory';
@@ -10,8 +10,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { gsap, registerGsapPlugins, ScrollTrigger } from '@/lib/gsap-register';
 import { ServicePageHero } from './ServicePageHero';
 import { Accent, SectionHeading } from './SectionHeading';
-import { DashWindow, Donut, FunnelMini, Gauge, KpiTile, LineChart, PlatformVisual, Target } from './mockups/dashboard/DashboardKit';
-import { PlatformsViewToggle, type PlatformsView } from './PlatformsViewToggle';
+import { DashWindow, Donut, FunnelMini, Gauge, KpiTile, LineChart, Target } from './mockups/dashboard/DashboardKit';
 import { PerformancePlatformsV2 } from './PerformancePlatformsV2';
 
 const ink = '#0B0F0D';
@@ -215,11 +214,11 @@ function PerformanceApproach({ content }: { content: PerformanceMarketingContent
         {/* Left: heading + live progress dial (sticky on desktop) */}
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-[120px]">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#22C55E]/30 bg-[#16A34A]/10 px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[.18em] text-[#4ADE80]"><span className="size-1.5 rounded-full bg-[#B6F23D]"/>{content.approach.eyebrow}</span>
-            <h2 id="performance-approach-title" className="mt-5 font-display text-[clamp(1.9rem,1.3rem_+_2.4vw,3.2rem)] font-extrabold leading-[1.08] tracking-[-.03em]">{content.approach.title}</h2>
-            <p className="mt-5 max-w-[34em] text-base leading-[1.75] text-white/65 sm:text-[17px]">{content.approach.text}</p>
+            <span className="svc-eyebrow"><span aria-hidden="true" className="svc-eyebrow__dot"/>{content.approach.eyebrow}</span>
+            <h2 id="performance-approach-title" className="svc-title mt-[22px]">{content.approach.title}</h2>
+            <p className="mt-4 max-w-[34em] text-base leading-[1.7] text-white/65 sm:text-[17px]">{content.approach.text}</p>
             <div aria-hidden="true" className="mt-10 hidden items-center gap-7 lg:flex">
-              <div className="relative grid size-[210px] shrink-0 place-items-center">
+              <div className="relative grid size-[180px] shrink-0 place-items-center">
                 <svg viewBox="0 0 210 210" className="absolute inset-0 size-full -rotate-90">
                   <circle cx="105" cy="105" r={DIAL_RADIUS} fill="none" stroke="rgba(255,255,255,.08)" strokeWidth="10"/>
                   <circle cx="105" cy="105" r={DIAL_RADIUS} fill="none" stroke="url(#approach-dial)" strokeWidth="10" strokeLinecap="round" strokeDasharray={DIAL_CIRCUMFERENCE} strokeDashoffset={DIAL_CIRCUMFERENCE * (1 - (active + 1) / steps.length)} className="transition-[stroke-dashoffset] duration-700 ease-out"/>
@@ -227,13 +226,13 @@ function PerformanceApproach({ content }: { content: PerformanceMarketingContent
                 </svg>
                 {steps.map((step, index) => { const angle = (index / steps.length) * 2 * Math.PI - Math.PI / 2; return <i key={step} className={`absolute size-2.5 rounded-full transition-colors duration-500 ${index <= active ? 'bg-[#B6F23D]' : 'bg-white/20'}`} style={{ left: `calc(50% + ${Math.cos(angle) * DIAL_RADIUS}px - 5px)`, top: `calc(50% + ${Math.sin(angle) * DIAL_RADIUS}px - 5px)` }}/>; })}
                 <div className="grid place-items-center text-center">
-                  <span key={active} className="grid size-14 place-items-center rounded-2xl bg-[#16A34A] text-[#0B0F0D] shadow-[0_0_40px_rgba(34,197,94,.45)]"><ActiveIcon className="size-7" strokeWidth={1.8}/></span>
-                  <span className="mt-3 font-display text-3xl font-extrabold leading-none">{String(active + 1).padStart(2, '0')}<span className="text-base text-white/35"> / {String(steps.length).padStart(2, '0')}</span></span>
+                  <span key={active} className="grid size-12 place-items-center rounded-2xl bg-[#16A34A] text-[#0B0F0D] shadow-[0_0_40px_rgba(34,197,94,.45)]"><ActiveIcon className="size-6" strokeWidth={1.8}/></span>
+                  <span className="mt-2.5 font-display text-2xl font-extrabold leading-none">{String(active + 1).padStart(2, '0')}<span className="text-base text-white/35"> / {String(steps.length).padStart(2, '0')}</span></span>
                 </div>
               </div>
               <div className="min-w-0">
                 <span className="font-mono text-[11px] uppercase tracking-[.18em] text-[#4ADE80]">Now in focus</span>
-                <p className="mt-2 font-display text-xl font-bold leading-snug text-white">{steps[active]}</p>
+                <p className="mt-2 font-display text-lg font-bold leading-snug text-white">{steps[active]}</p>
               </div>
             </div>
           </div>
@@ -241,17 +240,17 @@ function PerformanceApproach({ content }: { content: PerformanceMarketingContent
 
         {/* Right: the 7 steps on a progress rail */}
         <div className="relative lg:col-span-7">
-          <div aria-hidden="true" className="absolute bottom-8 left-[27px] top-8 w-[2px] rounded-full bg-white/[.08] sm:left-[31px]"><span ref={lineFillRef} className="block h-full w-full origin-top rounded-full bg-gradient-to-b from-[#16A34A] to-[#B6F23D]" style={reducedMotion ? undefined : { transform: 'scaleY(0)' }}/></div>
+          <div aria-hidden="true" className="absolute bottom-8 left-[23px] top-8 w-[2px] rounded-full bg-white/[.08] sm:left-[27px]"><span ref={lineFillRef} className="block h-full w-full origin-top rounded-full bg-gradient-to-b from-[#16A34A] to-[#B6F23D]" style={reducedMotion ? undefined : { transform: 'scaleY(0)' }}/></div>
           <ol className="relative grid gap-4">
             {steps.map((step, index) => {
               const Icon = approachIcons[index];
               const isActive = index === active;
               const done = index < active;
               return <li key={step} ref={(node) => { if (node) stepRefs.current[index] = node; }} onMouseEnter={() => setActive(index)} className="relative flex items-center gap-4 sm:gap-6">
-                <span aria-hidden="true" className={`relative z-10 grid size-14 shrink-0 place-items-center rounded-2xl border transition-all duration-500 sm:size-16 ${isActive ? 'scale-110 border-[#B6F23D] bg-[#16A34A] text-[#0B0F0D] shadow-[0_0_36px_rgba(34,197,94,.5)]' : done ? 'border-[#16A34A]/60 bg-[#0F2A1A] text-[#4ADE80]' : 'border-white/10 bg-[#111815] text-white/40'}`}><Icon className="size-6 sm:size-7" strokeWidth={1.8}/></span>
-                <div className={`relative flex min-h-[92px] flex-1 items-center gap-4 overflow-hidden rounded-[22px] border px-5 py-4 transition-all duration-500 sm:px-7 ${isActive ? 'border-[#22C55E]/50 bg-gradient-to-r from-[#16A34A]/25 via-[#111815] to-[#111815] shadow-[0_20px_50px_rgba(0,0,0,.35)] lg:translate-x-2' : 'border-white/[.07] bg-[#111815]/70'}`}>
-                  <span aria-hidden="true" className={`font-display text-[clamp(2rem,1.5rem_+_1.6vw,3rem)] font-black leading-none tracking-[-.04em] transition-colors duration-500 ${isActive ? 'text-[#B6F23D]' : 'text-white/10'}`}>{String(index + 1).padStart(2, '0')}</span>
-                  <h3 className={`text-[clamp(1.05rem,.95rem_+_.5vw,1.4rem)] font-bold leading-snug transition-colors duration-500 ${isActive ? 'text-white' : 'text-white/60'}`}>{step}</h3>
+                <span aria-hidden="true" className={`relative z-10 grid size-12 shrink-0 place-items-center rounded-2xl border transition-all duration-500 sm:size-14 ${isActive ? 'scale-110 border-[#B6F23D] bg-[#16A34A] text-[#0B0F0D] shadow-[0_0_36px_rgba(34,197,94,.5)]' : done ? 'border-[#16A34A]/60 bg-[#0F2A1A] text-[#4ADE80]' : 'border-white/10 bg-[#111815] text-white/40'}`}><Icon className="size-5 sm:size-6" strokeWidth={1.8}/></span>
+                <div className={`relative flex min-h-[72px] flex-1 items-center gap-4 overflow-hidden rounded-[22px] border px-5 py-4 transition-all duration-500 sm:px-7 ${isActive ? 'border-[#22C55E]/50 bg-gradient-to-r from-[#16A34A]/25 via-[#111815] to-[#111815] shadow-[0_20px_50px_rgba(0,0,0,.35)] lg:translate-x-2' : 'border-white/[.07] bg-[#111815]/70'}`}>
+                  <span aria-hidden="true" className={`font-display text-[clamp(1.5rem,1.25rem_+_.9vw,2.1rem)] font-black leading-none tracking-[-.04em] transition-colors duration-500 ${isActive ? 'text-[#B6F23D]' : 'text-white/10'}`}>{String(index + 1).padStart(2, '0')}</span>
+                  <h3 className={`text-[16px] font-bold sm:text-[17px] lg:text-[18px] leading-snug transition-colors duration-500 ${isActive ? 'text-white' : 'text-white/60'}`}>{step}</h3>
                   <span aria-hidden="true" className={`ml-auto hidden size-2.5 shrink-0 rounded-full transition-all duration-500 sm:block ${isActive ? 'bg-[#B6F23D] shadow-[0_0_14px_rgba(182,242,61,.9)]' : done ? 'bg-[#16A34A]' : 'bg-white/15'}`}/>
                 </div>
               </li>;
@@ -299,86 +298,19 @@ function CampaignLoop({ content }: { content: PerformanceMarketingContent }) {
   </section>;
 }
 
-function PerformancePlatforms({
-  content,
-  onChangeView,
-}: {
-  content: PerformanceMarketingContent;
-  onChangeView: (view: PlatformsView) => void;
-}) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const cardRefs = useRef<HTMLLIElement[]>([]);
-  const [spotlight, setSpotlight] = useState({ x: 50, y: 40 });
-  const [hovered, setHovered] = useState<number | null>(null);
-  const reducedMotion = useReducedMotion();
-  useGSAP(() => {
-    registerGsapPlugins();
-    if (reducedMotion) return;
-    gsap.fromTo(cardRefs.current.filter(Boolean), { y: 20, clipPath: 'inset(12% 0 0 0)', opacity: 0 }, { y: 0, clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: .62, stagger: .06, ease: 'expo.out', scrollTrigger: { trigger: sectionRef.current, start: 'top 85%', once: true } });
-  }, { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true });
-  const moveSpotlight = (event: PointerEvent<HTMLUListElement>) => {
-    if (reducedMotion || !matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px)').matches) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    setSpotlight({ x: ((event.clientX - rect.left) / rect.width) * 100, y: ((event.clientY - rect.top) / rect.height) * 100 });
-  };
-  return <section ref={sectionRef} aria-labelledby="performance-platforms-title" className="section-y relative overflow-hidden bg-[#0B0F0D] text-white">
-    <div className="site-container"><div className="mb-6 flex justify-end"><PlatformsViewToggle value="v1" onChange={onChangeView}/></div><SectionHeading dark id="performance-platforms-title" eyebrow={content.platforms.eyebrow} title={<>Your Audience Is Everywhere. <Accent>So Are We.</Accent></>} text={content.platforms.text} />
-      <ul onPointerMove={moveSpotlight} className="relative mt-10 grid grid-cols-2 gap-3 rounded-[28px] sm:gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-5" style={{ '--spot-x': `${spotlight.x}%`, '--spot-y': `${spotlight.y}%`, background: 'radial-gradient(320px circle at var(--spot-x) var(--spot-y), rgba(34,197,94,.14), transparent 72%)' } as CSSProperties}>
-        {content.platforms.items.map((item, index) => <li key={item} data-n={`0${index + 1}`} ref={(node) => { if (node) cardRefs.current[index] = node; }} onMouseEnter={() => setHovered(index)} onMouseLeave={() => setHovered(null)} className={`group/platform relative z-10 flex aspect-[4/5] min-w-0 flex-col overflow-hidden rounded-[22px] border bg-[#111815] transition duration-300 before:absolute before:right-4 before:top-4 before:z-20 before:font-mono before:text-[11px] before:tracking-[.16em] before:text-white/50 before:content-[attr(data-n)] ${hovered !== null && hovered !== index ? 'opacity-75' : 'opacity-100'} ${hovered === index ? 'border-[#22C55E]/65 shadow-[0_24px_55px_rgba(0,0,0,.3)]' : 'border-white/[.08]'} motion-safe:hover:-translate-y-2 lg:aspect-[4/3]`}>
-          <div className="relative h-[62%] overflow-hidden bg-gradient-to-br from-[#12331F] via-[#14532D] to-[#0B0F0D]"><PlatformVisual index={index}/><span aria-hidden="true" className="pointer-events-none absolute -left-1/2 top-0 z-10 h-full w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/15 to-transparent opacity-0 transition-all duration-700 group-hover/platform:left-[150%] group-hover/platform:opacity-100"/></div>
-          <div className="relative flex flex-1 items-center px-4 py-3 pr-8 sm:px-5"><p className="text-[14px] font-semibold leading-snug text-white sm:text-base lg:text-[17px]">{item}</p></div>
-        </li>)}
-      </ul>
-    </div>
-  </section>;
-}
-
 export function PerformanceMarketingPage({
   content,
   onSelectIndustry,
-  initialPlatformsView = 'v1',
 }: {
   content: PerformanceMarketingContent;
   onSelectIndustry: (name: string) => void;
-  initialPlatformsView?: PlatformsView;
 }) {
-  const [platformsView, setPlatformsView] = useState<PlatformsView>(initialPlatformsView);
-
-  useEffect(() => {
-    setPlatformsView(initialPlatformsView);
-  }, [initialPlatformsView]);
-
-  useEffect(() => {
-    const syncView = () =>
-      setPlatformsView(new URLSearchParams(window.location.search).get('platforms') === 'v2' ? 'v2' : 'v1');
-    window.addEventListener('popstate', syncView);
-    return () => window.removeEventListener('popstate', syncView);
-  }, []);
-
-  const changePlatformsView = (view: PlatformsView) => {
-    setPlatformsView(view);
-    const url = new URL(window.location.href);
-    if (view === 'v2') url.searchParams.set('platforms', 'v2');
-    else url.searchParams.delete('platforms');
-    window.history.pushState({}, '', `${url.pathname}${url.search}${url.hash}`);
-  };
-
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => cancelAnimationFrame(frame);
-  }, [platformsView]);
-
   const sectionRegistry = {
     hero: () => <PerformanceHero key="hero" content={content}/> ,
     why: () => <PerformanceWhy key="why" content={content}/> ,
     approach: () => <PerformanceApproach key="approach" content={content}/> ,
     whatWeDo: () => <CampaignLoop key="whatWeDo" content={content}/> ,
-    platforms: () =>
-      platformsView === 'v2' ? (
-        <PerformancePlatformsV2 key="platforms-v2" content={content} onChangeView={changePlatformsView} />
-      ) : (
-        <PerformancePlatforms key="platforms-v1" content={content} onChangeView={changePlatformsView} />
-      ),
+    platforms: () => <PerformancePlatformsV2 key="platforms" content={content} />,
     whyLeadsGrow: () => <AboutStory key="whyLeadsGrow" compact /> ,
     industries: () => <Industries key="industries" onSelectIndustry={onSelectIndustry}/> ,
   };

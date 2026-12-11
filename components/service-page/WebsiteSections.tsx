@@ -84,7 +84,7 @@ function ScrollText({ text }: { text: string }) {
     }, paragraph);
     return () => context.revert();
   }, { scope: ref, dependencies: [reducedMotion], revertOnUpdate: true });
-  return <p ref={ref} className="text-sm leading-[1.6] text-[#45544C] sm:text-[15px] lg:text-[15.5px] max-w-[50ch]">{text.split(/(\s+)/).map((part, index) => /\s+/.test(part) ? part : <span data-why-word key={`${index}-${part}`}>{part}</span>)}</p>;
+  return <p ref={ref} className="text-sm leading-[1.6] text-[#45544C] sm:text-[15px] lg:text-[17px] lg:leading-[1.7]">{text.split(/(\s+)/).map((part, index) => /\s+/.test(part) ? part : <span data-why-word key={`${index}-${part}`}>{part}</span>)}</p>;
 }
 
 const benefitIcons = [ShieldCheck, Globe2, UsersRound, Sparkles];
@@ -107,19 +107,20 @@ export function WebsiteWhySection({ content }: { content: WebsiteDevelopmentCont
     <section ref={sectionRef} aria-labelledby="website-why-title" className="section-y relative overflow-hidden bg-[#F6FAF7] text-[#0B0F0D]">
       <div className="site-container">
       <SectionHeading id="website-why-title" eyebrow={content.why.eyebrow} title={content.why.title} />
-      <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:mt-12 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-6">
+      <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:mt-12 lg:grid-cols-12 lg:items-stretch lg:gap-10">
+        {/* On desktop the copy column matches the image: text top-aligned, cards fill down to its bottom edge. */}
+        <div className="lg:col-span-6 lg:flex lg:flex-col">
           <div className="lg:hidden"><StorefrontScene reducedMotion={reducedMotion} /></div>
-          <div className="mt-3.5"><ScrollText text={content.why.text} /></div>
-          <ul className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
+          <div className="mt-3.5 lg:mt-0"><ScrollText text={content.why.text} /></div>
+          <ul className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3 lg:mt-7 lg:flex-1 lg:auto-rows-fr lg:gap-4">
             {content.why.benefits.map((benefit, index) => {
               const Icon = benefitIcons[index];
-              return <li key={benefit} ref={(node) => { if (node) cardRefs.current[index] = node; }} className="group relative flex min-h-[74px] items-center gap-3.5 overflow-hidden rounded-2xl border border-[#0B0F0D]/[0.08] bg-white p-3.5 shadow-[0_4px_16px_rgba(11,15,13,.03)] transition-all duration-300 hover:-translate-y-1 hover:border-[#16A34A]/40 hover:shadow-[0_12px_28px_rgba(22,163,74,.12)] after:absolute after:bottom-0 after:left-3.5 after:h-[2px] after:w-0 after:bg-[#16A34A] after:transition-all after:duration-500 hover:after:w-12 sm:min-h-[82px] sm:p-4">
-                <span aria-hidden="true" className="absolute right-3 top-1 font-display text-3xl font-black leading-none text-[#0B0F0D]/[0.04] sm:text-4xl">{String(index + 1).padStart(2, '0')}</span>
-                <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#16A34A]/[0.08] text-[#16A34A] transition-transform duration-300 group-hover:scale-110 sm:size-10">
+              return <li key={benefit} ref={(node) => { if (node) cardRefs.current[index] = node; }} className="group relative flex min-h-[74px] items-center gap-3.5 overflow-hidden rounded-2xl border border-[#0B0F0D]/[0.08] bg-white p-3.5 shadow-[0_4px_16px_rgba(11,15,13,.03)] transition-all duration-300 hover:-translate-y-1 hover:border-[#16A34A]/40 hover:shadow-[0_12px_28px_rgba(22,163,74,.12)] after:absolute after:bottom-0 after:left-3.5 after:h-[2px] after:w-0 after:bg-[#16A34A] after:transition-all after:duration-500 hover:after:w-12 sm:min-h-[82px] sm:p-4 lg:gap-4 lg:p-5">
+                <span aria-hidden="true" className="absolute right-3 top-1 font-display text-3xl font-black leading-none text-[#0B0F0D]/[0.04] sm:text-4xl lg:right-4 lg:top-2 lg:text-5xl">{String(index + 1).padStart(2, '0')}</span>
+                <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#16A34A]/[0.08] text-[#16A34A] transition-transform duration-300 group-hover:scale-110 sm:size-10 lg:size-12">
                   <Icon className="size-5 text-[#16A34A] sm:size-[22px]" strokeWidth={1.8} />
                 </span>
-                <span className="relative z-10 text-[14px] font-semibold leading-snug sm:text-[15px]">{benefit}</span>
+                <span className="relative z-10 text-[14px] font-semibold leading-snug sm:text-[15px] lg:text-[17px]">{benefit}</span>
               </li>;
             })}
           </ul>

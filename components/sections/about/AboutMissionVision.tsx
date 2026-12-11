@@ -67,7 +67,7 @@ export const AboutMissionVision: React.FC = () => {
           <MissionArt barsRef={missionBarsRef} />
           <div className="relative z-10 mx-auto w-full max-w-2xl lg:mx-0">
             <SectionLabel tone="green">{aboutContent.mission.eyebrow}</SectionLabel>
-            <h2 id="about-mission-title" className="font-display text-[clamp(1.35rem,4vw,3.1rem)] font-extrabold leading-[1.25] tracking-[-0.03em] sm:leading-[1.2]">
+            <h2 id="about-mission-title" className="svc-title">
               <span data-panel-word className="inline-block">Making</span>{' '}
               <span data-panel-word className="inline-block">Business</span>{' '}
               <span data-panel-word className="inline-block px-[0.08em] underline decoration-[#0B0F0D] decoration-[0.12em] underline-offset-[0.16em]">Growth</span>{' '}
@@ -91,7 +91,7 @@ export const AboutMissionVision: React.FC = () => {
           <VisionArt />
           <div className="relative z-10 mx-auto w-full max-w-2xl lg:mx-0">
             <SectionLabel tone="ink">{aboutContent.vision.eyebrow}</SectionLabel>
-            <h2 id="about-vision-title" className="font-display text-[clamp(1.35rem,4vw,3.1rem)] font-extrabold leading-[1.25] tracking-[-0.03em] sm:leading-[1.2]">
+            <h2 id="about-vision-title" className="svc-title">
               <span data-panel-word className="inline-block">Building</span>{' '}
               <span data-panel-word className="inline-block">Brands</span>{' '}
               <span data-panel-word className="inline-block px-[0.08em] bg-[#16A34A] text-[#0B0F0D]">Without</span>{' '}

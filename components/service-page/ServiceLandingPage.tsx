@@ -25,16 +25,9 @@ import { PerformanceMarketingPage } from './PerformanceMarketingPage';
 import { AffiliateMarketingPage } from './AffiliateMarketingPage';
 import { MarketingAutomationPage } from './MarketingAutomationPage';
 import { OfflineMarketingPage } from './OfflineMarketingPage';
-import type { PlatformsView } from './PlatformsViewToggle';
 import { LeadModalContext } from './leadModalContext';
 
-export function ServiceLandingPage({
-  content,
-  initialPlatformsView = 'v1',
-}: {
-  content: ServicePageContent;
-  initialPlatformsView?: PlatformsView;
-}) {
+export function ServiceLandingPage({ content }: { content: ServicePageContent }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<string | undefined>();
   const [modalSource, setModalSource] = useState('service-page-nav-audit');
@@ -52,7 +45,7 @@ export function ServiceLandingPage({
     : content.slug === 'creative-designing'
       ? <CreativeDesigningPage content={content} onSelectIndustry={(name) => openLeadModal(`Growth for ${name}`, `service-page-industry-${name}`)} />
     : content.slug === 'performance-marketing'
-      ? <PerformanceMarketingPage content={content} initialPlatformsView={initialPlatformsView} onSelectIndustry={(name) => openLeadModal(`Growth for ${name}`, `service-page-industry-${name}`)} />
+      ? <PerformanceMarketingPage content={content} onSelectIndustry={(name) => openLeadModal(`Growth for ${name}`, `service-page-industry-${name}`)} />
     : content.slug === 'affiliate-marketing'
       ? <AffiliateMarketingPage content={content} onSelectIndustry={(name) => openLeadModal(`Growth for ${name}`, `service-page-industry-${name}`)} />
     : content.slug === 'offline-marketing'

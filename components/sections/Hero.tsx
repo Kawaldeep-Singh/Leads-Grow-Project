@@ -110,7 +110,7 @@ export function Hero({
 
       {/* Services Section Transition / Intro Header (Between Hero and Services) */}
       {showServicesHeading && (
-        <div className="relative z-10 w-full px-4 mx-auto flex flex-col items-center text-center mb-5 lg:-mt-8">
+        <div className="relative z-10 w-full px-4 mx-auto flex flex-col items-center text-center mb-5 max-lg:mt-[67px] lg:-mt-8">
           {/* Pulsing Pill Badge */}
         <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 max-[639px]:px-4 max-[639px]:py-2.5 rounded-full bg-[#16A34A]/10 border border-[#22C55E]/25 text-white text-xs font-mono uppercase tracking-wider mb-6">
             <span className="relative flex h-2 w-2">

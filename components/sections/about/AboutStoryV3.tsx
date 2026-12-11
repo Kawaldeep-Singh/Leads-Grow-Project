@@ -20,6 +20,7 @@ import {
 import { aboutContent } from '@/data/about';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { gsap, registerGsapPlugins, ScrollTrigger } from '@/lib/gsap-register';
+import { SectionLabel } from './SectionLabel';
 
 type Chip = { label: string; icon: LucideIcon };
 
@@ -235,11 +236,8 @@ export function AboutStoryV3() {
           {/* Heading column, sticky on large screens */}
           <header className="mb-10 lg:col-span-4 lg:mb-0">
             <div className="lg:sticky lg:top-[calc(50vh-140px)]">
-              <p className="flex items-center gap-3 font-mono text-[12px] font-semibold uppercase tracking-[.2em] text-[#16A34A]">
-                <span aria-hidden="true" className="h-px w-6 bg-[#16A34A]" />
-                What We Bring
-              </p>
-              <h2 id="about-story-pillars-title" className="mt-4 font-display text-[clamp(1.9rem,1.4rem+2.4vw,3rem)] font-extrabold leading-[1.08] tracking-[-.03em]">
+              <SectionLabel tone="light">What We Bring</SectionLabel>
+              <h2 id="about-story-pillars-title" className="svc-title">
                 One Partner. <span className="text-[#16A34A]">Every Way</span> to Grow.
               </h2>
               <div aria-hidden="true" className="mt-8 hidden gap-3 lg:flex">

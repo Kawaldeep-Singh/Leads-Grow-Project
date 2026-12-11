@@ -14,7 +14,7 @@ export const contactPage = {
       service: 'Select a Service',
       message: 'Your Message',
     },
-    button: 'Get in Touch',
+    button: 'Submit',
   },
   cta: {
     title: 'Ready to Take Your Business to the Next Level?',

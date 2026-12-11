@@ -159,6 +159,7 @@ export function ContactForm() {
           <ContactSuccessPanel key="success" reducedMotion={reducedMotion} />
         ) : (
           <motion.form key="form" id="contact-form" noValidate aria-busy={isSubmitting} onSubmit={submit} className="contact-form" initial={false}>
+            <h2 className="contact-form-title">Contact <span>Us</span></h2>
             <div className="contact-form-grid">
               <div className="contact-field-wrap">
                 <div className="contact-field-shell">

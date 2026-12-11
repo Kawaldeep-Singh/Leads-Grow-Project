@@ -1205,7 +1205,6 @@ function AppWhyChoose({ content }: { content: AppDevelopmentContent }) {
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#B6F23D] to-transparent" />
       <div className="relative">
         <SectionHeading dark id="app-why-choose-title" eyebrow={content.whyChoose.eyebrow} title={content.whyChoose.title} />
-        <div aria-hidden="true" className="mt-8 flex flex-wrap justify-center gap-3">{[0, 1, 2, 3, 4].map((item) => <AppIcon key={item} className={`size-11 ${item % 2 ? 'bg-gradient-to-br from-[#B6F23D] to-[#16A34A]' : ''}`} />)}</div>
         <ul className="mt-8 grid gap-x-8 md:grid-cols-2 lg:mt-10">{content.whyChoose.points.map((point) => <li key={point} className="flex min-h-[68px] items-center gap-3 border-b border-white/10 py-4 text-[16px] font-semibold leading-snug sm:text-[18px]"><span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-[#16A34A] text-[#0B0F0D]"><Check className="size-4" /></span><span>{point}</span></li>)}</ul>
       </div>
     </div>

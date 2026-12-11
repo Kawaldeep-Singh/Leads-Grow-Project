@@ -17,10 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default async function ServicePage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams?: Promise<Record<string, string | string[] | undefined>> }) {
+export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const query = searchParams ? await searchParams : undefined;
-  const platformsQuery = Array.isArray(query?.platforms) ? query.platforms[0] : query?.platforms;
   const content = servicePages[slug];
   if (!content) notFound();
 
@@ -34,10 +32,7 @@ export default async function ServicePage({ params, searchParams }: { params: Pr
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
-      <ServiceLandingPage
-        content={content}
-        initialPlatformsView={platformsQuery === 'v2' ? 'v2' : 'v1'}
-      />
+      <ServiceLandingPage content={content} />
     </>
   );
 }

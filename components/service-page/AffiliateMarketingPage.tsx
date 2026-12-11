@@ -96,8 +96,29 @@ function AffiliateOverview({ content }: { content: AffiliateMarketingContent }) 
     if (core) gsap.to(core, { scale: 1.06, duration: 1.8, repeat: -1, yoyo: true, ease: 'sine.inOut' });
     if (satellites.length) gsap.to(satellites, { y: -7, duration: 1.8, stagger: { each: .22, from: 'center' }, repeat: -1, yoyo: true, ease: 'sine.inOut' });
   }, { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true });
-  return <section ref={sectionRef} aria-labelledby="affiliate-what-title" className="section-y relative overflow-hidden bg-[#F6FAF7] text-[#0B0F0D]"><div className="site-container"><SectionHeading id="affiliate-what-title" eyebrow="Affiliate Marketing" title={content.what.title} /><div className="mt-8 grid items-center gap-10 lg:mt-10 lg:grid-cols-12 lg:gap-16">
-    <div data-overview-reveal className="lg:col-span-7"><p className="max-w-[44em] text-base leading-[1.8] text-[#526058] sm:text-lg">{content.what.text}</p></div>
+  return <section ref={sectionRef} aria-labelledby="affiliate-what-title" className="section-y relative isolate overflow-hidden bg-[#F6FAF7] text-[#0B0F0D]">
+    {/* Background: fading dot grid, two soft glows, dashed referral arcs and a ghost word */}
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(rgba(22,163,74,.18)_1.2px,transparent_1.2px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_center,black_15%,transparent_70%)]" />
+    <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-10 -z-10 size-[480px] rounded-full bg-[#22C55E]/[.13] blur-[120px]" />
+    <div aria-hidden="true" className="pointer-events-none absolute -right-24 bottom-0 -z-10 size-[440px] rounded-full bg-[#B6F23D]/[.18] blur-[120px]" />
+    <svg aria-hidden="true" viewBox="0 0 1200 600" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-60"><path d="M-40 520 C 260 380, 420 600, 700 420 S 1100 260, 1260 340" fill="none" stroke="#16A34A" strokeOpacity=".18" strokeWidth="1.5" strokeDasharray="6 10" /><path d="M-40 140 C 220 60, 480 220, 760 120 S 1080 40, 1260 110" fill="none" stroke="#16A34A" strokeOpacity=".14" strokeWidth="1.5" strokeDasharray="6 10" /></svg>
+    <span aria-hidden="true" className="pointer-events-none absolute -bottom-4 left-1/2 -z-10 -translate-x-1/2 select-none whitespace-nowrap font-display text-[clamp(5rem,17vw,15rem)] font-black leading-none tracking-[-.06em] text-[#0B0F0D]/[.035]">AFFILIATE</span>
+    <div className="site-container"><SectionHeading id="affiliate-what-title" eyebrow="Affiliate Marketing" title={content.what.title} /><div className="mt-8 grid items-center gap-10 lg:mt-10 lg:grid-cols-12 lg:gap-16">
+    <div data-overview-reveal className="lg:col-span-7">
+      <div className="relative overflow-hidden rounded-[26px] border border-[#0B0F0D]/[.07] bg-white/85 p-6 shadow-[0_24px_60px_-30px_rgba(11,15,13,.28)] backdrop-blur-sm sm:p-8">
+        <span aria-hidden="true" className="absolute inset-y-6 left-0 w-1 rounded-r-full bg-gradient-to-b from-[#16A34A] to-[#B6F23D]" />
+        <p className="text-base leading-[1.8] text-[#45544C] sm:text-lg">{content.what.text}</p>
+      </div>
+      {/* How it works: who pays whom, in four steps */}
+      <ol aria-label="How affiliate marketing works" className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
+        {[{ label: 'Business', icon: ShoppingBag }, { label: 'Affiliate', icon: Megaphone }, { label: 'Customer', icon: UsersRound }, { label: 'Commission', icon: BadgeIndianRupee }].map(({ label, icon: Icon }, index) => (
+          <li key={label} className={`relative flex items-center gap-2.5 rounded-2xl border px-3 py-3 text-sm font-bold ${index === 3 ? 'border-[#16A34A] bg-[#16A34A] text-white shadow-[0_12px_28px_-12px_rgba(22,163,74,.7)]' : 'border-[#0B0F0D]/[.08] bg-white text-[#0B0F0D]'}`}>
+            <span aria-hidden="true" className={`grid size-8 shrink-0 place-items-center rounded-xl ${index === 3 ? 'bg-white/20' : 'bg-[#16A34A]/10 text-[#16A34A]'}`}><Icon className="size-4" /></span>
+            <span className="min-w-0"><span aria-hidden="true" className={`block font-mono text-[10px] tracking-[.14em] ${index === 3 ? 'text-white/70' : 'text-[#16A34A]'}`}>0{index + 1}</span>{label}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
     <div ref={visualRef} data-overview-reveal aria-hidden="true" className="relative mx-auto grid aspect-square w-full max-w-[360px] place-items-center lg:col-span-5"><div data-overview-ring className="absolute inset-[7%] rounded-[42%] border border-[#16A34A]/20 [border-top-color:rgba(22,163,74,.75)]" /><div data-overview-diamond className="absolute inset-[20%] rotate-45 rounded-[28px] border border-[#16A34A]/30 bg-[#16A34A]/[.06]" /><div data-overview-core className="relative grid size-24 place-items-center rounded-[28px] bg-[#0B0F0D] text-[#B6F23D] shadow-[0_18px_55px_rgba(11,15,13,.18)]"><Handshake className="size-11" strokeWidth={1.5} /></div><span data-overview-float className="absolute left-[8%] top-[24%] grid size-14 place-items-center rounded-2xl border border-[#0B0F0D]/10 bg-white text-[#16A34A] shadow-lg"><Link2 className="size-6" /></span><span data-overview-float className="absolute right-[7%] top-[23%] grid size-14 place-items-center rounded-2xl border border-[#0B0F0D]/10 bg-white text-[#16A34A] shadow-lg"><UsersRound className="size-6" /></span><span data-overview-float className="absolute bottom-[14%] left-1/2 grid size-14 -translate-x-1/2 place-items-center rounded-2xl border border-[#0B0F0D]/10 bg-white text-[#16A34A] shadow-lg"><BadgePercent className="size-6" /></span></div>
   </div></div></section>;
 }

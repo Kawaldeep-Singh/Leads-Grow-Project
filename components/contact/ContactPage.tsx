@@ -2,10 +2,13 @@
 
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { HiArrowUp } from 'react-icons/hi2';
+import Image from 'next/image';
+import Link from 'next/link';
 import { useGSAP } from '@gsap/react';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { contactPage, map } from '@/data/contact';
+import { BRAND } from '@/lib/constants';
 import { registerGsapPlugins, gsap, ScrollTrigger } from '@/lib/gsap-register';
 import { ContactForm } from './ContactForm';
 import './contact.css';
@@ -103,10 +106,17 @@ export function ContactPage() {
           <div className="contact-glow" data-contact-glow aria-hidden="true" />
           <div className="contact-container contact-hero-grid">
             <div className="contact-intro-block">
-              <h1 className="contact-title" id="contact-title">
-                {contactPage.hero.title.split(' ').map((word, index, words) => <Fragment key={`${word}-${index}`}><span className="contact-word-mask"><span data-contact-word className={word === 'Us!' ? 'contact-title-accent' : undefined}>{word}</span></span>{index < words.length - 1 ? ' ' : ''}</Fragment>)}
-              </h1>
-              <h2 className="contact-subtitle">{contactPage.hero.subtitle}</h2>
+              <div className="contact-breadcrumb" data-contact-word>
+                <span className="contact-breadcrumb-rule" aria-hidden="true" />
+                <nav aria-label="Breadcrumb">
+                  <ol>
+                    <li><Link href="/">Home</Link></li>
+                    <li aria-hidden="true" className="contact-breadcrumb-sep">/</li>
+                    <li aria-current="page">Contact</li>
+                  </ol>
+                </nav>
+              </div>
+              <h1 className="contact-subtitle" id="contact-title">{contactPage.hero.subtitle}</h1>
               <span className="contact-subtitle-rule" data-contact-rule aria-hidden="true" />
               <p className="contact-intro" data-contact-intro>{contactPage.hero.text}</p>
               <svg className="contact-plane-art" viewBox="0 0 460 270" fill="none" aria-hidden="true">
@@ -124,7 +134,7 @@ export function ContactPage() {
         <section className="contact-map-section" aria-label="Office location map">
           <div className="contact-container">
             <div className={`contact-map-card${mapUnlocked ? ' is-unlocked' : ''}`}>
-              {map.embedUrl ? <iframe src={map.embedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" title="Office location map" allowFullScreen width="100%" height="100%" /> : <MapIllustration />}
+              {map.embedUrl ? <iframe src={map.embedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" title="Office location map" allowFullScreen width="100%" height="100%" /> : <MapPhoto />}
               {map.embedUrl && !mapUnlocked && <button type="button" className="contact-map-guard" onClick={unlockMap} aria-label="Enable map interaction" />}
               {map.embedUrl && <div className="contact-map-tint" aria-hidden="true" />}
             </div>
@@ -146,18 +156,23 @@ export function ContactPage() {
   );
 }
 
-function MapIllustration() {
+/** Screenshot of the office area on Google Maps, with our pin over its location dot. Opens Google Maps on click. */
+function MapPhoto() {
   return (
-    <div className="contact-map-illustration" role="img" aria-label="Abstract map illustration">
-      <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="1200" height="600" fill="#E7F1E9" />
-        <path d="M0 124h1200M0 264h1200M0 446h1200M166 0v600M398 0v600M694 0v600M964 0v600" stroke="#B5D2BB" strokeWidth="28" />
-        <path d="M-40 570C164 488 274 526 428 434c153-92 169-226 332-268 140-37 211 26 480-93" fill="none" stroke="#8BCFA0" strokeWidth="75" strokeLinecap="round" />
-        <path d="M-40 570C164 488 274 526 428 434c153-92 169-226 332-268 140-37 211 26 480-93" fill="none" stroke="#F6FAF7" strokeWidth="57" strokeLinecap="round" />
-        <path d="M190 99h116v54H190zM460 310h142v69H460zM744 468h130v62H744zM1011 198h142v66h-142zM52 328h92v72H52z" fill="#D6E8D9" />
-        <circle className="contact-map-pin-ping" cx="695" cy="260" r="48" fill="none" stroke="#16A34A" strokeWidth="3" />
-        <path d="M695 181c-30 0-54 24-54 54 0 39 54 101 54 101s54-62 54-101c0-30-24-54-54-54Zm0 73a19 19 0 1 1 0-38 19 19 0 0 1 0 38Z" fill="#16A34A" />
-      </svg>
-    </div>
+    <a
+      className="contact-map-photo"
+      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BRAND.address)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Open our office location in Google Maps: ${BRAND.address}`}
+    >
+      <Image src="/images/contact/office-map.png" alt="" fill sizes="(min-width: 1280px) 1200px, 100vw" style={{ objectFit: 'cover' }} />
+      <span className="contact-map-pin" aria-hidden="true">
+        <span className="contact-map-pin__ping" />
+        <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" /></svg>
+        <span className="contact-map-pin__label">Leads Grow</span>
+      </span>
+      <span className="contact-map-open" aria-hidden="true">Open in Google Maps ↗</span>
+    </a>
   );
 }
